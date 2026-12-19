@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color de la ventana mientras arranca: evita el destello blanco al abrir el launcher. -->
+    <color name="luz_background">#FF150A28</color>
+</resources>

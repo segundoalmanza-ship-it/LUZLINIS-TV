@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Banner 16:9 que muestra el launcher original de la TV. Solo formas simples, sin logos. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Fondo -->
+    <path
+        android:fillColor="#FF12081F"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Sol: mitad de arriba rosa, mitad de abajo naranja -->
+    <path
+        android:fillColor="#FFFF4F9A"
+        android:pathData="M116,70a44,44 0 0,1 88,0z" />
+    <path
+        android:fillColor="#FFFF9A3C"
+        android:pathData="M116,70a44,44 0 0,0 88,0z" />
+
+    <!-- Franjas que cortan la mitad de abajo del sol -->
+    <path
+        android:fillColor="#FF12081F"
+        android:pathData="M110,80h100v2h-100zM110,88h100v3h-100zM110,96h100v4h-100zM110,104h100v5h-100z" />
+
+    <!-- Horizonte -->
+    <path
+        android:fillColor="#FF19E3D3"
+        android:pathData="M0,112h320v3h-320z" />
+
+    <!-- Nombre en letra de píxeles: sombra rosa y texto blanco -->
+    <path
+        android:fillColor="#FFFF4F9A"
+        android:pathData="M44,126h5v5h-5zM44,131h5v5h-5zM44,136h5v5h-5zM44,141h5v5h-5zM44,146h5v5h-5zM44,151h5v5h-5zM44,156h25v5h-25zM74,126h5v5h-5zM94,126h5v5h-5zM74,131h5v5h-5zM94,131h5v5h-5zM74,136h5v5h-5zM94,136h5v5h-5zM74,141h5v5h-5zM94,141h5v5h-5zM74,146h5v5h-5zM94,146h5v5h-5zM74,151h5v5h-5zM94,151h5v5h-5zM79,156h15v5h-15zM104,126h25v5h-25zM124,131h5v5h-5zM119,136h5v5h-5zM114,141h5v5h-5zM109,146h5v5h-5zM104,151h5v5h-5zM104,156h25v5h-25zM134,126h5v5h-5zM134,131h5v5h-5zM134,136h5v5h-5zM134,141h5v5h-5zM134,146h5v5h-5zM134,151h5v5h-5zM134,156h25v5h-25zM164,126h25v5h-25zM174,131h5v5h-5zM174,136h5v5h-5zM174,141h5v5h-5zM174,146h5v5h-5zM174,151h5v5h-5zM164,156h25v5h-25zM194,126h5v5h-5zM214,126h5v5h-5zM194,131h10v5h-10zM214,131h5v5h-5zM194,136h5v5h-5zM204,136h5v5h-5zM214,136h5v5h-5zM194,141h5v5h-5zM204,141h5v5h-5zM214,141h5v5h-5zM194,146h5v5h-5zM209,146h10v5h-10zM194,151h5v5h-5zM214,151h5v5h-5zM194,156h5v5h-5zM214,156h5v5h-5zM224,126h25v5h-25zM234,131h5v5h-5zM234,136h5v5h-5zM234,141h5v5h-5zM234,146h5v5h-5zM234,151h5v5h-5zM224,156h25v5h-25zM259,126h20v5h-20zM254,131h5v5h-5zM254,136h5v5h-5zM259,141h15v5h-15zM274,146h5v5h-5zM274,151h5v5h-5zM254,156h20v5h-20z" />
+    <path
+        android:fillColor="#FFF5F5F7"
+        android:pathData="M42,124h5v5h-5zM42,129h5v5h-5zM42,134h5v5h-5zM42,139h5v5h-5zM42,144h5v5h-5zM42,149h5v5h-5zM42,154h25v5h-25zM72,124h5v5h-5zM92,124h5v5h-5zM72,129h5v5h-5zM92,129h5v5h-5zM72,134h5v5h-5zM92,134h5v5h-5zM72,139h5v5h-5zM92,139h5v5h-5zM72,144h5v5h-5zM92,144h5v5h-5zM72,149h5v5h-5zM92,149h5v5h-5zM77,154h15v5h-15zM102,124h25v5h-25zM122,129h5v5h-5zM117,134h5v5h-5zM112,139h5v5h-5zM107,144h5v5h-5zM102,149h5v5h-5zM102,154h25v5h-25zM132,124h5v5h-5zM132,129h5v5h-5zM132,134h5v5h-5zM132,139h5v5h-5zM132,144h5v5h-5zM132,149h5v5h-5zM132,154h25v5h-25zM162,124h25v5h-25zM172,129h5v5h-5zM172,134h5v5h-5zM172,139h5v5h-5zM172,144h5v5h-5zM172,149h5v5h-5zM162,154h25v5h-25zM192,124h5v5h-5zM212,124h5v5h-5zM192,129h10v5h-10zM212,129h5v5h-5zM192,134h5v5h-5zM202,134h5v5h-5zM212,134h5v5h-5zM192,139h5v5h-5zM202,139h5v5h-5zM212,139h5v5h-5zM192,144h5v5h-5zM207,144h10v5h-10zM192,149h5v5h-5zM212,149h5v5h-5zM192,154h5v5h-5zM212,154h5v5h-5zM222,124h25v5h-25zM232,129h5v5h-5zM232,134h5v5h-5zM232,139h5v5h-5zM232,144h5v5h-5zM232,149h5v5h-5zM222,154h25v5h-25zM257,124h20v5h-20zM252,129h5v5h-5zM252,134h5v5h-5zM257,139h15v5h-15zM272,144h5v5h-5zM272,149h5v5h-5zM252,154h20v5h-20z" />
+</vector>
