@@ -77,11 +77,15 @@ jobs:
             echo "-- manifiesto:"
             "$BT/aapt2" dump xmltree --file AndroidManifest.xml LUZLINIS-TV.apk \
               | grep -oE 'android\.intent\.(category|action)\.[A-Z_]+|res/android:banner|E: queries' | sort | uniq -c || true
-            echo "-- firma:"
-            "$BT/apksigner" verify --print-certs LUZLINIS-TV.apk | grep -E 'Signer #1 certificate SHA-256' || true
+            echo "-- firma (apksigner $(basename "$BT")):"
+            "$BT/apksigner" verify -v --print-certs LUZLINIS-TV.apk 2>&1 | head -n 14 || true
+            echo "-- firma (keytool):"
+            keytool -printcert -jarfile LUZLINIS-TV.apk 2>&1 | grep -E 'Owner:|SHA256:|Signature algorithm' | head -n 4 || true
+            echo "-- huella esperada (keystore del repositorio):"
+            keytool -list -v -keystore app/luzlinis.keystore -storepass luzlinis 2>/dev/null | grep -E 'SHA256:' | head -n 1 || true
           } > apk-info.txt 2>&1
           { echo '### Datos del APK'; echo '```'; cat apk-info.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          msg=$(head -c 3000 apk-info.txt)
+          msg=$(head -c 5000 apk-info.txt)
           msg="${msg//'%'/'%25'}"; msg="${msg//$'\r'/'%0D'}"; msg="${msg//$'\n'/'%0A'}"
           echo "::notice title=Datos del APK::$msg"
 
