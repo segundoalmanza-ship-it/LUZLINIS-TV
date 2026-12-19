@@ -10,7 +10,7 @@ Está pensado para ir fluido: la pantalla aparece primero y las apps se cargan e
 - **Fondo personalizable**: el botón *Fondo* alterna entre Atardecer, Neón, Océano, Noche y Negro, y recuerda tu elección.
 - **Ajustes** a un clic desde la parte de arriba.
 - **Reloj y fecha**.
-- **Pantalla de inicio real**: puede ser el launcher predeterminado y responde al botón Inicio. *Atrás* no lo cierra, y pulsar *Inicio* estando dentro vuelve arriba.
+- **Preparado como pantalla de inicio**: se puede registrar como launcher predeterminado (ver más abajo). *Atrás* no lo cierra, y pulsar *Inicio* estando dentro vuelve arriba.
 
 ## Instalarlo en la TV
 
@@ -34,12 +34,15 @@ adb connect IP_DE_LA_TV:5555
 adb shell cmd package set-home-activity com.luzlinis.tv/.MainActivity
 ```
 
+Ojo: algunas TV (también el emulador de Android TV 14 con el que se ha probado) siguen abriendo su launcher de fábrica con el botón Inicio aunque el comando diga que ha funcionado. Si te pasa, LUZLINIS se abre igualmente desde tus aplicaciones como cualquier otra app.
+
 Si no te convence, desinstalar LUZLINIS devuelve el botón Inicio al launcher original.
 
 ## Compilar
 
 - **Automático**: en cada push a cualquier rama (pestaña Actions → *Compilar APK*). El APK queda como archivo adjunto de esa ejecución; solo los push a `main` lo publican en Releases.
 - **A mano**: Actions → *Compilar APK* → *Run workflow*.
+- **Probar sin TV**: Actions → *Probar en emulador* → *Run workflow*. Instala el APK en un emulador de Android TV, lo maneja con un mando virtual (flechas, OK, Atrás, Inicio) y deja el resultado en las anotaciones de la ejecución y las capturas en el archivo adjunto.
 - **En local**: `./gradlew assembleRelease` (el APK queda en `app/build/outputs/apk/release/`).
 
 ## Notas técnicas

@@ -3,10 +3,10 @@ name: Probar en emulador
 # Compila el APK, lo instala en un emulador de Android TV y comprueba que arranca,
 # que no se cierra con un error y que el mando mueve el foco entre botones y tarjetas.
 # Se lanza a mano: pestaña Actions → "Probar en emulador" → Run workflow.
+# El resultado queda en las anotaciones de la ejecución, y las capturas y el registro,
+# en el archivo adjunto "prueba-emulador".
 on:
   workflow_dispatch:
-  push:
-    branches: [ "claude/**" ] # TEMPORAL, solo mientras se pone a punto la prueba
 
 concurrency:
   group: emulador-${{ github.ref }}
