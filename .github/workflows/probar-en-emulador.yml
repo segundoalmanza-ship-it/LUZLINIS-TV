@@ -3,6 +3,8 @@ name: Probar en emulador
 # Compila el APK, lo instala en un emulador de Android TV y lo maneja con un mando virtual:
 # comprueba que arranca, que no se cierra con un error, el tiempo, las filas (Gemini, canales, apps),
 # la reproducción de canales, «Mis apps», el apartado «Activar» y el servicio «Mantener inicio».
+# Al final prueba el mando a fondo: teclas mantenidas, el foco al cambiar favoritas u ocultas, la pantalla
+# «Probar mando» y cientos de pulsaciones aleatorias con semilla fija (el detalle queda en fuzz.txt).
 #
 # Se lanza de dos maneras:
 #  - a mano: pestaña Actions → "Probar en emulador" → Run workflow;
@@ -93,7 +95,7 @@ jobs:
           python3 .github/scripts/reducir-capturas.py prueba-emulador /tmp/resultados || true
           cp prueba-emulador/*.txt prueba-emulador/*.json /tmp/resultados/ 2>/dev/null || true
           rm -f /tmp/resultados/logcat.txt
-          grep -E 'LuzPlayer|LuzInicio|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
+          grep -E 'LuzPlayer|LuzInicio|LuzMando|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
           cd /tmp/resultados
           git init -q -b claude/resultados-prueba
           git config user.name "github-actions[bot]"

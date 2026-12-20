@@ -12,6 +12,8 @@ Está pensado para ir fluido: la pantalla aparece primero y las apps se cargan e
 - **Gemini**: franja que abre Gemini si está instalado; si no, el asistente de voz de la TV. No lleva ningún logotipo.
 - **Canales en directo**: reproductor propio con emisiones oficiales y gratuitas. Con el mando: ◀ ▶ (o ▲ ▼, o canal +/−) cambian de canal, OK enseña la información, Atrás vuelve al inicio.
 - **Mis apps**: añadir y descargar apps nuevas (abre la tienda de la TV, Downloader o busca por nombre) y cambiar las que ya tienes: favoritas, ordenarlas, ocultarlas, ver su información o desinstalarlas. También se abre ese menú manteniendo pulsado OK sobre una app (o con la tecla Menú del mando).
+- **Mando a prueba de fallos**: el foco nunca se queda «perdido» (si una tarjeta desaparece al ocultarla o marcarla como favorita, el foco pasa a la misma app o a su vecina; y si se perdiera por otro motivo, vuelve solo en menos de un segundo); mantener OK sobre una app abre su menú sin activar nada por error al soltar; la tecla Menú abre «Mis apps» desde cualquier sitio; y en los canales también funcionan siguiente/anterior, rebobinar/avanzar e Info.
+- **Probar mando**: la última tarjeta de la pantalla enseña qué botones de tu mando llegan de verdad a la TV (cada uno se marca en verde al pulsarlo, con su nombre y código). Se sale pulsando Atrás dos veces.
 - **Activar**: ayudas para que el botón Inicio abra LUZLINIS (ver más abajo).
 - **Fondo personalizable** (Atardecer, Neón, Océano, Noche, Negro), **Ajustes** y **reloj**.
 
@@ -62,7 +64,7 @@ La lista está en `app/src/main/assets/canales.json`. Cada canal lleva `id`, `no
 
 - **Automático**: en cada push a cualquier rama (pestaña Actions → *Compilar APK*). El APK queda como archivo adjunto de esa ejecución; solo los push a `main` lo publican en Releases.
 - **A mano**: Actions → *Compilar APK* → *Run workflow*.
-- **Probar sin TV**: Actions → *Probar en emulador* → *Run workflow* (o un commit en una rama `claude/**` cuyo mensaje contenga `[probar]`). Instala el APK en un emulador de Android TV, lo maneja con un mando virtual y deja el resultado en las anotaciones de la ejecución y las capturas en el archivo adjunto. Comprueba también qué canales responden desde los servidores de GitHub.
+- **Probar sin TV**: Actions → *Probar en emulador* → *Run workflow* (o un commit en una rama `claude/**` cuyo mensaje contenga `[probar]`). Instala el APK en un emulador de Android TV, lo maneja con un mando virtual y deja el resultado en las anotaciones de la ejecución y las capturas en el archivo adjunto. Comprueba también qué canales responden desde los servidores de GitHub, recorre todos los botones con las flechas y hace cientos de pulsaciones aleatorias (con semilla fija para poder repetirlas) para comprobar que el foco nunca se pierde y nada se cuelga.
 - **En local**: `./gradlew assembleRelease` (el APK queda en `app/build/outputs/apk/release/`).
 
 ## Datos y privacidad

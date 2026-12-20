@@ -1,6 +1,8 @@
 package com.luzlinis.tv
 
 import android.text.format.DateFormat
+import android.util.Log
+import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -37,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -44,7 +47,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -75,7 +80,7 @@ class HomeAcciones(
     val desinstalar: (AppEntry) -> Unit,
 )
 
-internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, MIS_APPS }
+internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, MIS_APPS, MANDO }
 
 private const val HUECO = 14
 
@@ -91,16 +96,21 @@ fun HomeScreen(
     tiempoEstado: TiempoEstado,
     ciudad: Ciudad,
     inicioFijo: Boolean,
+    ventanaConFoco: Boolean,
     personalizar: PersonalizarApps,
     acciones: HomeAcciones,
 ) {
     val contexto = LocalContext.current
     val ligero = remember { esDispositivoLigero(contexto) }
     val gridState = rememberLazyGridState()
-    val primerFoco = remember { FocusRequester() }
+    val foco = remember { GestorFoco() }
     val focoGemini = remember { FocusRequester() }
     var panel by remember { mutableStateOf(Panel.NINGUNO) }
     var appElegida by remember { mutableStateOf<AppEntry?>(null) }
+
+    // ¿Hay algo con el foco dentro del inicio? [0] = ahora mismo, [1] = ya lo hubo alguna vez.
+    // Lo anota el propio inicio (ver el onFocusChanged de la raíz).
+    val raizConFoco = remember { BooleanArray(2) }
 
     // Favoritas (en su orden) y el resto de apps visibles.
     val favoritasClaves = personalizar.favoritas
@@ -111,6 +121,8 @@ fun HomeScreen(
         apps.filter { it.key !in ocultas && it.key !in favoritasClaves }
     }
     val hayApps = favoritasApps.isNotEmpty() || resto.isNotEmpty()
+    // Todas las apps visibles en el orden de la pantalla: sirve para saber a dónde devolver el foco.
+    val visibles = remember(favoritasApps, resto) { favoritasApps + resto }
 
     // Tamaños según el ancho de la pantalla: apps pequeñas, y más columnas cuanto más grande es la TV.
     val anchoPantalla = LocalConfiguration.current.screenWidthDp
@@ -144,23 +156,87 @@ fun HomeScreen(
     // En una pantalla de inicio, «Atrás» no debe cerrarla.
     BackHandler { }
 
+    // Sitio de una app dentro de la cuadrícula: Gemini, [rótulo y fila de canales], [rótulo y favoritas], rótulo y apps.
+    fun indiceEnCuadricula(clave: String): Int {
+        var i = 1
+        if (canales.isNotEmpty()) i += 2
+        if (favoritasApps.isNotEmpty()) {
+            i += 1
+            val enFavoritas = favoritasApps.indexOfFirst { it.key == clave }
+            if (enFavoritas >= 0) return i + enFavoritas
+            i += favoritasApps.size
+        }
+        i += 1
+        val enResto = resto.indexOfFirst { it.key == clave }
+        return if (enResto >= 0) i + enResto else -1
+    }
+
+    // Devuelve el foco a donde estaba: a la misma app si sigue visible; si no, a la que ocupa su sitio; si no, a la primera.
+    val restaurar: suspend (String) -> Unit = restaurando@{ motivo ->
+        val clave = foco.ultimaClave
+        val destino: String? = when {
+            visibles.isEmpty() -> null
+            clave != null && visibles.any { it.key == clave } -> clave
+            else -> visibles[foco.ultimaPosicion.coerceIn(0, visibles.size - 1)].key
+        }
+        Log.i("LuzMando", "foco-restaurado motivo=$motivo destino=${destino ?: "ninguno"}")
+        if (destino == null) {
+            if (loaded) runCatching { focoGemini.requestFocus() }
+            return@restaurando
+        }
+        if (foco.pedir(destino)) return@restaurando
+        // La tarjeta no está dibujada (está fuera de pantalla): se acerca y se vuelve a pedir.
+        val indice = indiceEnCuadricula(destino)
+        if (indice >= 0) gridState.scrollToItem(indice)
+        repeat(3) {
+            withFrameNanos { }
+            if (foco.pedir(destino)) return@restaurando
+        }
+    }
+    val restaurarActual = rememberUpdatedState(restaurar)
+    val ventanaActual = rememberUpdatedState(ventanaConFoco)
+
     // Foco inicial: la primera app. Si no cabe en pantalla todavía, el banner de arriba.
     LaunchedEffect(hayApps) {
         if (hayApps) {
+            val primera = visibles.first().key
             repeat(4) {
                 withFrameNanos { }
-                if (runCatching { primerFoco.requestFocus() }.isSuccess) return@LaunchedEffect
+                if (foco.pedir(primera)) return@LaunchedEffect
                 delay(100)
             }
             runCatching { focoGemini.requestFocus() }
         }
     }
 
-    // Tras cambiar favoritas u ocultas, el foco vuelve a la primera app (la tarjeta pudo cambiar de sitio).
-    LaunchedEffect(favoritasClaves, ocultas) {
+    // Tras cambiar favoritas, ocultas o la lista de apps, la tarjeta que tenía el foco pudo cambiar de sitio
+    // o desaparecer: el foco la sigue (o pasa a la vecina) en vez de saltar a otro lugar.
+    LaunchedEffect(favoritasClaves, ocultas, apps) {
         withFrameNanos { }
         withFrameNanos { }
-        runCatching { primerFoco.requestFocus() }
+        if (raizConFoco[1] && !raizConFoco[0]) restaurarActual.value("cambio-de-lista")
+    }
+
+    // Red de seguridad: si el foco se pierde por cualquier otro motivo, vuelve solo, sin esperar a que se pulse algo.
+    // Solo actúa si el foco falta durante más de 0,4 s y como mucho 5 veces seguidas.
+    LaunchedEffect(Unit) {
+        var sinFoco = 0
+        var intentos = 0
+        while (true) {
+            delay(200)
+            val perdido = ventanaActual.value && raizConFoco[1] && !raizConFoco[0]
+            if (!perdido) {
+                sinFoco = 0
+                intentos = 0
+                continue
+            }
+            sinFoco++
+            if (sinFoco >= 2 && intentos < 5) {
+                sinFoco = 0
+                intentos++
+                restaurarActual.value("vigilante")
+            }
+        }
     }
 
     // Pulsar Inicio estando ya en el launcher: cerrar paneles, volver arriba y a la primera app.
@@ -170,13 +246,30 @@ fun HomeScreen(
             appElegida = null
             gridState.scrollToItem(0)
             withFrameNanos { }
-            runCatching { primerFoco.requestFocus() }
+            visibles.firstOrNull()?.let { foco.pedir(it.key) }
         }
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .onFocusChanged {
+                raizConFoco[0] = it.hasFocus
+                if (it.hasFocus) raizConFoco[1] = true
+            }
+            // Menú (y teclas parecidas) fuera de una app: abre «Mis apps». Sobre una app abre el menú de esa app.
+            .onKeyEvent { evento ->
+                val tecla = evento.nativeKeyEvent
+                if (Mando.esOpciones(tecla.keyCode)) {
+                    if (tecla.action == KeyEvent.ACTION_DOWN && tecla.repeatCount == 0) {
+                        Log.i("LuzMando", "opciones-generales tecla=${Mando.nombre(tecla.keyCode)}")
+                        panel = Panel.MIS_APPS
+                    }
+                    true
+                } else {
+                    false
+                }
+            }
             .background(Brush.verticalGradient(wallpaper.colors)),
     ) {
         FondoAnimado(ligero)
@@ -245,10 +338,14 @@ fun HomeScreen(
                             app = app,
                             entrada = rememberEntrada(i + 4, intro),
                             pulso = pulso,
-                            peticion = if (i == 0) primerFoco else null,
+                            peticion = foco.de(app.key),
                             favorita = true,
                             onClick = { acciones.lanzarApp(app) },
                             onMenu = { appElegida = app },
+                            onEnfocar = {
+                                foco.ultimaClave = app.key
+                                foco.ultimaPosicion = i
+                            },
                         )
                     }
                 }
@@ -261,10 +358,14 @@ fun HomeScreen(
                         app = app,
                         entrada = rememberEntrada(i + 6, intro),
                         pulso = pulso,
-                        peticion = if (i == 0 && favoritasApps.isEmpty()) primerFoco else null,
+                        peticion = foco.de(app.key),
                         favorita = false,
                         onClick = { acciones.lanzarApp(app) },
                         onMenu = { appElegida = app },
+                        onEnfocar = {
+                            foco.ultimaClave = app.key
+                            foco.ultimaPosicion = favoritasApps.size + i
+                        },
                     )
                 }
                 item(key = "mas") {
@@ -274,6 +375,15 @@ fun HomeScreen(
                         entrada = rememberEntrada(resto.size + 6, intro),
                         pulso = pulso,
                         onClick = acciones.abrirTienda,
+                    )
+                }
+                item(key = "mando") {
+                    AccionTile(
+                        emoji = "🎮",
+                        texto = "Probar mando",
+                        entrada = rememberEntrada(resto.size + 7, intro),
+                        pulso = pulso,
+                        onClick = { panel = Panel.MANDO },
                     )
                 }
                 if (loaded && !hayApps) {
@@ -308,6 +418,7 @@ fun HomeScreen(
                 alElegirApp = { appElegida = it },
                 alCerrar = { panel = Panel.NINGUNO },
             )
+            Panel.MANDO -> PanelProbarMando(alCerrar = { panel = Panel.NINGUNO })
             Panel.NINGUNO -> Unit
         }
 

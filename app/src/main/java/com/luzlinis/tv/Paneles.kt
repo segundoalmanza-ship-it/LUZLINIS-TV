@@ -1,5 +1,6 @@
 package com.luzlinis.tv
 
+import android.view.KeyEvent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,6 +41,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -53,14 +55,20 @@ import androidx.compose.ui.window.DialogProperties
 
 // ------------------------------------------------------------------ piezas comunes
 
-/** Ventana flotante sobre el inicio. «Atrás» del mando la cierra (o vuelve un paso, según [alAtras]). */
+/**
+ * Ventana flotante sobre el inicio. «Atrás» del mando la cierra (o vuelve un paso, según [alAtras]).
+ * [alTecla] ve primero todas las teclas del panel (si devuelve true, nadie más las recibe).
+ * Además, un OK que ya estaba pulsado al abrirse el panel no activa nada (ver [FiltroOk]).
+ */
 @Composable
 internal fun PanelBase(
     titulo: String,
     alAtras: () -> Unit,
     ancho: Dp = 780.dp,
+    alTecla: ((KeyEvent) -> Boolean)? = null,
     contenido: @Composable ColumnScope.() -> Unit,
 ) {
+    val filtro = remember { FiltroOk(titulo) }
     Dialog(
         onDismissRequest = alAtras,
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -68,6 +76,14 @@ internal fun PanelBase(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .onPreviewKeyEvent { evento ->
+                    val tecla = evento.nativeKeyEvent
+                    when {
+                        alTecla != null && alTecla(tecla) -> true
+                        filtro.descartar(tecla) -> true
+                        else -> false
+                    }
+                }
                 .background(Color(0xCC05030D)),
             contentAlignment = Alignment.Center,
         ) {

@@ -3,6 +3,8 @@
 # Instala el APK, lo abre y comprueba, manejándolo con un mando virtual (flechas, OK, Atrás, Menú, Inicio):
 # que arranca sin errores, el tiempo, las filas (Gemini, canales, apps), la reproducción de canales,
 # «Mis apps» (favoritas y menú de cada app), el apartado «Activar» y el servicio «Mantener inicio».
+# Al final carga probar-mando.sh: mantener teclas pulsadas, el foco tras cambiar favoritas u ocultas,
+# la pantalla «Probar mando» y cientos de pulsaciones aleatorias con semilla fija.
 # Deja capturas y un resumen en prueba-emulador/.
 # Uso: probar-en-emulador.sh <ruta-al-apk>   (se ejecuta desde la raíz del repositorio)
 set -u
@@ -211,7 +213,7 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-adb logcat -v time -s LuzPlayer:I LuzInicio:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+adb logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 
 nota "== Instalación =="
@@ -385,6 +387,14 @@ if ir_a_canal dw-es "DW Español"; then
     marca=$(marca_registro)
     tecla KEYCODE_DPAD_LEFT 1
     if espera_estado dw-es "$marca" CARGANDO 8; then bien "IZQUIERDA vuelve al canal anterior"; else fallo "IZQUIERDA no volvió al canal anterior"; fi
+    marca=$(marca_registro)
+    tecla KEYCODE_MEDIA_NEXT 1
+    if espera_estado "$siguiente" "$marca" CARGANDO 8; then bien "la tecla «Siguiente» del mando cambia de canal"; else fallo "la tecla «Siguiente» del mando no cambió de canal"; fi
+    marca=$(marca_registro)
+    tecla KEYCODE_MEDIA_PREVIOUS 1
+    if espera_estado dw-es "$marca" CARGANDO 8; then bien "la tecla «Anterior» del mando vuelve al canal anterior"; else fallo "la tecla «Anterior» del mando no volvió al canal anterior"; fi
+    tecla KEYCODE_MENU 1
+    if cima | grep -q "$PKG/.PlayerActivity"; then bien "la tecla Menú no saca del reproductor"; else fallo "la tecla Menú sacó del reproductor: $(cima)"; fi
   else
     fallo "«DW Español» no llegó a reproducirse: $(estado_canal dw-es "$marca")"
     nota "pantalla del reproductor: $(textos_de "$(ui)" 300)"
@@ -633,6 +643,10 @@ tecla KEYCODE_HOME 4
 c=$(cima)
 nota "tras pulsar Inicio desde Ajustes: $c"
 if echo "$c" | grep -q "$PKG"; then bien "el botón Inicio del mando abre LUZLINIS"; else info "el botón Inicio abre otro launcher (en muchas TV el de fábrica no se puede sustituir sin ADB)"; fi
+
+# Pruebas del mando: mantener teclas, que el foco siga a la app, «Probar mando» y pulsaciones aleatorias.
+reiniciar
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/probar-mando.sh"
 
 nota "== Estado final =="
 kill "$LOGPID" 2> /dev/null

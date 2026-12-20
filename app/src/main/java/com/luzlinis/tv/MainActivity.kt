@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
     private var homeTick by mutableIntStateOf(0)
     private var resumeTick by mutableIntStateOf(0)
     private var inicioFijo by mutableStateOf(false)
+    private var ventanaConFoco by mutableStateOf(true)
 
     private var ciudad by mutableStateOf(Ciudades.predeterminada())
     private var tiempo by mutableStateOf<Tiempo?>(null)
@@ -84,6 +85,7 @@ class MainActivity : ComponentActivity() {
                 tiempoEstado = tiempoEstado,
                 ciudad = ciudad,
                 inicioFijo = inicioFijo,
+                ventanaConFoco = ventanaConFoco,
                 personalizar = personalizar,
                 acciones = acciones,
             )
@@ -132,6 +134,12 @@ class MainActivity : ComponentActivity() {
         Activacion.alReanudarLauncher(this)
         inicioFijo = Activacion.inicioFijo(this)
         resumeTick++
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Cuando un panel, otra app o el aviso del sistema están delante, el inicio no debe tocar el foco.
+        ventanaConFoco = hasFocus
     }
 
     override fun onNewIntent(intent: Intent) {

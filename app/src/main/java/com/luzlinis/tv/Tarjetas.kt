@@ -1,6 +1,5 @@
 package com.luzlinis.tv
 
-import android.view.KeyEvent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,6 +24,8 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,40 +46,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.input.key.KeyEvent as TeclaCompose
-
-/**
- * Pulsación larga de OK (o tecla Menú) sobre una tarjeta: abre el menú de esa app.
- * [marca] recuerda que ya se abrió el menú, para que al soltar OK no se abra también la app.
- */
-internal fun teclaLarga(evento: TeclaCompose, marca: BooleanArray, abrirMenu: () -> Unit): Boolean {
-    val e = evento.nativeKeyEvent
-    if (e.keyCode == KeyEvent.KEYCODE_MENU) {
-        if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) abrirMenu()
-        return true
-    }
-    val esOk = e.keyCode == KeyEvent.KEYCODE_DPAD_CENTER ||
-        e.keyCode == KeyEvent.KEYCODE_ENTER ||
-        e.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
-    if (!esOk) return false
-
-    if (e.action == KeyEvent.ACTION_DOWN) {
-        if (e.repeatCount == 0) {
-            marca[0] = false
-            return false
-        }
-        if (!marca[0]) {
-            marca[0] = true
-            abrirMenu()
-        }
-        return true
-    }
-    if (e.action == KeyEvent.ACTION_UP && marca[0]) {
-        marca[0] = false
-        return true
-    }
-    return false
-}
 
 private val FONDOS_CANAL = listOf(
     listOf(Color(0xFF3B2A8F), Color(0xFF8E2A9E)),
@@ -100,11 +67,14 @@ internal fun AppTile(
     favorita: Boolean,
     onClick: () -> Unit,
     onMenu: () -> Unit,
+    onEnfocar: () -> Unit,
 ) {
     var enfocado by remember { mutableStateOf(false) }
     val efecto = rememberEfectoFoco(enfocado, 1.09f)
     val forma = RoundedCornerShape(12.dp)
-    val marcaLarga = remember { BooleanArray(1) }
+    val alcance = rememberCoroutineScope()
+    val menuActual = rememberUpdatedState(onMenu)
+    val larga = remember { PulsacionLarga(alcance) { menuActual.value() } }
 
     Box(
         modifier = Modifier
@@ -119,8 +89,11 @@ internal fun AppTile(
             .clip(forma)
             .background(LuzColors.Tile)
             .then(if (peticion != null) Modifier.focusRequester(peticion) else Modifier)
-            .onFocusChanged { enfocado = it.isFocused }
-            .onPreviewKeyEvent { teclaLarga(it, marcaLarga, onMenu) }
+            .onFocusChanged {
+                enfocado = it.isFocused
+                if (it.isFocused) onEnfocar() else larga.cancelar()
+            }
+            .onPreviewKeyEvent { larga.alEvento(it.nativeKeyEvent) }
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
