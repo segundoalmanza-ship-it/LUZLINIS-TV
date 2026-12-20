@@ -2,6 +2,7 @@ package com.luzlinis.tv
 
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.graphics.Bitmap
@@ -24,6 +25,8 @@ data class AppEntry(
     val isBanner: Boolean,
     /** true si la app está pensada para TV (categoría LEANBACK_LAUNCHER). */
     val leanback: Boolean,
+    /** true si viene instalada de fábrica con la TV (no se ofrece desinstalarla). */
+    val esSistema: Boolean,
 )
 
 object AppLoader {
@@ -83,6 +86,7 @@ object AppLoader {
             image = image,
             isBanner = isBanner,
             leanback = leanback,
+            esSistema = (activity.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
         )
     }
 

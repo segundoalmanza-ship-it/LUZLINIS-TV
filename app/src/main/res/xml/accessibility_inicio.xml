@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Servicio «Mantener inicio». Solo pide un tipo de evento: el cambio de ventana
+  (qué pantalla se abre). No puede leer el contenido de la pantalla.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/inicio_fijo_descripcion"
+    android:notificationTimeout="50" />

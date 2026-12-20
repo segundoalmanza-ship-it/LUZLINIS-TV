@@ -17,7 +17,7 @@ android {
         minSdk = 21
         targetSdk = 35
         versionCode = runNumber
-        versionName = "0.2.$runNumber"
+        versionName = "0.3.$runNumber"
     }
 
     signingConfigs {
@@ -78,4 +78,8 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.animation:animation-core")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+
+    // Reproductor de los canales por internet (emisiones HLS .m3u8).
+    implementation("androidx.media3:media3-exoplayer:1.5.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.5.1")
 }

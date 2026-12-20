@@ -8,6 +8,12 @@
         android:name="android.software.leanback"
         android:required="false" />
 
+    <!-- El tiempo (Open-Meteo), la lista de canales y los canales en directo. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Solo para enseñar el aviso de Android «¿Desinstalar esta app?». Nada se borra sin que la persona acepte. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
     <!-- Android 11+: sin esto el launcher no "ve" las demás aplicaciones instaladas. -->
     <queries>
         <intent>
@@ -18,6 +24,13 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Para reconocer el inicio de fábrica de la TV (apartado «Activar»). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- Sección Gemini: si la app de Gemini está instalada, se abre directamente. -->
+        <package android:name="com.google.android.apps.bard" />
     </queries>
 
     <application
@@ -47,5 +60,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Reproductor de los canales por internet. Solo lo abre el propio launcher. -->
+        <activity
+            android:name=".PlayerActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:exported="false"
+            android:theme="@style/Theme.Luzlinis.Player" />
+
+        <!-- «Mantener inicio»: opcional, solo funciona si lo activas en Accesibilidad. -->
+        <service
+            android:name=".InicioFijoService"
+            android:exported="true"
+            android:label="@string/inicio_fijo_nombre"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_inicio" />
+        </service>
     </application>
 </manifest>

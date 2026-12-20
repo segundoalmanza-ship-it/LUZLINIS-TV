@@ -2,15 +2,18 @@
 
 Launcher minimalista para Android TV / Google TV con colores de atardecer neón (rosa, naranja, violeta), sin utilizar logotipos ni elementos oficiales de videojuegos.
 
-Está pensado para ir fluido: la pantalla aparece primero y las apps se cargan en segundo plano, los iconos se guardan en memoria y las animaciones son ligeras.
+Está pensado para ir fluido: la pantalla aparece primero y las apps se cargan en segundo plano, los iconos se guardan en memoria y las animaciones se dibujan sin recomponer la pantalla. En TV con poca memoria se quitan los adornos más pesados.
 
 ## Qué incluye
 
-- **Cuadrícula de aplicaciones** con banner o icono, ordenadas de la A a la Z y hecha para el mando (flechas + OK).
-- **Fondo personalizable**: el botón *Fondo* alterna entre Atardecer, Neón, Océano, Noche y Negro, y recuerda tu elección.
-- **Ajustes** a un clic desde la parte de arriba.
-- **Reloj y fecha**.
-- **Preparado como pantalla de inicio**: se puede registrar como launcher predeterminado (ver más abajo). *Atrás* no lo cierra, y pulsar *Inicio* estando dentro vuelve arriba.
+- **Pantalla en filas**: Gemini, Canales en directo, Favoritas y Aplicaciones. Las tarjetas son pequeñas (5, 7 u 8 columnas según el tamaño de la TV) y hechas para el mando (flechas + OK).
+- **Animaciones**: al enfocar una tarjeta rebota al agrandarse, aparece un borde de color con halo y un destello la cruza; al abrir, las tarjetas entran de una en una; el fondo tiene manchas de luz que se mueven despacio.
+- **El tiempo**: botón arriba con la temperatura. Al abrirlo: tiempo de ahora, previsión de 5 días y selector de ciudad (por defecto, la de la zona horaria de la TV).
+- **Gemini**: franja que abre Gemini si está instalado; si no, el asistente de voz de la TV. No lleva ningún logotipo.
+- **Canales en directo**: reproductor propio con emisiones oficiales y gratuitas. Con el mando: ◀ ▶ (o ▲ ▼, o canal +/−) cambian de canal, OK enseña la información, Atrás vuelve al inicio.
+- **Mis apps**: añadir y descargar apps nuevas (abre la tienda de la TV, Downloader o busca por nombre) y cambiar las que ya tienes: favoritas, ordenarlas, ocultarlas, ver su información o desinstalarlas. También se abre ese menú manteniendo pulsado OK sobre una app (o con la tecla Menú del mando).
+- **Activar**: ayudas para que el botón Inicio abra LUZLINIS (ver más abajo).
+- **Fondo personalizable** (Atardecer, Neón, Océano, Noche, Negro), **Ajustes** y **reloj**.
 
 ## Instalarlo en la TV
 
@@ -21,38 +24,63 @@ Cada vez que se actualiza `main`, GitHub compila el APK y lo deja en **Releases*
 
    `github.com/segundoalmanza-ship-it/LUZLINIS-TV/releases/download/latest/LUZLINIS-TV.apk`
 
-3. Instala. Para actualizar, repite los pasos: se instala encima y se conserva el fondo elegido.
+3. Instala. Para actualizar, repite los pasos: se instala encima y se conservan el fondo, la ciudad, las favoritas y las apps ocultas.
 
 Aparecerá como **LUZLINIS** en tus aplicaciones.
 
-## Usarlo con el botón Inicio
+## Dejar LUZLINIS como inicio (botón «Activar»)
 
-Android TV no siempre ofrece un ajuste para cambiar de launcher. En muchas TV funciona con ADB (con la depuración por red activada en la TV):
+Que el botón Inicio abra LUZLINIS depende mucho del modelo de TV, así que hay dos caminos y se pueden usar a la vez:
+
+1. **Elegir LUZLINIS como inicio**: pide a Android que lo use como pantalla de inicio. En algunas TV funciona; en otras no deja elegir.
+2. **«Mantener inicio»** (servicio de Accesibilidad, opcional): cuando la TV abre su inicio de fábrica, abre LUZLINIS en su lugar. Solo recibe el aviso de «se abrió otra pantalla»: no puede leer el contenido de la pantalla y no guarda ni envía nada. Lleva protecciones para no dejar la TV en bucle (no actúa mientras se configura la TV y se detiene unos minutos si algo falla). Si algún día lo necesitas, el botón *Abrir el inicio original* lo deja en pausa 5 minutos.
+
+Si el interruptor de Accesibilidad sale bloqueado (Android 13 y 14 con apps instaladas fuera de la tienda): Ajustes → Aplicaciones → LUZLINIS → «Permitir ajustes restringidos», y vuelve a intentarlo.
+
+También se puede hacer con ADB (depuración por red activada en la TV):
 
 ```
 adb connect IP_DE_LA_TV:5555
 adb shell cmd package set-home-activity com.luzlinis.tv/.MainActivity
+adb shell appops set com.luzlinis.tv ACCESS_RESTRICTED_SETTINGS allow
+adb shell settings put secure enabled_accessibility_services com.luzlinis.tv/com.luzlinis.tv.InicioFijoService
+adb shell settings put secure accessibility_enabled 1
 ```
 
-Ojo: algunas TV (también el emulador de Android TV 14 con el que se ha probado) siguen abriendo su launcher de fábrica con el botón Inicio aunque el comando diga que ha funcionado. Si te pasa, LUZLINIS se abre igualmente desde tus aplicaciones como cualquier otra app.
-
 Si no te convence, desinstalar LUZLINIS devuelve el botón Inicio al launcher original.
+
+## Canales: cómo cambiar la lista
+
+La lista está en `app/src/main/assets/canales.json`. Cada canal lleva `id`, `nombre`, `grupo`, `emoji`, `url` y, si la propia cadena solo lo emite en un país, `solo` (por ejemplo `"ES"`).
+
+- Solo direcciones **https** de emisiones **HLS** (`.m3u8`), hasta 80 canales.
+- Usa únicamente emisiones oficiales y gratuitas que cada cadena publica en abierto.
+- La app mira, como mucho una vez por hora, si hay una lista más nueva en la rama `main`. Para que una lista nueva sustituya a la instalada, sube el número `version`.
+- Las cadenas cambian de dirección de vez en cuando: si un canal deja de verse, la pantalla del reproductor lo explica y basta con corregir su `url` en este archivo.
 
 ## Compilar
 
 - **Automático**: en cada push a cualquier rama (pestaña Actions → *Compilar APK*). El APK queda como archivo adjunto de esa ejecución; solo los push a `main` lo publican en Releases.
 - **A mano**: Actions → *Compilar APK* → *Run workflow*.
-- **Probar sin TV**: Actions → *Probar en emulador* → *Run workflow*. Instala el APK en un emulador de Android TV, lo maneja con un mando virtual (flechas, OK, Atrás, Inicio) y deja el resultado en las anotaciones de la ejecución y las capturas en el archivo adjunto.
+- **Probar sin TV**: Actions → *Probar en emulador* → *Run workflow* (o un commit en una rama `claude/**` cuyo mensaje contenga `[probar]`). Instala el APK en un emulador de Android TV, lo maneja con un mando virtual y deja el resultado en las anotaciones de la ejecución y las capturas en el archivo adjunto. Comprueba también qué canales responden desde los servidores de GitHub.
 - **En local**: `./gradlew assembleRelease` (el APK queda en `app/build/outputs/apk/release/`).
+
+## Datos y privacidad
+
+- Se usa internet para el tiempo, la lista de canales y los canales en directo. Nada de lo que ves en la TV ni la lista de tus apps sale de ella.
+- La ciudad, las favoritas, las apps ocultas y el fondo se guardan solo en la TV.
+- LUZLINIS no descarga ni instala apps por su cuenta: abre la tienda de la TV y Android pide confirmación para instalar o desinstalar.
+- Datos del tiempo: [Open-Meteo.com](https://open-meteo.com/) (licencia CC BY 4.0).
+- Gemini es una marca de Google; esta app no está afiliada a Google ni a ninguna de las cadenas de televisión de la lista.
 
 ## Notas técnicas
 
-- Kotlin + Jetpack Compose, sin librerías de terceros ni TV Material: menos peso y menos cosas que puedan romperse.
+- Kotlin + Jetpack Compose, y Media3 (ExoPlayer, de AndroidX) solo para el vídeo. Sin TV Material: menos peso y menos cosas que puedan romperse.
 - Se muestran las apps con categoría de TV y también las de móvil instaladas a mano.
 - El APK se firma con una clave de pruebas **pública** incluida en el repositorio (`app/luzlinis.keystore`). Sirve para instalar y actualizar en tu TV; no vale para Google Play.
 
 ## Ideas para más adelante
 
 - Imagen de fondo propia
-- Fila de favoritos
-- Ordenar las apps a mano
+- Chat propio con Gemini dentro del launcher (necesita una clave de API personal)
+- Renombrar apps

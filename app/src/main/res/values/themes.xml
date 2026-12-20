@@ -3,4 +3,9 @@
     <style name="Theme.Luzlinis" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/luz_background</item>
     </style>
+
+    <!-- Pantalla del reproductor: negro desde el primer instante, sin destello de color. -->
+    <style name="Theme.Luzlinis.Player" parent="Theme.Luzlinis">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-20",
+  "nota": "Solo emisiones oficiales y gratuitas que cada cadena publica en abierto. «solo» indica el país desde el que la propia cadena permite verla. Para añadir o quitar canales basta con editar este archivo.",
+  "canales": [
+    { "id": "la1", "nombre": "La 1", "grupo": "RTVE", "emoji": "📺", "solo": "ES", "url": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main.m3u8" },
+    { "id": "la2", "nombre": "La 2", "grupo": "RTVE", "emoji": "📺", "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main.m3u8" },
+    { "id": "24h", "nombre": "Canal 24 Horas", "grupo": "RTVE · Noticias", "emoji": "📰", "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8" },
+    { "id": "teledeporte", "nombre": "Teledeporte", "grupo": "RTVE · Deportes", "emoji": "⚽", "solo": "ES", "url": "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8" },
+    { "id": "clan", "nombre": "Clan", "grupo": "RTVE · Infantil", "emoji": "🧸", "solo": "ES", "url": "https://rtvelivestream.rtve.es/rtvesec/clan/clan_main.m3u8" },
+    { "id": "tve-star", "nombre": "TVE Star", "grupo": "RTVE · Series", "emoji": "🎬", "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_1080.m3u8" },
+    { "id": "3cat-info", "nombre": "3Cat Info", "grupo": "Cataluña · Noticias", "emoji": "📰", "url": "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8" },
+    { "id": "canal-sur", "nombre": "Canal Sur Andalucía", "grupo": "Andalucía", "emoji": "📺", "url": "https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8" },
+    { "id": "canal-extremadura", "nombre": "Canal Extremadura", "grupo": "Extremadura", "emoji": "📺", "url": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8" },
+    { "id": "tvg-europa", "nombre": "Galicia TV Europa", "grupo": "Galicia", "emoji": "📺", "url": "https://crtvg-europa.flumotion.cloud/playlist.m3u8" },
+    { "id": "dw-es", "nombre": "DW Español", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8" },
+    { "id": "france24-es", "nombre": "France 24 Español", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://live.france24.com/hls/live/2037220/F24_ES_HI_HLS/master_5000.m3u8" },
+    { "id": "euronews-es", "nombre": "Euronews Español", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8" },
+    { "id": "aljazeera-en", "nombre": "Al Jazeera English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8" },
+    { "id": "dw-en", "nombre": "DW English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8" },
+    { "id": "france24-en", "nombre": "France 24 English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8" },
+    { "id": "redbull", "nombre": "Red Bull TV", "grupo": "Deporte y aventura", "emoji": "🪂", "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8" }
+  ]
+}

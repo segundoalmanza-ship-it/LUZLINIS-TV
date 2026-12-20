@@ -1,24 +1,37 @@
 name: Probar en emulador
 
-# Compila el APK, lo instala en un emulador de Android TV y comprueba que arranca,
-# que no se cierra con un error y que el mando mueve el foco entre botones y tarjetas.
-# Se lanza a mano: pestaña Actions → "Probar en emulador" → Run workflow.
-# El resultado queda en las anotaciones de la ejecución, y las capturas y el registro,
-# en el archivo adjunto "prueba-emulador".
+# Compila el APK, lo instala en un emulador de Android TV y lo maneja con un mando virtual:
+# comprueba que arranca, que no se cierra con un error, el tiempo, las filas (Gemini, canales, apps),
+# la reproducción de canales, «Mis apps», el apartado «Activar» y el servicio «Mantener inicio».
+#
+# Se lanza de dos maneras:
+#  - a mano: pestaña Actions → "Probar en emulador" → Run workflow;
+#  - al subir un cambio a una rama claude/** cuyo mensaje de commit lleve [probar].
+#
+# El resultado queda en las anotaciones de la ejecución. Las capturas y el registro se publican
+# en la rama temporal claude/resultados-prueba (se reescribe en cada prueba) y en el archivo
+# adjunto "prueba-emulador".
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - "claude/**"
 
+# Una prueba nueva de la misma rama cancela la anterior. Un push sin [probar] recibe un grupo propio
+# (su identificador de ejecución) para que, aunque se salte, no cancele una prueba en marcha.
 concurrency:
-  group: emulador-${{ github.ref }}
+  group: "emulador-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[probar]')) && 'prueba' || github.run_id }}"
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   emulador:
+    # Un push solo prueba si su mensaje lleva [probar]: así no se gasta emulador en cada cambio.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[probar]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
 
     steps:
       - name: Descargar el código
@@ -46,6 +59,13 @@ jobs:
       - name: Preparar el visor de capturas
         run: python3 -c 'import PIL' 2>/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil; }
 
+      # Desde los servidores de GitHub: qué canales de la lista responden. Solo avisa, no falla.
+      - name: Comprobar los canales de la lista
+        continue-on-error: true
+        run: |
+          mkdir -p prueba-emulador
+          python3 .github/scripts/verificar-canales.py app/src/main/assets/canales.json prueba-emulador/canales.txt prueba-emulador/canales-resultado.json
+
       - name: Activar KVM (emulador rápido)
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -62,19 +82,25 @@ jobs:
           disable-animations: true
           script: bash .github/scripts/probar-en-emulador.sh LUZLINIS-TV.apk
 
-      # Las capturas también salen como notas de esta ejecución (JPEG reducido en base64),
-      # para poder verlas sin descargar el artefacto.
-      - name: Captura 1, pantalla de inicio
+      # Capturas reducidas y textos, en una rama aparte que se sobrescribe cada vez.
+      - name: Publicar capturas y resultados
         if: always()
-        run: python3 .github/scripts/imagen-a-anotaciones.py prueba-emulador/01-inicio.png inicio
-
-      - name: Captura 2, botón Fondo y fondo Neón
-        if: always()
-        run: python3 .github/scripts/imagen-a-anotaciones.py prueba-emulador/02-fondo.png fondo
-
-      - name: Captura 3, última fila de la cuadrícula
-        if: always()
-        run: python3 .github/scripts/imagen-a-anotaciones.py prueba-emulador/03-abajo.png abajo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d prueba-emulador ] || { echo "No hay resultados que publicar"; exit 0; }
+          rm -rf /tmp/resultados && mkdir -p /tmp/resultados
+          python3 .github/scripts/reducir-capturas.py prueba-emulador /tmp/resultados || true
+          cp prueba-emulador/*.txt prueba-emulador/*.json /tmp/resultados/ 2>/dev/null || true
+          rm -f /tmp/resultados/logcat.txt
+          grep -E 'LuzPlayer|LuzInicio|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
+          cd /tmp/resultados
+          git init -q -b claude/resultados-prueba
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Resultados de la prueba en emulador (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/claude/resultados-prueba
 
       - name: Guardar capturas y resultados
         if: always()
