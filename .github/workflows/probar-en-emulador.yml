@@ -74,6 +74,14 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Gradle y el compilador de Kotlin se quedan en memoria tras compilar; el emulador necesita ese sitio.
+      - name: Liberar memoria antes del emulador
+        run: |
+          ./gradlew --stop || true
+          pkill -f KotlinCompileDaemon || true
+          free -m
+
+      # La salida del emulador (con los mensajes del sistema del móvil) va a un archivo para saber por qué se cae.
       - name: Probar en un emulador de Android TV
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -82,6 +90,7 @@ jobs:
           arch: x86
           profile: tv_1080p
           disable-animations: true
+          emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -verbose -show-kernel > /tmp/emulador.log 2>&1"
           script: bash .github/scripts/probar-en-emulador.sh LUZLINIS-TV.apk
 
       # Capturas reducidas y textos, en una rama aparte que se sobrescribe cada vez.
@@ -94,7 +103,9 @@ jobs:
           rm -rf /tmp/resultados && mkdir -p /tmp/resultados
           python3 .github/scripts/reducir-capturas.py prueba-emulador /tmp/resultados || true
           cp prueba-emulador/*.txt prueba-emulador/*.json /tmp/resultados/ 2>/dev/null || true
-          rm -f /tmp/resultados/logcat.txt
+          rm -f /tmp/resultados/logcat.txt /tmp/resultados/logcat-avisos.txt
+          tail -n 1500 prueba-emulador/logcat-avisos.txt 2>/dev/null | cut -c1-300 > /tmp/resultados/logcat-avisos.txt || true
+          for f in /tmp/emulador*.log; do [ -f "$f" ] && { echo "=== $f"; tail -n 250 "$f" | cut -c1-300; }; done > /tmp/resultados/emulador-salida.txt 2>/dev/null || true
           grep -E 'LuzPlayer|LuzInicio|LuzMando|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
           cd /tmp/resultados
           git init -q -b claude/resultados-prueba

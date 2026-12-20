@@ -21,10 +21,140 @@ mkdir -p "$OUT"
 : > "$OUT/registro.txt"
 fallos=0
 
-nota()  { echo "$*" | tee -a "$OUT/resumen.txt"; }
+# --- Que un emulador caído no deje la prueba colgada ----------------------------------------------------------
+# Una vez el emulador se apagó a mitad de la prueba y los comandos de adb se quedaron esperando más de una hora.
+# Ahora: ningún adb espera sin límite; un vigilante mira cada 5 s si el emulador sigue vivo y, si desaparece (o la
+# prueba no avanza en 20 min), el script guarda un diagnóstico, lo vuelve a arrancar, reinstala la app y sigue.
+ADBREAL=$(command -v adb)
+LATIDO="$OUT/.latido"
+SECCION="(inicio)"
+CAIDAS=0
+PRINCIPAL=$$
+SALIDAEMU=/tmp/emulador.log
+VIGILANTEPID=""
+LOGPID=""
+MUESTREOPID=""
+AVISOSPID=""
+touch "$LATIDO"
+
+adb() {
+  case " $* " in
+    *" logcat "*)
+      case " $* " in
+        *" -d "* | *" -c "*) timeout 120 "$ADBREAL" "$@" ;;
+        *) "$ADBREAL" "$@" ;;
+      esac
+      ;;
+    *) timeout 240 "$ADBREAL" "$@" ;;
+  esac
+}
+
+# «== Apartado ==» se apunta como apartado actual y cada nota cuenta como señal de que la prueba avanza.
+nota()  { echo "$*" | tee -a "$OUT/resumen.txt"; case "$1" in "=="*) SECCION="$*" ;; esac; touch "$LATIDO" 2> /dev/null; }
 bien()  { nota "OK    $*"; }
 info()  { nota "INFO  $*"; }
 fallo() { nota "FALLO $*"; fallos=$((fallos + 1)); }
+
+diagnostico_emulador() {
+  local f="$OUT/emulador-caido-$1.txt"
+  {
+    echo "caída $1 durante: $SECCION   ($(date -u +%T) UTC)"
+    echo "== adb devices"; timeout 10 "$ADBREAL" devices 2>&1
+    echo "== procesos del emulador"; pgrep -af 'qemu|emulator' 2>&1 | cut -c1-200
+    echo "== memoria del equipo (MB)"; free -m 2>&1
+    echo "== lo que más memoria usa"; ps -eo pid,rss,cmd --sort=-rss 2>&1 | head -n 8 | cut -c1-160
+    echo "== mensajes del sistema (dmesg)"; sudo -n dmesg 2>&1 | tail -n 40 | cut -c1-240
+    echo "== salida del emulador (últimas líneas)"; tail -n 150 "$SALIDAEMU" 2>&1 | cut -c1-300
+    echo "== informes de caída del emulador"; ls -la /tmp/android-runner 2>&1 | head -n 20
+    echo "== avisos del móvil justo antes de caer"; tail -n 80 "$OUT/logcat-avisos.txt" 2>&1 | cut -c1-260
+  } > "$f" 2>&1
+}
+
+# Arranca otra vez el mismo emulador, reinstala la app y vuelve a poner el registro en marcha.
+revivir_emulador() {
+  local sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}} i listo=""
+  nota "   reiniciando el emulador…"
+  kill "$LOGPID" "$AVISOSPID" 2> /dev/null
+  pkill -f 'qemu-system' 2> /dev/null
+  pkill -f 'emulator -port' 2> /dev/null
+  sleep 3
+  rm -rf "$HOME"/.android/avd/test.avd/*.lock 2> /dev/null
+  timeout 20 "$ADBREAL" kill-server > /dev/null 2>&1
+  timeout 20 "$ADBREAL" start-server > /dev/null 2>&1
+  SALIDAEMU="/tmp/emulador-$CAIDAS.log"
+  nohup "$sdk/emulator/emulator" -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -verbose -show-kernel > "$SALIDAEMU" 2>&1 &
+  for i in $(seq 1 60); do
+    sleep 5
+    [ "$(timeout 10 "$ADBREAL" shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = "1" ] && { listo=si; break; }
+  done
+  if [ -z "$listo" ]; then
+    nota "== el emulador no volvió a arrancar: se corta la prueba =="
+    rm -f "$OUT/.reviviendo"
+    exit 1
+  fi
+  adb shell input keyevent 82 > /dev/null 2>&1
+  adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
+  adb shell settings put global transition_animation_scale 0 > /dev/null 2>&1
+  adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
+  adb install -r "$APK" > /dev/null 2>&1
+  adb logcat -c
+  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
+  LOGPID=$!
+  "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
+  AVISOSPID=$!
+  nota "   emulador de nuevo en marcha; si algo falla hasta el siguiente apartado puede ser por este reinicio"
+  reiniciar || true
+}
+
+emulador_caido() {
+  CAIDAS=$((CAIDAS + 1))
+  fallo "el emulador dejó de responder durante «$SECCION» ($(cat "$OUT/.alarma" 2> /dev/null))"
+  diagnostico_emulador "$CAIDAS"
+  if [ "$CAIDAS" -gt 8 ]; then
+    nota "== demasiadas caídas del emulador: se corta la prueba =="
+    rm -f "$OUT/.reviviendo"
+    exit 1
+  fi
+  revivir_emulador
+  rm -f "$OUT/.reviviendo"
+  touch "$LATIDO"
+}
+
+# Mira cada 5 s si el emulador sigue vivo; con tres avisos seguidos (o 20 min sin avanzar) avisa al script principal.
+vigilante() {
+  local ausentes=0 estado quieto
+  while sleep 5; do
+    if [ -e "$OUT/.reviviendo" ]; then ausentes=0; continue; fi
+    estado=$(timeout 10 "$ADBREAL" get-state 2> /dev/null | tr -d '\r')
+    if [ "$estado" = "device" ]; then ausentes=0; else ausentes=$((ausentes + 1)); fi
+    quieto=$(( $(date +%s) - $(stat -c %Y "$LATIDO" 2> /dev/null || date +%s) ))
+    if [ "$ausentes" -ge 3 ] || [ "$quieto" -ge 1200 ]; then
+      echo "estado de adb «${estado:-sin dispositivo}» $ausentes veces seguidas; $quieto s sin avanzar" > "$OUT/.alarma"
+      ausentes=0
+      : > "$OUT/.reviviendo"
+      kill -USR1 "$PRINCIPAL" 2> /dev/null
+    fi
+  done
+}
+
+# Memoria libre y lo que ocupa el emulador cada 5 s: si el equipo se queda sin memoria se verá aquí.
+muestreo() {
+  while sleep 5; do
+    printf '%s libre=%sMB disponible=%sMB emulador=%sMB\n' "$(date -u +%T)" \
+      "$(free -m | awk 'NR==2{print $4}')" "$(free -m | awk 'NR==2{print $7}')" \
+      "$(ps -eo rss,comm | awk '/qemu/ {s += $1} END {print int(s / 1024)}')"
+  done >> "$OUT/memoria.txt" 2> /dev/null
+}
+
+trap emulador_caido USR1
+trap 'kill $VIGILANTEPID $MUESTREOPID $AVISOSPID 2> /dev/null' EXIT
+: > "$OUT/memoria.txt"
+: > "$OUT/logcat-avisos.txt"
+rm -f "$OUT/.reviviendo" "$OUT/.alarma"
+vigilante &
+VIGILANTEPID=$!
+muestreo &
+MUESTREOPID=$!
 
 captura() { adb exec-out screencap -p > "$OUT/$1.png" 2> /dev/null; }
 tecla()   { adb shell input keyevent "$1"; sleep "${2:-2}"; }
@@ -228,8 +358,11 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-adb logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
+# Todos los avisos y errores del móvil (el final de este registro se publica con los resultados).
+"$ADBREAL" logcat -v time '*:W' > "$OUT/logcat-avisos.txt" 2>&1 &
+AVISOSPID=$!
 
 nota "== Instalación =="
 res=$(adb install -r "$APK" 2>&1 | tr -d '\r')
