@@ -32,11 +32,18 @@ jobs:
         with:
           cache-provider: basic # caché 100% de código abierto, gratis también en repos privados
 
+      # Maven Central a veces responde «429 Too Many Requests» a los servidores de GitHub: si falla una descarga se repite (hasta 3 veces).
       - name: Compilar el APK
         shell: bash
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleRelease --console=plain 2>&1 | tee build.log
+          for intento in 1 2 3; do
+            if ./gradlew assembleRelease --console=plain 2>&1 | tee build.log; then exit 0; fi
+            grep -qE 'Could not (GET|resolve|get resource)|status code (429|5[0-9][0-9])|Read timed out|Connection reset' build.log || exit 1
+            echo "Falló una descarga (intento $intento de 3); espero y repito."
+            sleep $((intento * 60))
+          done
+          exit 1
 
       # Si algo falla, deja los errores a la vista (resumen de la ejecución y anotación),
       # sin tener que abrir el log completo.

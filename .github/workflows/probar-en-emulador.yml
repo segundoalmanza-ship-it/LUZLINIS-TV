@@ -50,10 +50,20 @@ jobs:
         with:
           cache-provider: basic
 
+      # Maven Central a veces responde «429 Too Many Requests» a los servidores de GitHub: si falla una descarga se repite (hasta 3 veces).
       - name: Compilar el APK
+        id: compilar
+        shell: bash
         run: |
+          set -o pipefail
           chmod +x ./gradlew
-          ./gradlew assembleRelease --console=plain
+          for intento in 1 2 3; do
+            if ./gradlew assembleRelease --console=plain 2>&1 | tee build.log; then exit 0; fi
+            grep -qE 'Could not (GET|resolve|get resource)|status code (429|5[0-9][0-9])|Read timed out|Connection reset' build.log || exit 1
+            echo "Falló una descarga (intento $intento de 3); espero y repito."
+            sleep $((intento * 60))
+          done
+          exit 1
 
       - name: Preparar el APK
         run: cp app/build/outputs/apk/release/*.apk LUZLINIS-TV.apk
@@ -100,7 +110,7 @@ jobs:
 
       # A veces el emulador de GitHub no llega a arrancar (se queda sin autorizar a adb). Si la prueba ni empezó, se repite una vez.
       - name: Probar en un emulador de Android TV (segundo intento si no arrancó)
-        if: failure() && hashFiles('prueba-emulador/resumen.txt') == ''
+        if: failure() && steps.compilar.outcome == 'success' && hashFiles('prueba-emulador/resumen.txt') == ''
         env:
           GH_TOKEN: ${{ github.token }}
           LUZ_ESTRES: ${{ contains(github.event.head_commit.message, '[estres]') && '1' || '' }}
