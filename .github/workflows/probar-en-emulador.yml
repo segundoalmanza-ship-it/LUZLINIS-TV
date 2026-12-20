@@ -82,9 +82,11 @@ jobs:
           free -m
 
       # La salida del emulador va a un archivo para saber por qué se cae si se cae.
+      # Con «[estres]» en el mensaje del commit se hace, en vez de la prueba completa, la prueba de aguante del panel «Fondo».
       - name: Probar en un emulador de Android TV
         env:
           GH_TOKEN: ${{ github.token }}
+          LUZ_ESTRES: ${{ contains(github.event.head_commit.message, '[estres]') && '1' || '' }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -101,6 +103,7 @@ jobs:
         if: failure() && hashFiles('prueba-emulador/resumen.txt') == ''
         env:
           GH_TOKEN: ${{ github.token }}
+          LUZ_ESTRES: ${{ contains(github.event.head_commit.message, '[estres]') && '1' || '' }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34

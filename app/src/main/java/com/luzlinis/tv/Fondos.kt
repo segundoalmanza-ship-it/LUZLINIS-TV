@@ -97,7 +97,7 @@ internal fun FondoPantalla(fondo: FondoElegido, foto: ImageBitmap?, oscurecido: 
             val indice = if (fondo.tipo == TipoFondo.COLOR) fondo.indice else 0
             val colores = LuzBackgrounds.getOrElse(indice) { LuzBackgrounds[0] }.colors
             Box(modifier = Modifier.fillMaxSize().degradadoSuave(colores))
-            FondoAnimado(ligero)
+            if (!Depuracion.activa(256)) FondoAnimado(ligero)
         }
     }
 }

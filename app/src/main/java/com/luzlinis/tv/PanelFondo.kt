@@ -96,9 +96,16 @@ internal fun PanelFondo(
         titulo = "Fondo de pantalla",
         alAtras = alCerrar,
         ancho = anchoPanel.dp,
-        velo = Color(0x33000000),
-        lateral = true,
+        velo = if (Depuracion.activa(16)) Color(0xCC05030D) else Color(0x33000000),
+        lateral = !Depuracion.activa(32),
     ) {
+        if (Depuracion.activa(64)) {
+            // Solo para las pruebas (ver Depuracion): un panel con el título y el botón «Cerrar».
+            val cerrar = remember { FocusRequester() }
+            FocoInicial(cerrar)
+            BotonLuz("Cerrar", alCerrar, peticion = cerrar, compacto = true)
+            return@PanelBase
+        }
         FocoInicial(inicial)
 
         Etiqueta("Colores")
@@ -115,7 +122,12 @@ internal fun PanelFondo(
                     onClick = { acciones.elegirFondo(este) },
                     marca = 16.dp,
                 ) {
-                    Box(modifier = Modifier.fillMaxSize().degradadoSuave(LuzBackgrounds[i].colors))
+                    Box(
+                        modifier = Modifier.fillMaxSize().then(
+                            if (Depuracion.activa(2)) Modifier.background(LuzBackgrounds[i].colors.first())
+                            else Modifier.degradadoSuave(LuzBackgrounds[i].colors),
+                        ),
+                    )
                 }
             }
         }
@@ -220,8 +232,7 @@ private fun MiniaturaFondo(
         modifier = Modifier
             .width(ancho)
             .aspectRatio(16f / 9f)
-            .zIndex(if (enfocado) 1f else 0f)
-            .escalaYHalo(efecto, 10.dp, null)
+            .then(if (Depuracion.activa(4)) Modifier else Modifier.zIndex(if (enfocado) 1f else 0f).escalaYHalo(efecto, 10.dp, null))
             .clip(forma)
             .background(Color(0x22FFFFFF))
             .then(if (peticion != null) Modifier.focusRequester(peticion) else Modifier)
@@ -230,13 +241,13 @@ private fun MiniaturaFondo(
                 if (it.isFocused) alEnfocar(nombre)
             }
             // Para los lectores de pantalla y para las pruebas: cada miniatura dice cómo se llama.
-            .semantics { contentDescription = nombre }
+            .then(if (Depuracion.activa(8)) Modifier else Modifier.semantics { contentDescription = nombre })
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
             )
-            .anilloYBrillo(efecto, 10.dp),
+            .then(if (Depuracion.activa(4)) Modifier else Modifier.anilloYBrillo(efecto, 10.dp)),
     ) {
         contenido()
         if (elegida) {
@@ -260,6 +271,10 @@ private fun MiniaturaFondo(
 
 @Composable
 private fun MiniaturaPaisaje(paisaje: Paisaje) {
+    if (Depuracion.activa(1)) {
+        Box(modifier = Modifier.fillMaxSize().background(Color(0xFF3A2A5A)))
+        return
+    }
     val densidad = LocalDensity.current
     val ancho = with(densidad) { 132.dp.roundToPx() }
     val alto = with(densidad) { 75.dp.roundToPx() }

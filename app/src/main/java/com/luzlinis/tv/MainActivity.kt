@@ -95,6 +95,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Depuracion.leer(intent)
 
         // Antes el fondo era solo un color (número guardado como «background»): se respeta si no hay uno nuevo.
         fondo = FondoElegido.deClave(prefs.getString(KEY_FONDO, null))
@@ -189,6 +190,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        Depuracion.leer(intent)
         // Pulsar Inicio estando ya en el launcher: volver arriba.
         if (intent.hasCategory(Intent.CATEGORY_HOME)) homeTick++
     }

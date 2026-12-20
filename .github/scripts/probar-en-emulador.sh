@@ -31,6 +31,10 @@ SECCION="(inicio)"
 CAIDAS=0
 PRINCIPAL=$$
 SALIDAEMU=/tmp/emulador.log
+GPU=swiftshader_indirect   # modo gráfico con el que se arranca el emulador (la prueba de aguante prueba otros)
+ETIQUETAEMU=""             # nombre del archivo de salida del emulador (por defecto, el número de caída)
+EMUPID=""
+MUESTRASPID=""
 VIGILANTEPID=""
 LOGPID=""
 MUESTREOPID=""
@@ -47,7 +51,7 @@ adb() {
         *) "$ADBREAL" "$@" ;;
       esac
       ;;
-    *) timeout 240 "$ADBREAL" "$@" ;;
+    *) timeout "${ADBTIEMPO:-240}" "$ADBREAL" "$@" ;;
   esac
 }
 
@@ -58,24 +62,35 @@ info()  { nota "INFO  $*"; }
 fallo() { nota "FALLO $*"; fallos=$((fallos + 1)); }
 
 diagnostico_emulador() {
-  local f="$OUT/emulador-caido-$1.txt"
+  local f="$OUT/emulador-caido-$1.txt" d
   {
     echo "caída $1 durante: $SECCION   ($(date -u +%T) UTC)"
     echo "== adb devices"; timeout 10 "$ADBREAL" devices 2>&1
     echo "== procesos del emulador"; pgrep -af 'qemu|emulator' 2>&1 | cut -c1-200
     echo "== memoria del equipo (MB)"; free -m 2>&1
     echo "== lo que más memoria usa"; ps -eo pid,rss,cmd --sort=-rss 2>&1 | head -n 8 | cut -c1-160
-    echo "== mensajes del sistema (dmesg)"; sudo -n dmesg 2>&1 | tail -n 40 | cut -c1-240
-    echo "== salida del emulador (últimas líneas)"; tail -n 150 "$SALIDAEMU" 2>&1 | cut -c1-300
-    echo "== informes de caída del emulador"; ls -la /tmp/android-runner 2>&1 | head -n 20
+    echo "== mensajes del sistema (dmesg)"; sudo -n dmesg -T 2>&1 | tail -n 40 | cut -c1-240
+    echo "== salida del emulador (últimas líneas; la última dice con qué código terminó)"; tail -n 150 "$SALIDAEMU" 2>&1 | cut -c1-300
+    echo "== último estado del emulador antes de caer"; head -n 70 "$OUT/emu-estado.txt" 2>&1 | cut -c1-240
+    echo "== memoria del grupo de la prueba (cgroup)"
+    for d in $(sed -n 's/^0:://p' /proc/self/cgroup 2> /dev/null | head -n 1); do
+      for a in memory.max memory.current memory.events memory.swap.current; do echo "$a: $(tr '\n' ' ' < /sys/fs/cgroup$d/$a 2> /dev/null)"; done
+    done
+    echo "== archivos y espacio"; df -h / /tmp /dev/shm 2>&1 | cut -c1-160; du -sh /tmp /dev/shm 2>&1 | head -n 4
+    echo "== archivos grandes del emulador (más de 100 MB)"; find /tmp /dev/shm "$HOME/.android" -xdev -type f -size +100M -printf '%s bytes %p\n' 2>/dev/null | head -n 10
+    echo "== informes de caída del emulador"; ls -laR /tmp/android-runner 2>&1 | grep -iE 'dmp|pending|completed|crash' | head -n 20
+    find /tmp "$HOME/.android" -xdev -name '*.dmp' -mmin -30 2> /dev/null | head -n 6 | while IFS= read -r d; do
+      echo "-- $d"; python3 "$RAIZ/.github/scripts/minidump-resumen.py" "$d" 2>&1 | head -n 70 | cut -c1-240
+    done
     echo "== avisos del móvil justo antes de caer"; tail -n 80 "$OUT/logcat-avisos.txt" 2>&1 | cut -c1-260
   } > "$f" 2>&1
+  cp "$OUT/emu-estado.txt" "$OUT/emulador-caido-$1-estado.txt" 2> /dev/null
 }
 
-# Arranca otra vez el mismo emulador, reinstala la app y vuelve a poner el registro en marcha.
-revivir_emulador() {
-  local sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}} i intento listo=""
-  nota "   reiniciando el emulador…"
+# Arranca el emulador (hasta dos intentos), reinstala la app y vuelve a poner el registro en marcha.
+# Usa el modo gráfico $GPU. Devuelve 0 si llegó a arrancar y 1 si no.
+arrancar_emulador() {
+  local sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}} i intento listo="" etiqueta=${ETIQUETAEMU:-$CAIDAS}
   kill "$LOGPID" "$AVISOSPID" 2> /dev/null
   pkill -f 'qemu-system' 2> /dev/null
   pkill -f 'emulator -port' 2> /dev/null
@@ -85,24 +100,25 @@ revivir_emulador() {
   timeout 20 "$ADBREAL" start-server > /dev/null 2>&1
   # Hasta dos arranques: a veces el emulador de GitHub se queda a medias sin autorizar a adb.
   for intento in 1 2; do
-    SALIDAEMU="/tmp/emulador-$CAIDAS-$intento.log"
-    nohup "$sdk/emulator/emulator" -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > "$SALIDAEMU" 2>&1 &
+    SALIDAEMU="/tmp/emulador-$etiqueta-c$CAIDAS-$intento.log"
+    # La última línea de la salida dice con qué código terminó el emulador (137 = lo mataron, 134 = abortó, 139 = fallo de memoria).
+    (
+      "$sdk/emulator/emulator" -port 5554 -avd test -no-window -gpu "$GPU" -no-snapshot -noaudio -no-boot-anim > "$SALIDAEMU" 2>&1
+      echo "SALIDA-EMULADOR codigo=$? $(date -u +%T)" >> "$SALIDAEMU"
+    ) &
+    EMUPID=$!
     for i in $(seq 1 36); do
       sleep 5
       [ "$(timeout 10 "$ADBREAL" shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = "1" ] && { listo=si; break; }
     done
     [ -n "$listo" ] && break
-    nota "   el emulador no arrancó (intento $intento)"
+    nota "   el emulador no arrancó (intento $intento, gráficos $GPU)"
     pkill -f 'qemu-system' 2> /dev/null
     pkill -f 'emulator -port' 2> /dev/null
     sleep 3
     rm -rf "$HOME"/.android/avd/test.avd/*.lock 2> /dev/null
   done
-  if [ -z "$listo" ]; then
-    nota "== el emulador no volvió a arrancar: se corta la prueba =="
-    rm -f "$OUT/.reviviendo"
-    exit 1
-  fi
+  [ -n "$listo" ] || return 1
   adb shell input keyevent 82 > /dev/null 2>&1
   adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
   adb shell settings put global transition_animation_scale 0 > /dev/null 2>&1
@@ -113,6 +129,17 @@ revivir_emulador() {
   LOGPID=$!
   "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
   AVISOSPID=$!
+  return 0
+}
+
+# Tras una caída: arranca otra vez el mismo emulador y vuelve a abrir la app.
+revivir_emulador() {
+  nota "   reiniciando el emulador…"
+  if ! arrancar_emulador; then
+    nota "== el emulador no volvió a arrancar: se corta la prueba =="
+    rm -f "$OUT/.reviviendo"
+    exit 1
+  fi
   nota "   emulador de nuevo en marcha; si algo falla hasta el siguiente apartado puede ser por este reinicio"
   reiniciar || true
 }
@@ -170,7 +197,8 @@ publicar_parcial() {
     mkdir -p "$PARCIAL" && cd "$PARCIAL" || exit 0
     [ -d .git ] || git init -q -b claude/resultados-parciales
     cp "$RAIZ/$OUT/resumen.txt" "$RAIZ/$OUT/memoria.txt" . 2> /dev/null
-    cp "$RAIZ/$OUT"/emulador-caido-*.txt . 2> /dev/null
+    cp "$RAIZ/$OUT"/emulador-caido-*.txt "$RAIZ/$OUT"/estres*.txt "$RAIZ/$OUT"/emu-estado.txt . 2> /dev/null
+    tail -n 1500 "$RAIZ/$OUT/emu-muestras.txt" 2> /dev/null | cut -c1-330 > emu-muestras.txt
     tail -n 800 "$RAIZ/$OUT/logcat-avisos.txt" 2> /dev/null | cut -c1-300 > logcat-avisos.txt
     rm -rf nuevas && mkdir nuevas
     for p in "$RAIZ/$OUT"/*.png; do
@@ -186,14 +214,18 @@ publicar_parcial() {
 }
 
 trap emulador_caido USR1
-trap 'kill $VIGILANTEPID $MUESTREOPID $AVISOSPID 2> /dev/null' EXIT
+trap 'kill $VIGILANTEPID $MUESTREOPID $MUESTRASPID $AVISOSPID 2> /dev/null' EXIT
 : > "$OUT/memoria.txt"
+: > "$OUT/emu-muestras.txt"
 : > "$OUT/logcat-avisos.txt"
-rm -f "$OUT/.reviviendo" "$OUT/.alarma"
+rm -f "$OUT/.reviviendo" "$OUT/.alarma" "$OUT/emu-estado.txt"
 vigilante &
 VIGILANTEPID=$!
 muestreo &
 MUESTREOPID=$!
+# Memoria del equipo y del emulador con más detalle (ficheros abiertos, memoria compartida…): cada 3 s, o cada 2 s en la prueba de aguante.
+python3 "$RAIZ/.github/scripts/muestreo-emulador.py" "$OUT/emu-muestras.txt" "$OUT/emu-estado.txt" "$([ "${LUZ_ESTRES:-}" = "1" ] && echo 2 || echo 3)" > /dev/null 2>&1 &
+MUESTRASPID=$!
 
 captura() { adb exec-out screencap -p > "$OUT/$1.png" 2> /dev/null; }
 tecla()   { adb shell input keyevent "$1"; sleep "${2:-2}"; }
@@ -407,6 +439,12 @@ nota "== Instalación =="
 res=$(adb install -r "$APK" 2>&1 | tr -d '\r')
 nota "$res"
 if echo "$res" | grep -q Success; then bien "APK instalado"; else fallo "no se pudo instalar el APK"; fi
+
+# Solo con «[estres]» en el mensaje del commit: en vez de la prueba completa, la prueba de aguante del panel «Fondo».
+if [ "${LUZ_ESTRES:-}" = "1" ]; then
+  . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/probar-fondo-estres.sh"
+  exit 0
+fi
 
 nota "== Se ofrece como pantalla de inicio y como app de TV =="
 casa=$(adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1 | tr -d '\r')
