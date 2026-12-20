@@ -1,0 +1,28 @@
+== Dispositivo ==
+Android 14 (API 34), AOSP TV on x86, Physical size: 1920x1080, Physical density: 320
+== Preparación ==
+OK    APK instalado
+OK    el launcher arranca
+primer plano: topResumedActivity=ActivityRecord{28ec06a u0 com.luzlinis.tv/.MainActivity t6}
+OK    LUZLINIS está en primer plano
+NODOS 26
+PULSABLES Fondo: Atardecer | Ajustes | Play Games | Play Store | Settings | YouTube | YouTube Music | Live TV
+FOCO 'Live TV' android.view.View [101,220][673,542]
+== Ensayo (sin grabar) ==
+OK    al botón «Fondo» se llega con: UP
+al pulsar ABAJO desde la primera tarjeta: FOCO 'Settings' android.view.View [101,561][673,882]
+== Tramo 1: mover el foco con el mando ==
+OK    tramo 01-mando grabado (446324 bytes)
+== Tramo 2: cambiar el fondo ==
+OK    tramo 02-fondo grabado (159317 bytes)
+OK    el fondo vuelve a Atardecer tras recorrer los cinco
+== Tramo 3: abrir una app y volver ==
+tras pulsar la tarjeta: topResumedActivity=ActivityRecord{4b707ff u0 com.android.tv.settings/.MainSettings t8}
+OK    la tarjeta abre su app
+tras ATRÁS: topResumedActivity=ActivityRecord{37c9ff1 u0 com.luzlinis.tv/.MainActivity t7}
+OK    ATRÁS vuelve al launcher
+OK    tramo 03-app grabado (692951 bytes)
+== Estado final ==
+OK    sin cierres inesperados
+fotogramas saltados (Choreographer): 3
+archivos: 01-mando-screenrecord.log=0 01-mando.mp4=446324 01-mando.png=247118 02-fondo-screenrecord.log=0 02-fondo.mp4=159317 02-fondo.png=244236 03-app-screenrecord.log=0 03-app.mp4=692951 03-app.png=159963 03-vuelta.png=249877 crash.txt=0 logcat.txt=2325340 resumen.txt=1285 ui.xml=8170 
