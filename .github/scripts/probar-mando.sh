@@ -15,11 +15,49 @@ RAFAGA=""
 
 # ---------------------------------------------------------------- utilidades
 
-# ¿Admite este Android mantener una tecla pulsada N milisegundos?
-if adb shell input 2>&1 | grep -q -- '--duration'; then SOPORTA_MANTENER=1; else SOPORTA_MANTENER=0; fi
+# ¿Se puede mantener una tecla pulsada en este Android? El sistema genera las repeticiones, igual que con un mando real.
+#   1 = con «input keyevent --duration» (Android reciente)
+#   2 = mandando «tecla abajo» y «tecla arriba» por separado al teclado del emulador con sendevent
+#   0 = no se puede: se salta la prueba
+DEV_TECLADO=""
+SOPORTA_MANTENER=0
+uso_input=$(adb shell input 2>&1 | tr -d '\r')
+nota "«input keyevent» en este Android: $(echo "$uso_input" | grep -i 'keyevent' | head -n 2 | tr -s ' ' | tr '\n' ' ')"
+if echo "$uso_input" | grep -q -- '--duration'; then
+  SOPORTA_MANTENER=1
+else
+  # Busca el teclado del emulador: el dispositivo de entrada que tiene Intro y las cuatro flechas.
+  DEV_TECLADO=$(adb shell getevent -p 2>/dev/null | tr -d '\r' | awk '
+    /^add device/ { dev = $4; todo[dev] = ""; orden[++n] = dev; next }
+    { if (dev != "") todo[dev] = todo[dev] " " $0 }
+    END {
+      for (i = 1; i <= n; i++) {
+        d = orden[i]; t = todo[d]
+        if (t ~ /KEY \(0001\)/ && t ~ / 001c/ && t ~ / 0067/ && t ~ / 0069/ && t ~ / 006a/ && t ~ / 006c/) { print d; exit }
+      }
+    }')
+  if [ -n "$DEV_TECLADO" ]; then SOPORTA_MANTENER=2; fi
+  nota "teclado del emulador para mantener teclas con sendevent: ${DEV_TECLADO:-ninguno}"
+fi
 
-# Mantiene la tecla $1 pulsada $2 milisegundos. El sistema repite la tecla mientras tanto, igual que con un mando real.
-mantener() { adb shell input keyevent --duration "$2" "$1"; }
+# Mantiene la tecla $1 pulsada $2 milisegundos.
+mantener() {
+  local tecla="$1" ms="$2" c seg
+  if [ "$SOPORTA_MANTENER" = 1 ]; then
+    adb shell input keyevent --duration "$ms" "$tecla"
+    return
+  fi
+  case "$tecla" in
+    KEYCODE_DPAD_UP) c=103 ;;
+    KEYCODE_DPAD_DOWN) c=108 ;;
+    KEYCODE_DPAD_LEFT) c=105 ;;
+    KEYCODE_DPAD_RIGHT) c=106 ;;
+    KEYCODE_DPAD_CENTER) c=28 ;; # Intro: la app lo trata igual que OK
+    *) return 1 ;;
+  esac
+  seg="$((ms / 1000)).$(printf '%03d' $((ms % 1000)))"
+  adb shell "sendevent $DEV_TECLADO 1 $c 1; sendevent $DEV_TECLADO 0 0 0; sleep $seg; sendevent $DEV_TECLADO 1 $c 0; sendevent $DEV_TECLADO 0 0 0"
+}
 
 # Mira qué tiene el foco: deja en $VOLCADO el volcado, en $FOCO_ACTUAL la línea FOCO (con sus límites) y en $FOCO_TEXTO
 # solo el texto. Si el volcado falla o no hay foco, lo reintenta; devuelve 1 si sigue sin haber foco.
@@ -80,17 +118,19 @@ cuenta_registro() { tail -n +"$(($2 + 1))" "$OUT/registro.txt" | grep -c "$1"; }
 nota "== Mantener OK pulsado como lo hace una persona =="
 adb shell pm clear "$PKG" > /dev/null 2>&1
 reiniciar
-if [ "$SOPORTA_MANTENER" = 1 ]; then
+if [ "$SOPORTA_MANTENER" != 0 ]; then
   marca=$(marca_registro)
   foco_actual
   nota "foco antes de mantener OK: ${FOCO_TEXTO:-ninguno}"
-  mantener KEYCODE_DPAD_CENTER 2500
+  mantener KEYCODE_DPAD_CENTER 2500 > "$OUT/mantener.txt" 2>&1
   sleep 1.5
   captura 22-ok-mantenido
   v=$(ui)
   echo "$v" > "$OUT/ui-22-ok-mantenido.txt"
   if tiene "$v" 'Información de la app' && tiene "$v" 'Añadir a favoritas'; then
     bien "mantener OK 2,5 s abre el menú de la app y el menú sigue abierto (no se activó ninguna opción al soltar)"
+  elif [ "$SOPORTA_MANTENER" = 2 ] && ! tiene "$v" 'Información de la app' && en_launcher; then
+    info "con sendevent no llegó ninguna tecla a la app (el teclado del emulador no la reconoce como OK): $(head -c 200 "$OUT/mantener.txt" | tr '\n' ' ')"
   else
     fallo "tras mantener OK 2,5 s el menú de la app no está como se esperaba: $(textos_de "$v" 240)"
   fi
@@ -135,7 +175,7 @@ if [ "$SOPORTA_MANTENER" = 1 ]; then
     fi
   done
 else
-  info "este Android no permite mantener una tecla con «input keyevent --duration»: se salta la prueba de mantener teclas"
+  info "no se encontró manera de mantener una tecla pulsada en este emulador: se salta la prueba de mantener teclas"
 fi
 
 # ---------------------------------------------------------------- 2. el foco sigue a la app
@@ -250,7 +290,7 @@ if ir_a_tarjeta "Probar mando"; then
     bien "se abre «Probar el mando»"
     adb shell input keyevent KEYCODE_DPAD_UP KEYCODE_DPAD_DOWN KEYCODE_DPAD_LEFT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_CENTER KEYCODE_MENU KEYCODE_CHANNEL_UP KEYCODE_CHANNEL_DOWN KEYCODE_MEDIA_PLAY_PAUSE
     sleep 1.5
-    if [ "$SOPORTA_MANTENER" = 1 ]; then
+    if [ "$SOPORTA_MANTENER" != 0 ]; then
       mantener KEYCODE_DPAD_CENTER 1800
     else
       adb shell input keyevent --longpress KEYCODE_DPAD_CENTER
@@ -357,7 +397,7 @@ fuzz() {
     TOTAL_TECLAS=$((TOTAL_TECLAS + n))
     aviso=""
     # De vez en cuando se mantiene una flecha pulsada un momento (como al recorrer la lista con el dedo puesto).
-    if [ "$SOPORTA_MANTENER" = 1 ] && [ $((RANDOM % 5)) -eq 0 ]; then
+    if [ "$SOPORTA_MANTENER" != 0 ] && [ $((RANDOM % 5)) -eq 0 ]; then
       d=${DIRECCIONES[$((RANDOM % 4))]}
       mantener "KEYCODE_DPAD_$d" 1200
       aviso=" +mantener $d"
@@ -413,11 +453,11 @@ if [ "$SIN_FOCO" -eq 0 ] && [ "$FUERA" -eq 0 ]; then
 else
   nota "ráfagas sin foco: $SIN_FOCO · launcher fuera de pantalla: $FUERA · fallos no repetidos aquí: $FALLOS_NO_REPETIDOS"
 fi
-restauraciones=$(cuenta_registro 'foco-restaurado' "$marca")
+restauraciones=$(cuenta_registro 'foco-restaurado.*motivo=\(vigilante\|cambio-de-lista\)' "$marca")
 nota "veces que el vigilante tuvo que devolver el foco durante las pulsaciones aleatorias: $restauraciones"
 if [ "$restauraciones" -eq 0 ]; then
   bien "ni siquiera hizo falta el vigilante: el foco no se perdió ni un momento"
 else
-  info "el vigilante devolvió el foco $restauraciones veces (se perdió un instante y se recuperó): $(grep 'foco-restaurado' "$OUT/registro.txt" | tail -n 3 | sed 's/^.*LuzMando[^:]*: //' | tr '\n' ';')"
+  info "el vigilante devolvió el foco $restauraciones veces (se perdió un instante y se recuperó): $(grep 'foco-restaurado.*motivo=\(vigilante\|cambio-de-lista\)' "$OUT/registro.txt" | tail -n 3 | sed 's/^.*LuzMando[^:]*: //' | tr '\n' ';')"
 fi
 nota "tecla Menú / Info atendida: $(cuenta_registro 'opciones' "$marca") veces · teclas sobrantes descartadas dentro de paneles: $(cuenta_registro 'ok-sobrante' "$marca")"

@@ -50,6 +50,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -107,6 +108,9 @@ fun HomeScreen(
     val focoGemini = remember { FocusRequester() }
     var panel by remember { mutableStateOf(Panel.NINGUNO) }
     var appElegida by remember { mutableStateOf<AppEntry?>(null) }
+    // El menú de una app se abrió desde una tarjeta del inicio (y no desde la lista de «Mis apps»):
+    // al cerrarlo, el foco vuelve a esa app, aunque haya cambiado de sitio o desaparecido.
+    var menuDesdeTarjeta by remember { mutableStateOf(false) }
 
     // ¿Hay algo con el foco dentro del inicio? [0] = ahora mismo, [1] = ya lo hubo alguna vez.
     // Lo anota el propio inicio (ver el onFocusChanged de la raíz).
@@ -217,6 +221,23 @@ fun HomeScreen(
         if (raizConFoco[1] && !raizConFoco[0]) restaurarActual.value("cambio-de-lista")
     }
 
+    // Al cerrar el menú de una app (por ejemplo tras «Añadir a favoritas» u «Ocultar»), su tarjeta cambia de sitio o
+    // desaparece y Compose manda el foco a la primera de la pantalla (el botón del tiempo). Aquí se devuelve a la app,
+    // o a la que ocupa su sitio, salvo que la persona ya haya pulsado otra tecla.
+    LaunchedEffect(appElegida, ventanaConFoco) {
+        if (appElegida == null && menuDesdeTarjeta && ventanaConFoco && panel == Panel.NINGUNO) {
+            menuDesdeTarjeta = false
+            val teclasAntes = foco.teclas
+            withFrameNanos { }
+            withFrameNanos { }
+            if (foco.teclas != teclasAntes) return@LaunchedEffect
+            restaurarActual.value("tras-menu")
+            delay(300)
+            if (foco.teclas != teclasAntes) return@LaunchedEffect
+            restaurarActual.value("tras-menu")
+        }
+    }
+
     // Red de seguridad: si el foco se pierde por cualquier otro motivo, vuelve solo, sin esperar a que se pulse algo.
     // Solo actúa si el foco falta durante más de 0,4 s y como mucho 5 veces seguidas.
     LaunchedEffect(Unit) {
@@ -256,6 +277,11 @@ fun HomeScreen(
             .onFocusChanged {
                 raizConFoco[0] = it.hasFocus
                 if (it.hasFocus) raizConFoco[1] = true
+            }
+            // Cuenta las teclas pulsadas (para no mover el foco de golpe si la persona ya se está moviendo).
+            .onPreviewKeyEvent { evento ->
+                if (evento.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) foco.teclas++
+                false
             }
             // Menú (y teclas parecidas) fuera de una app: abre «Mis apps». Sobre una app abre el menú de esa app.
             .onKeyEvent { evento ->
@@ -341,7 +367,10 @@ fun HomeScreen(
                             peticion = foco.de(app.key),
                             favorita = true,
                             onClick = { acciones.lanzarApp(app) },
-                            onMenu = { appElegida = app },
+                            onMenu = {
+                                menuDesdeTarjeta = true
+                                appElegida = app
+                            },
                             onEnfocar = {
                                 foco.ultimaClave = app.key
                                 foco.ultimaPosicion = i
@@ -361,7 +390,10 @@ fun HomeScreen(
                         peticion = foco.de(app.key),
                         favorita = false,
                         onClick = { acciones.lanzarApp(app) },
-                        onMenu = { appElegida = app },
+                        onMenu = {
+                            menuDesdeTarjeta = true
+                            appElegida = app
+                        },
                         onEnfocar = {
                             foco.ultimaClave = app.key
                             foco.ultimaPosicion = favoritasApps.size + i
@@ -415,7 +447,10 @@ fun HomeScreen(
                 apps = apps,
                 personalizar = personalizar,
                 acciones = acciones,
-                alElegirApp = { appElegida = it },
+                alElegirApp = {
+                    menuDesdeTarjeta = false
+                    appElegida = it
+                },
                 alCerrar = { panel = Panel.NINGUNO },
             )
             Panel.MANDO -> PanelProbarMando(alCerrar = { panel = Panel.NINGUNO })

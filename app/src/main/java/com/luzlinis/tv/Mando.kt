@@ -154,6 +154,9 @@ internal class GestorFoco {
     var ultimaClave: String? = null
     var ultimaPosicion: Int = 0
 
+    /** Cuántas teclas se han pulsado en el inicio: sirve para no devolver el foco si la persona ya se ha movido. */
+    var teclas: Int = 0
+
     fun de(clave: String): FocusRequester = peticiones.getOrPut(clave) { FocusRequester() }
 
     /** true si la tarjeta existe en pantalla y se le pudo pedir el foco. */
