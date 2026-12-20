@@ -68,8 +68,10 @@ jobs:
       - name: Preparar el APK
         run: cp app/build/outputs/apk/release/*.apk LUZLINIS-TV.apk
 
+      # Solo hace falta para recortar capturas; si la descarga falla (apt o pip), la prueba sigue sin recortes.
       - name: Preparar el visor de capturas
-        run: python3 -c 'import PIL' 2>/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil; }
+        continue-on-error: true
+        run: python3 -c 'import PIL' 2>/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil; } || pip install --user --break-system-packages pillow
 
       # Desde los servidores de GitHub: qué canales de la lista responden. Solo avisa, no falla.
       - name: Comprobar los canales de la lista
