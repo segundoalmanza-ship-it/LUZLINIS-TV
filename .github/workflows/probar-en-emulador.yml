@@ -83,6 +83,8 @@ jobs:
 
       # La salida del emulador va a un archivo para saber por qué se cae si se cae.
       - name: Probar en un emulador de Android TV
+        env:
+          GH_TOKEN: ${{ github.token }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -97,6 +99,8 @@ jobs:
       # A veces el emulador de GitHub no llega a arrancar (se queda sin autorizar a adb). Si la prueba ni empezó, se repite una vez.
       - name: Probar en un emulador de Android TV (segundo intento si no arrancó)
         if: failure() && hashFiles('prueba-emulador/resumen.txt') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34

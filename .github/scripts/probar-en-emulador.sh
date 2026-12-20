@@ -35,6 +35,8 @@ VIGILANTEPID=""
 LOGPID=""
 MUESTREOPID=""
 AVISOSPID=""
+RAIZ=$(pwd)
+PARCIAL=/tmp/parcial
 touch "$LATIDO"
 
 adb() {
@@ -50,7 +52,7 @@ adb() {
 }
 
 # «== Apartado ==» se apunta como apartado actual y cada nota cuenta como señal de que la prueba avanza.
-nota()  { echo "$*" | tee -a "$OUT/resumen.txt"; case "$1" in "=="*) SECCION="$*" ;; esac; touch "$LATIDO" 2> /dev/null; }
+nota()  { echo "$*" | tee -a "$OUT/resumen.txt"; case "$1" in "=="*) SECCION="$*"; publicar_parcial ;; esac; touch "$LATIDO" 2> /dev/null; }
 bien()  { nota "OK    $*"; }
 info()  { nota "INFO  $*"; }
 fallo() { nota "FALLO $*"; fallos=$((fallos + 1)); }
@@ -153,6 +155,34 @@ muestreo() {
       "$(free -m | awk 'NR==2{print $4}')" "$(free -m | awk 'NR==2{print $7}')" \
       "$(ps -eo rss,comm | awk '/qemu/ {s += $1} END {print int(s / 1024)}')"
   done >> "$OUT/memoria.txt" 2> /dev/null
+}
+
+# Cada par de minutos (y al empezar un apartado) sube a la rama claude/resultados-parciales lo hecho hasta ahora:
+# así se puede ver cómo va la prueba sin esperar a que termine. Solo funciona si el workflow da GH_TOKEN.
+publicar_parcial() {
+  [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ] || return 0
+  local ahora previo
+  ahora=$(date +%s)
+  previo=$(stat -c %Y "$OUT/.parcial" 2> /dev/null || echo 0)
+  [ $((ahora - previo)) -ge 120 ] || return 0
+  touch "$OUT/.parcial"
+  (
+    mkdir -p "$PARCIAL" && cd "$PARCIAL" || exit 0
+    [ -d .git ] || git init -q -b claude/resultados-parciales
+    cp "$RAIZ/$OUT/resumen.txt" "$RAIZ/$OUT/memoria.txt" . 2> /dev/null
+    cp "$RAIZ/$OUT"/emulador-caido-*.txt . 2> /dev/null
+    tail -n 800 "$RAIZ/$OUT/logcat-avisos.txt" 2> /dev/null | cut -c1-300 > logcat-avisos.txt
+    rm -rf nuevas && mkdir nuevas
+    for p in "$RAIZ/$OUT"/*.png; do
+      [ -e "$p" ] || continue
+      [ -e "$(basename "$p" .png).jpg" ] || cp "$p" nuevas/
+    done
+    python3 "$RAIZ/.github/scripts/reducir-capturas.py" nuevas . > /dev/null 2>&1
+    rm -rf nuevas
+    git add -A
+    git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Parcial $(date -u +%T)"
+    timeout 90 git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/claude/resultados-parciales
+  ) > /dev/null 2>&1
 }
 
 trap emulador_caido USR1
