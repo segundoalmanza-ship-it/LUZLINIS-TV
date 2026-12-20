@@ -18,7 +18,6 @@
     { "id": "euronews-es", "nombre": "Euronews Español", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8" },
     { "id": "aljazeera-en", "nombre": "Al Jazeera English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8" },
     { "id": "dw-en", "nombre": "DW English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8" },
-    { "id": "france24-en", "nombre": "France 24 English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8" },
-    { "id": "redbull", "nombre": "Red Bull TV", "grupo": "Deporte y aventura", "emoji": "🪂", "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8" }
+    { "id": "france24-en", "nombre": "France 24 English", "grupo": "Internacional · Noticias", "emoji": "🌍", "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8" }
   ]
 }

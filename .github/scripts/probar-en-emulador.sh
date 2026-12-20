@@ -157,6 +157,10 @@ ir_a_canal() {
 # Líneas del registro del reproductor y del inicio fijo desde la marca $2, para el canal $1.
 marca_registro() { wc -l < "$OUT/registro.txt" | tr -d ' '; }
 estado_canal()   { tail -n +"$(($2 + 1))" "$OUT/registro.txt" | grep "canal=$1 " | tail -n 1; }
+# ¿Consta en el registro, desde la marca $2, que el canal $1 pasó por el estado $3? (no solo el último estado)
+vio_estado()     { tail -n +"$(($2 + 1))" "$OUT/registro.txt" | grep -q "canal=$1 estado=$3"; }
+# Espera hasta $4 segundos a que conste ese estado.
+espera_estado()  { local i; for i in $(seq 1 "${4:-6}"); do vio_estado "$1" "$2" "$3" && return 0; sleep 1; done; return 1; }
 
 # Espera a que el canal $1 se reproduzca (READY) o falle (ERROR), mirando desde la marca $3, hasta $2 segundos.
 # Devuelve 0 si se reproduce, 1 si falla y 2 si no pasa ninguna de las dos cosas.
@@ -178,9 +182,19 @@ en_launcher() { cima | grep -q "$PKG/.MainActivity"; }
 
 # Cierra el launcher y lo abre de nuevo desde cero.
 reiniciar() {
-  adb shell am force-stop "$PKG"
-  adb shell am start -W -n "$ACT" > /dev/null 2>&1
-  sleep 6
+  local intento otra
+  for intento in 1 2 3; do
+    adb shell am force-stop "$PKG"
+    # Las apps que abre la prueba (Live TV, tienda, asistente...) no deben quedarse delante.
+    for otra in com.android.tv com.android.vending com.google.android.katniss com.google.android.permissioncontroller; do
+      adb shell am force-stop "$otra" > /dev/null 2>&1
+    done
+    adb shell am start -W -n "$ACT" > /dev/null 2>&1
+    sleep 6
+    en_launcher && return 0
+    nota "AVISO el launcher no quedó delante (intento $intento): $(cima)"
+  done
+  return 1
 }
 
 # Vuelve al launcher pase lo que pase, para que cada apartado empiece igual.
@@ -345,26 +359,32 @@ if ir_a_canal dw-es "DW Español"; then
   tecla KEYCODE_DPAD_CENTER 2
   if cima | grep -q "$PKG/.PlayerActivity"; then bien "OK abre el reproductor"; else fallo "OK no abrió el reproductor: $(cima)"; fi
   sleep 3
-  captura 07-canal-cargando
+  captura 07-canal-reproduciendo
   if esperar_canal dw-es 70 "$marca"; then
-    bien "«DW Español» se reproduce (listo en unos ${ESPERA} s)"
-    sleep 1
-    captura 08-canal-info
-    nota "pantalla del reproductor: $(textos_de "$(ui)" 200)"
-    sleep 5
+    bien "«DW Español» se reproduce"
+    # Con el vídeo en pantalla el volcado de la interfaz tarda mucho: aquí solo se usan capturas.
+    sleep 6
     captura 09-canal-limpio
+    tecla KEYCODE_DPAD_CENTER 1
+    captura 08-canal-info
     siguiente=$(id_canal "$(( $(indice_canal dw-es) + 1 ))")
     marca=$(marca_registro)
-    tecla KEYCODE_DPAD_RIGHT 2
-    if estado_canal "$siguiente" "$marca" | grep -q 'estado=CARGANDO'; then
+    tecla KEYCODE_DPAD_RIGHT 1
+    if espera_estado "$siguiente" "$marca" CARGANDO 8; then
       bien "DERECHA cambia al canal siguiente ($siguiente)"
-      if esperar_canal "$siguiente" 60 "$marca"; then bien "el canal siguiente también se reproduce"; else info "el canal siguiente no llegó a reproducirse a tiempo ($siguiente)"; fi
+      if esperar_canal "$siguiente" 60 "$marca"; then
+        bien "el canal siguiente también se reproduce"
+        sleep 2
+        captura 09b-canal-siguiente
+      else
+        info "el canal siguiente no llegó a reproducirse a tiempo ($siguiente)"
+      fi
     else
       fallo "DERECHA no cambió de canal"
     fi
     marca=$(marca_registro)
-    tecla KEYCODE_DPAD_LEFT 2
-    if estado_canal dw-es "$marca" | grep -q 'estado=CARGANDO'; then bien "IZQUIERDA vuelve al canal anterior"; else fallo "IZQUIERDA no volvió al canal anterior"; fi
+    tecla KEYCODE_DPAD_LEFT 1
+    if espera_estado dw-es "$marca" CARGANDO 8; then bien "IZQUIERDA vuelve al canal anterior"; else fallo "IZQUIERDA no volvió al canal anterior"; fi
   else
     fallo "«DW Español» no llegó a reproducirse: $(estado_canal dw-es "$marca")"
     nota "pantalla del reproductor: $(textos_de "$(ui)" 300)"
@@ -626,8 +646,8 @@ fi
 adb logcat -d > "$OUT/logcat.txt" 2>&1
 grep -E 'FATAL EXCEPTION|ANR in .*luzlinis' "$OUT/logcat.txt" | head -n 5 | while IFS= read -r l; do nota "   $l"; done
 nota "fotogramas saltados (Choreographer): $(grep -c 'Skipped [0-9]* frames' "$OUT/logcat.txt")"
-nota "errores del launcher en el registro: $(grep -E ' [EF] ' "$OUT/logcat.txt" | grep -ciE 'luzlinis')"
-grep -E ' [EF] ' "$OUT/logcat.txt" | grep -iE 'luzlinis' | head -n 4 | cut -c1-200 | while IFS= read -r l; do nota "   $l"; done
+nota "errores del launcher en el registro: $(grep -E ' [EF] ' "$OUT/logcat.txt" | grep -iE 'luzlinis' | grep -vc 'jdwp')"
+grep -E ' [EF] ' "$OUT/logcat.txt" | grep -iE 'luzlinis' | grep -v 'jdwp' | head -n 4 | cut -c1-200 | while IFS= read -r l; do nota "   $l"; done
 nota "memoria: $(adb shell dumpsys meminfo "$PKG" 2> /dev/null | tr -d '\r' | grep -E 'TOTAL PSS|Java Heap:|Native Heap:|Graphics:' | head -n 4 | tr -s ' ' | tr '\n' ';')"
 [ -f "$OUT/canales.txt" ] && nota "canales (comprobados desde GitHub): $(head -n 1 "$OUT/canales.txt")"
 
