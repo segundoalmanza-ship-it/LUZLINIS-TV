@@ -30,6 +30,7 @@ data class AppEntry(
 )
 
 object AppLoader {
+    // Tamaño base de las imágenes; en pantallas de 4K se hacen al doble para que no se vean borrosas.
     private const val BANNER_WIDTH = 320
     private const val BANNER_HEIGHT = 180
     private const val ICON_SIZE = 128
@@ -38,8 +39,8 @@ object AppLoader {
     // cada vez que se vuelve al launcher.
     private val cache = ConcurrentHashMap<String, AppEntry>()
 
-    /** Debe llamarse fuera del hilo principal. */
-    fun load(pm: PackageManager, ownPackage: String): List<AppEntry> {
+    /** Debe llamarse fuera del hilo principal. [escala] es 1 o 2 (ver [escalaImagenPara]). */
+    fun load(pm: PackageManager, ownPackage: String, escala: Int = 1): List<AppEntry> {
         val seen = HashSet<String>()
         val result = ArrayList<AppEntry>()
 
@@ -50,7 +51,7 @@ object AppLoader {
                 val pkg = activity.packageName
                 // Una sola entrada por app (primero la versión para TV) y sin el propio launcher.
                 if (pkg == ownPackage || !seen.add(pkg)) continue
-                result.add(cache.getOrPut(pkg + "/" + activity.name) { buildEntry(pm, info, leanback) })
+                result.add(cache.getOrPut(pkg + "/" + activity.name + "@" + escala) { buildEntry(pm, info, leanback, escala) })
             }
         }
 
@@ -62,7 +63,7 @@ object AppLoader {
         return result
     }
 
-    private fun buildEntry(pm: PackageManager, info: ResolveInfo, leanback: Boolean): AppEntry {
+    private fun buildEntry(pm: PackageManager, info: ResolveInfo, leanback: Boolean, escala: Int): AppEntry {
         val activity = info.activityInfo
         val label = info.loadLabel(pm)?.toString()?.takeIf { it.isNotBlank() } ?: activity.packageName
 
@@ -71,11 +72,11 @@ object AppLoader {
         val image: ImageBitmap
         val isBanner: Boolean
         if (banner != null) {
-            image = banner.render(BANNER_WIDTH, BANNER_HEIGHT).asImageBitmap()
+            image = banner.render(BANNER_WIDTH * escala, BANNER_HEIGHT * escala).asImageBitmap()
             isBanner = true
         } else {
             val icon = runCatching { info.loadIcon(pm) }.getOrNull() ?: pm.defaultActivityIcon
-            image = icon.render(ICON_SIZE, ICON_SIZE).asImageBitmap()
+            image = icon.render(ICON_SIZE * escala, ICON_SIZE * escala).asImageBitmap()
             isBanner = false
         }
 

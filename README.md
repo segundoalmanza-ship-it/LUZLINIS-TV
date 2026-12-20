@@ -15,7 +15,16 @@ Está pensado para ir fluido: la pantalla aparece primero y las apps se cargan e
 - **Mando a prueba de fallos**: el foco nunca se queda «perdido» (si una tarjeta desaparece al ocultarla o marcarla como favorita, el foco pasa a la misma app o a su vecina; y si se perdiera por otro motivo, vuelve solo en menos de un segundo); mantener OK sobre una app abre su menú sin activar nada por error al soltar; la tecla Menú abre «Mis apps» desde cualquier sitio; y en los canales también funcionan siguiente/anterior, rebobinar/avanzar e Info.
 - **Probar mando**: la última tarjeta de la pantalla enseña qué botones de tu mando llegan de verdad a la TV (cada uno se marca en verde al pulsarlo, con su nombre y código). Se sale pulsando Atrás dos veces.
 - **Activar**: ayudas para que el botón Inicio abra LUZLINIS (ver más abajo).
-- **Fondo personalizable** (Atardecer, Neón, Océano, Noche, Negro), **Ajustes** y **reloj**.
+- **Fondo de pantalla**: el botón «Fondo» de arriba abre un panel para elegir entre 5 colores con luces que se mueven, 6 paisajes (montañas al atardecer, lago, bosque con niebla, aurora boreal, playa y dunas con luna) o **tu propia foto**, de la TV, de un USB o de un explorador de archivos. Se aplica al momento y se puede oscurecer (suave, normal o fuerte) para que las letras se lean siempre. Los paisajes los dibuja la propia app, sin fotos que descargar.
+- **Pantalla**: tarjeta que muestra qué resolución tiene tu TV y a cuál dibuja la app, y deja elegir el tamaño de letras y tarjetas (Pequeño, Normal, Grande, Muy grande).
+- **Ajustes** y **reloj**.
+
+## Pantalla grande (4K, 75")
+
+- La interfaz se adapta sola a la TV: se dibuja siempre como si la pantalla midiera 960 puntos de ancho, tenga la densidad que tenga, así que se ve igual de proporcionada en un 4K de 75" que en una TV pequeña. El tamaño se puede cambiar en la tarjeta «Pantalla».
+- Letras, tarjetas, bordes y paisajes se dibujan a los píxeles reales con los que la TV pinta la interfaz. Si la TV dibuja en 4K, las imágenes de las apps se piden al doble de resolución y los paisajes se hacen en 3840×2160.
+- Los degradados llevan «dither» (puntitos casi invisibles) para que no se vean bandas en las zonas oscuras de una pantalla grande.
+- Muchas TV 4K dibujan la interfaz en 1080p y la amplían ellas: en ese caso no hay más píxeles que usar, pero todo queda proporcionado.
 
 ## Instalarlo en la TV
 
@@ -71,6 +80,7 @@ La lista está en `app/src/main/assets/canales.json`. Cada canal lleva `id`, `no
 
 - Se usa internet para el tiempo, la lista de canales y los canales en directo. Nada de lo que ves en la TV ni la lista de tus apps sale de ella.
 - La ciudad, las favoritas, las apps ocultas y el fondo se guardan solo en la TV.
+- Si eliges una foto como fondo, se copia dentro de la app (reducida a lo que cabe en la pantalla) y no sale de la TV. Para ver las fotos de la TV o de un USB, Android te pide un permiso solo al pulsar «Fotos de la TV o USB»; «Buscar en archivos» no necesita ningún permiso. «Quitar mi foto» borra la copia.
 - LUZLINIS no descarga ni instala apps por su cuenta: abre la tienda de la TV y Android pide confirmación para instalar o desinstalar.
 - Datos del tiempo: [Open-Meteo.com](https://open-meteo.com/) (licencia CC BY 4.0).
 - Gemini es una marca de Google; esta app no está afiliada a Google ni a ninguna de las cadenas de televisión de la lista.
@@ -83,6 +93,5 @@ La lista está en `app/src/main/assets/canales.json`. Cada canal lleva `id`, `no
 
 ## Ideas para más adelante
 
-- Imagen de fondo propia
 - Chat propio con Gemini dentro del launcher (necesita una clave de API personal)
 - Renombrar apps

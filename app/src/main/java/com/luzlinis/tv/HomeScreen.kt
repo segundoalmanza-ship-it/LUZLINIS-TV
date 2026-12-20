@@ -1,5 +1,6 @@
 package com.luzlinis.tv
 
+import android.net.Uri
 import android.text.format.DateFormat
 import android.util.Log
 import android.view.KeyEvent
@@ -48,10 +49,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -63,9 +63,8 @@ import java.util.Date
 import java.util.Locale
 
 /** Todo lo que el inicio puede pedirle a la app. Así HomeScreen no necesita conocer la actividad. */
-class HomeAcciones(
+internal class HomeAcciones(
     val lanzarApp: (AppEntry) -> Unit,
-    val siguienteFondo: () -> Unit,
     val abrirAjustes: () -> Unit,
     val abrirCanal: (Canal) -> Unit,
     val abrirGemini: () -> Unit,
@@ -79,18 +78,30 @@ class HomeAcciones(
     val buscarEnTienda: (String) -> Unit,
     val abrirInformacion: (AppEntry) -> Unit,
     val desinstalar: (AppEntry) -> Unit,
+    val elegirTamano: (TamanoInterfaz) -> Unit,
+    val elegirFondo: (FondoElegido) -> Unit,
+    val cambiarOscurecido: () -> Unit,
+    val pedirPermisoFotos: () -> Unit,
+    val buscarFotoEnArchivos: () -> Unit,
+    val usarFoto: (Uri) -> Unit,
+    val quitarFoto: () -> Unit,
 )
 
-internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, MIS_APPS, MANDO }
+internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, MIS_APPS, MANDO, FONDO, GALERIA, PANTALLA }
 
 private const val HUECO = 14
 
 @Composable
-fun HomeScreen(
+internal fun HomeScreen(
     apps: List<AppEntry>,
     loaded: Boolean,
     canales: List<Canal>,
-    wallpaper: LuzBackground,
+    fondo: FondoElegido,
+    foto: ImageBitmap?,
+    fotoGuardada: Boolean,
+    oscurecido: Int,
+    permisoFotos: Boolean,
+    tamano: TamanoInterfaz,
     homeTick: Int,
     resumeTick: Int,
     tiempo: Tiempo?,
@@ -107,6 +118,8 @@ fun HomeScreen(
     val foco = remember { GestorFoco() }
     val focoGemini = remember { FocusRequester() }
     var panel by remember { mutableStateOf(Panel.NINGUNO) }
+    // Se pidió el permiso de fotos para abrir la galería: al concederse, se abre sola.
+    var galeriaPendiente by remember { mutableStateOf(false) }
     var appElegida by remember { mutableStateOf<AppEntry?>(null) }
     // El menú de una app se abrió desde una tarjeta del inicio (y no desde la lista de «Mis apps»):
     // al cerrarlo, el foco vuelve a esa app, aunque haya cambiado de sitio o desaparecido.
@@ -129,7 +142,7 @@ fun HomeScreen(
     val visibles = remember(favoritasApps, resto) { favoritasApps + resto }
 
     // Tamaños según el ancho de la pantalla: apps pequeñas, y más columnas cuanto más grande es la TV.
-    val anchoPantalla = LocalConfiguration.current.screenWidthDp
+    val anchoPantalla = LocalPantalla.current.anchoDp
     val columnas = when {
         anchoPantalla >= 1200 -> 8
         anchoPantalla >= 840 -> 7
@@ -159,6 +172,14 @@ fun HomeScreen(
 
     // En una pantalla de inicio, «Atrás» no debe cerrarla.
     BackHandler { }
+
+    // La persona dio permiso para ver sus fotos justo después de pedir la galería: se abre sola.
+    LaunchedEffect(permisoFotos) {
+        if (permisoFotos && galeriaPendiente) {
+            galeriaPendiente = false
+            panel = Panel.GALERIA
+        }
+    }
 
     // Sitio de una app dentro de la cuadrícula: Gemini, [rótulo y fila de canales], [rótulo y favoritas], rótulo y apps.
     fun indiceEnCuadricula(clave: String): Int {
@@ -296,9 +317,8 @@ fun HomeScreen(
                     false
                 }
             }
-            .background(Brush.verticalGradient(wallpaper.colors)),
     ) {
-        FondoAnimado(ligero)
+        FondoPantalla(fondo = fondo, foto = foto, oscurecido = oscurecido, ligero = ligero)
 
         Column(
             modifier = Modifier
@@ -306,13 +326,13 @@ fun HomeScreen(
                 .padding(horizontal = 40.dp, vertical = 22.dp),
         ) {
             Header(
-                nombreFondo = wallpaper.name,
+                nombreFondo = fondo.nombre,
                 tiempo = tiempo,
                 tiempoEstado = tiempoEstado,
                 ciudad = ciudad,
                 inicioFijo = inicioFijo,
                 alTiempo = { panel = Panel.TIEMPO },
-                alFondo = acciones.siguienteFondo,
+                alFondo = { panel = Panel.FONDO },
                 alMisApps = { panel = Panel.MIS_APPS },
                 alAjustes = acciones.abrirAjustes,
                 alActivar = { panel = Panel.ACTIVAR },
@@ -418,6 +438,15 @@ fun HomeScreen(
                         onClick = { panel = Panel.MANDO },
                     )
                 }
+                item(key = "pantalla") {
+                    AccionTile(
+                        emoji = "🖥️",
+                        texto = "Pantalla",
+                        entrada = rememberEntrada(resto.size + 8, intro),
+                        pulso = pulso,
+                        onClick = { panel = Panel.PANTALLA },
+                    )
+                }
                 if (loaded && !hayApps) {
                     item(key = "vacio", span = { GridItemSpan(maxLineSpan) }) {
                         BasicText(
@@ -454,6 +483,33 @@ fun HomeScreen(
                 alCerrar = { panel = Panel.NINGUNO },
             )
             Panel.MANDO -> PanelProbarMando(alCerrar = { panel = Panel.NINGUNO })
+            Panel.FONDO -> PanelFondo(
+                fondo = fondo,
+                fotoGuardada = fotoGuardada,
+                oscurecido = oscurecido,
+                acciones = acciones,
+                alElegirFoto = {
+                    if (permisoFotos) {
+                        panel = Panel.GALERIA
+                    } else {
+                        galeriaPendiente = true
+                        acciones.pedirPermisoFotos()
+                    }
+                },
+                alCerrar = { panel = Panel.NINGUNO },
+            )
+            Panel.GALERIA -> PanelGaleria(
+                alElegir = { uri ->
+                    acciones.usarFoto(uri)
+                    panel = Panel.FONDO
+                },
+                alAtras = { panel = Panel.FONDO },
+            )
+            Panel.PANTALLA -> PanelPantalla(
+                tamano = tamano,
+                alElegir = acciones.elegirTamano,
+                alCerrar = { panel = Panel.NINGUNO },
+            )
             Panel.NINGUNO -> Unit
         }
 
@@ -475,7 +531,7 @@ private fun Seccion(texto: String) {
         text = texto.uppercase(),
         style = TextStyle(
             color = LuzColors.TextSecondary,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 2.sp,
         ),

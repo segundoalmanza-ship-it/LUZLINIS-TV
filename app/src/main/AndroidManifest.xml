@@ -14,6 +14,12 @@
     <!-- Solo para enseñar el aviso de Android «¿Desinstalar esta app?». Nada se borra sin que la persona acepte. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- Solo para elegir una foto de fondo de la TV o de un USB. Se pide al pulsar «Fotos de la TV o USB»; las fotos no salen de la TV. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
     <!-- Android 11+: sin esto el launcher no "ve" las demás aplicaciones instaladas. -->
     <queries>
         <intent>

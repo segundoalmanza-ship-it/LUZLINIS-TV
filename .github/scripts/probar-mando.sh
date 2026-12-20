@@ -17,46 +17,26 @@ RAFAGA=""
 
 # ¿Se puede mantener una tecla pulsada en este Android? El sistema genera las repeticiones, igual que con un mando real.
 #   1 = con «input keyevent --duration» (Android reciente)
-#   2 = mandando «tecla abajo» y «tecla arriba» por separado al teclado del emulador con sendevent
+#   3 = con «input keyevent --longpress» (tecla abajo, una repetición de pulsación larga y tecla arriba)
 #   0 = no se puede: se salta la prueba
-DEV_TECLADO=""
 SOPORTA_MANTENER=0
 uso_input=$(adb shell input 2>&1 | tr -d '\r')
 nota "«input keyevent» en este Android: $(echo "$uso_input" | grep -i 'keyevent' | head -n 2 | tr -s ' ' | tr '\n' ' ')"
 if echo "$uso_input" | grep -q -- '--duration'; then
   SOPORTA_MANTENER=1
-else
-  # Busca el teclado del emulador: el dispositivo de entrada que tiene Intro y las cuatro flechas.
-  DEV_TECLADO=$(adb shell getevent -p 2>/dev/null | tr -d '\r' | awk '
-    /^add device/ { dev = $4; todo[dev] = ""; orden[++n] = dev; next }
-    { if (dev != "") todo[dev] = todo[dev] " " $0 }
-    END {
-      for (i = 1; i <= n; i++) {
-        d = orden[i]; t = todo[d]
-        if (t ~ /KEY \(0001\)/ && t ~ / 001c/ && t ~ / 0067/ && t ~ / 0069/ && t ~ / 006a/ && t ~ / 006c/) { print d; exit }
-      }
-    }')
-  if [ -n "$DEV_TECLADO" ]; then SOPORTA_MANTENER=2; fi
-  nota "teclado del emulador para mantener teclas con sendevent: ${DEV_TECLADO:-ninguno}"
+elif echo "$uso_input" | grep -q -- '--longpress'; then
+  SOPORTA_MANTENER=3
 fi
+nota "mantener teclas pulsadas: $(case "$SOPORTA_MANTENER" in 1) echo 'con --duration (el tiempo que se pida)';; 3) echo 'con --longpress (pulsación larga con una repetición)';; *) echo 'no se puede';; esac)"
 
-# Mantiene la tecla $1 pulsada $2 milisegundos.
+# Mantiene la tecla $1 pulsada $2 milisegundos (con --longpress, lo que dure una pulsación larga).
 mantener() {
-  local tecla="$1" ms="$2" c seg
+  local tecla="$1" ms="$2"
   if [ "$SOPORTA_MANTENER" = 1 ]; then
     adb shell input keyevent --duration "$ms" "$tecla"
-    return
+  else
+    adb shell input keyevent --longpress "$tecla"
   fi
-  case "$tecla" in
-    KEYCODE_DPAD_UP) c=103 ;;
-    KEYCODE_DPAD_DOWN) c=108 ;;
-    KEYCODE_DPAD_LEFT) c=105 ;;
-    KEYCODE_DPAD_RIGHT) c=106 ;;
-    KEYCODE_DPAD_CENTER) c=28 ;; # Intro: la app lo trata igual que OK
-    *) return 1 ;;
-  esac
-  seg="$((ms / 1000)).$(printf '%03d' $((ms % 1000)))"
-  adb shell "sendevent $DEV_TECLADO 1 $c 1; sendevent $DEV_TECLADO 0 0 0; sleep $seg; sendevent $DEV_TECLADO 1 $c 0; sendevent $DEV_TECLADO 0 0 0"
 }
 
 # Mira qué tiene el foco: deja en $VOLCADO el volcado, en $FOCO_ACTUAL la línea FOCO (con sus límites) y en $FOCO_TEXTO
@@ -74,19 +54,6 @@ foco_actual() {
     sleep 1
   done
   return 1
-}
-
-# ¿Estamos en la pantalla principal (sin ningún panel encima)? Los paneles se dibujan en otra ventana: el volcado solo ve la de arriba.
-en_principal() { local v; v=$(ui); tiene "$v" 'Ajustes' && tiene "$v" 'Fondo:'; }
-
-# Pulsa Atrás hasta tres veces: desde cualquier panel se tiene que llegar a la pantalla principal.
-volver_a_principal() {
-  local i
-  for i in 1 2 3; do
-    en_principal && return 0
-    tecla KEYCODE_BACK 1
-  done
-  en_principal
 }
 
 # Lleva el foco a una tarjeta de la última fila por su texto: abajo del todo y luego a la derecha.
@@ -129,8 +96,6 @@ if [ "$SOPORTA_MANTENER" != 0 ]; then
   echo "$v" > "$OUT/ui-22-ok-mantenido.txt"
   if tiene "$v" 'Información de la app' && tiene "$v" 'Añadir a favoritas'; then
     bien "mantener OK 2,5 s abre el menú de la app y el menú sigue abierto (no se activó ninguna opción al soltar)"
-  elif [ "$SOPORTA_MANTENER" = 2 ] && ! tiene "$v" 'Información de la app' && en_launcher; then
-    info "con sendevent no llegó ninguna tecla a la app (el teclado del emulador no la reconoce como OK): $(head -c 200 "$OUT/mantener.txt" | tr '\n' ' ')"
   else
     fallo "tras mantener OK 2,5 s el menú de la app no está como se esperaba: $(textos_de "$v" 240)"
   fi
@@ -143,7 +108,8 @@ if [ "$SOPORTA_MANTENER" != 0 ]; then
     fallo "mantener OK dejó el inicio distinto de como estaba: $(cima) / $(textos_de "$v" 200)"
   fi
 
-  # Un botón solo reacciona al soltar: mantener OK sobre «Fondo» cambia el fondo una vez, no una por cada repetición.
+  # Un botón solo reacciona al soltar: mantener OK sobre «Fondo» abre su panel una sola vez y, al soltar,
+  # no elige nada dentro del panel (el fondo sigue siendo el mismo al cerrarlo).
   volver_a_principal
   if ir_a 1; then
     v=$(ui)
@@ -151,12 +117,20 @@ if [ "$SOPORTA_MANTENER" != 0 ]; then
     mantener KEYCODE_DPAD_CENTER 2500
     sleep 1.5
     v=$(ui)
-    despues=$(echo "$v" | grep '^TEXTOS' | grep -oE 'Fondo: [^|]*' | head -n 1 | sed 's/ *$//')
-    nota "fondo antes: ${antes:-?} · después de mantener OK: ${despues:-?}"
-    if [ "$despues" = "Fondo: Neón" ]; then
-      bien "mantener OK sobre un botón lo activa una sola vez"
+    echo "$v" > "$OUT/ui-23-fondo-mantenido.txt"
+    if tiene "$v" 'Fondo de pantalla' && tiene "$v" 'PAISAJES'; then
+      bien "mantener OK sobre «Fondo» abre el panel de fondos"
     else
-      fallo "mantener OK sobre «Fondo» no lo activó una sola vez (antes: ${antes:-?}, después: ${despues:-?})"
+      fallo "mantener OK sobre «Fondo» no abrió el panel de fondos: $(textos_de "$v" 240)"
+    fi
+    tecla KEYCODE_BACK 2
+    v=$(ui)
+    despues=$(echo "$v" | grep '^TEXTOS' | grep -oE 'Fondo: [^|]*' | head -n 1 | sed 's/ *$//')
+    nota "fondo antes: ${antes:-?} · después de mantener OK y cerrar: ${despues:-?}"
+    if [ -n "$antes" ] && [ "$despues" = "$antes" ] && en_principal; then
+      bien "al soltar OK no se eligió ningún fondo del panel y Atrás lo cierra"
+    else
+      fallo "mantener OK sobre «Fondo» dejó el inicio distinto (antes: ${antes:-?}, después: ${despues:-?})"
     fi
   else
     fallo "no se llega con el mando al botón «Fondo»"
@@ -353,10 +327,13 @@ else
 fi
 
 # Pulsaciones aleatorias. La misma semilla da siempre la misma secuencia, así un fallo se puede repetir.
-# Solo se pulsa OK sobre elementos inofensivos (no abren otras apps): «Probar mando», «Fondo» y el tiempo.
+# Solo se pulsa OK sobre elementos inofensivos (no abren otras apps): «Probar mando», «Fondo» (abre su panel y
+# dentro se eligen colores y paisajes, que se dibujan al momento), «Pantalla» y el tiempo.
 ok_seguro() {
   case "$1" in
     *"Probar mando"* | *"Fondo:"* | *"°"*) return 0 ;;
+    *"Atardecer"* | *"Neón"* | *"Océano"* | *"Noche"* | *"Negro"*) return 0 ;;
+    *"Montañas"* | *"Lago"* | *"Bosque"* | *"Aurora"* | *"Playa"* | *"Dunas"*) return 0 ;;
     *) return 1 ;;
   esac
 }

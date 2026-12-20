@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -26,6 +27,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -43,10 +45,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,6 +63,8 @@ import androidx.compose.ui.window.DialogProperties
  * Ventana flotante sobre el inicio. «Atrás» del mando la cierra (o vuelve un paso, según [alAtras]).
  * [alTecla] ve primero todas las teclas del panel (si devuelve true, nadie más las recibe).
  * Además, un OK que ya estaba pulsado al abrirse el panel no activa nada (ver [FiltroOk]).
+ * [velo] es lo que se oscurece el inicio detrás del panel; con [lateral] el panel ocupa una franja a la derecha,
+ * a todo lo alto, para que se vea el resto de la pantalla (por ejemplo, el fondo que se está eligiendo).
  */
 @Composable
 internal fun PanelBase(
@@ -66,50 +72,61 @@ internal fun PanelBase(
     alAtras: () -> Unit,
     ancho: Dp = 780.dp,
     alTecla: ((KeyEvent) -> Boolean)? = null,
+    velo: Color = Color(0xCC05030D),
+    lateral: Boolean = false,
     contenido: @Composable ColumnScope.() -> Unit,
 ) {
     val filtro = remember { FiltroOk(titulo) }
+    val pantalla = LocalPantalla.current
     Dialog(
         onDismissRequest = alAtras,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .onPreviewKeyEvent { evento ->
-                    val tecla = evento.nativeKeyEvent
-                    when {
-                        alTecla != null && alTecla(tecla) -> true
-                        filtro.descartar(tecla) -> true
-                        else -> false
-                    }
-                }
-                .background(Color(0xCC05030D)),
-            contentAlignment = Alignment.Center,
-        ) {
-            val forma = RoundedCornerShape(24.dp)
-            Column(
+        // Un diálogo es otra ventana y no hereda cómo se adapta la interfaz a la pantalla: se aplica de nuevo.
+        val real = LocalDensity.current
+        val densidad = remember(real.density, real.fontScale, pantalla.factor) {
+            Density(density = real.density * pantalla.factor, fontScale = real.fontScale)
+        }
+        CompositionLocalProvider(LocalDensity provides densidad, LocalPantalla provides pantalla) {
+            Box(
                 modifier = Modifier
-                    .width(ancho)
-                    .heightIn(max = 500.dp)
-                    .clip(forma)
-                    .background(Color(0xF2171029))
-                    .border(1.dp, Color(0x33FFFFFF), forma)
-                    .padding(horizontal = 32.dp, vertical = 24.dp),
+                    .fillMaxSize()
+                    .onPreviewKeyEvent { evento ->
+                        val tecla = evento.nativeKeyEvent
+                        when {
+                            alTecla != null && alTecla(tecla) -> true
+                            filtro.descartar(tecla) -> true
+                            else -> false
+                        }
+                    }
+                    .background(velo),
+                contentAlignment = if (lateral) Alignment.CenterEnd else Alignment.Center,
             ) {
-                BasicText(
-                    text = titulo,
-                    style = TextStyle(color = LuzColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold),
-                )
-                Spacer(Modifier.height(6.dp))
-                Box(
+                val forma = RoundedCornerShape(24.dp)
+                Column(
                     modifier = Modifier
-                        .size(width = 48.dp, height = 3.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(LuzColors.Accent),
-                )
-                Spacer(Modifier.height(16.dp))
-                contenido()
+                        .then(if (lateral) Modifier.padding(16.dp).fillMaxHeight() else Modifier.heightIn(max = 500.dp))
+                        // Nunca más ancho que la pantalla (en el tamaño «Muy grande» cabe menos).
+                        .width(minOf(ancho, (pantalla.anchoDp - 48).dp))
+                        .clip(forma)
+                        .background(Color(0xF2171029))
+                        .border(1.dp, Color(0x33FFFFFF), forma)
+                        .padding(horizontal = if (lateral) 20.dp else 32.dp, vertical = if (lateral) 20.dp else 24.dp),
+                ) {
+                    BasicText(
+                        text = titulo,
+                        style = TextStyle(color = LuzColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(width = 48.dp, height = 3.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(LuzColors.Accent),
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    contenido()
+                }
             }
         }
     }

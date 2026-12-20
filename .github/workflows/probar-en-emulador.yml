@@ -33,7 +33,7 @@ jobs:
     # Un push solo prueba si su mensaje lleva [probar]: así no se gasta emulador en cada cambio.
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[probar]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 80
 
     steps:
       - name: Descargar el código

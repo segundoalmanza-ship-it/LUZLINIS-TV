@@ -158,9 +158,11 @@ fun rememberEntrada(posicion: Int, activa: Boolean): State<Float> {
 @Composable
 fun FondoAnimado(ligero: Boolean) {
     if (ligero) return
-    val rosa = remember { crearMancha(0x55FF4F9A) }
-    val naranja = remember { crearMancha(0x40FF9A3C) }
-    val violeta = remember { crearMancha(0x556A3DE8) }
+    // En una pantalla grande (4K) las manchas se estiran mucho: con más puntos y «dither» no se ven escalones.
+    val lado = 512
+    val rosa = remember { crearMancha(0x55FF4F9A, lado) }
+    val naranja = remember { crearMancha(0x40FF9A3C, lado) }
+    val violeta = remember { crearMancha(0x556A3DE8, lado) }
     val transicion = rememberInfiniteTransition(label = "manchas")
     val a = transicion.animateFloat(
         initialValue = 0f,
@@ -221,12 +223,11 @@ fun FondoAnimado(ligero: Boolean) {
     }
 }
 
-private fun crearMancha(colorCentro: Int): ImageBitmap {
-    val lado = 256
+private fun crearMancha(colorCentro: Int, lado: Int): ImageBitmap {
     val bitmap = Bitmap.createBitmap(lado, lado, Bitmap.Config.ARGB_8888)
     val lienzo = Canvas(bitmap)
     val r = lado / 2f
-    val pintura = Paint(Paint.ANTI_ALIAS_FLAG)
+    val pintura = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG)
     val sinColor = colorCentro and 0x00FFFFFF
     pintura.shader = RadialGradient(
         r,

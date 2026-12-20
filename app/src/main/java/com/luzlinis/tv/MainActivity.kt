@@ -1,7 +1,12 @@
 package com.luzlinis.tv
 
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
@@ -12,6 +17,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -26,7 +33,13 @@ class MainActivity : ComponentActivity() {
     private var apps by mutableStateOf<List<AppEntry>>(emptyList())
     private var loaded by mutableStateOf(false)
     private var canales by mutableStateOf<List<Canal>>(emptyList())
-    private var backgroundIndex by mutableIntStateOf(0)
+    private var fondo by mutableStateOf(FondoElegido.Predeterminado)
+    private var oscurecido by mutableIntStateOf(1)
+    private var tamanoInterfaz by mutableIntStateOf(TamanoInterfaz.NORMAL.ordinal)
+    // La foto de fondo: «fotoGuardada» = hay una copia en la app; «foto» = ya está lista para dibujar (solo si es el fondo).
+    private var fotoGuardada by mutableStateOf(false)
+    private var foto by mutableStateOf<ImageBitmap?>(null)
+    private var permisoFotos by mutableStateOf(false)
     private var homeTick by mutableIntStateOf(0)
     private var resumeTick by mutableIntStateOf(0)
     private var inicioFijo by mutableStateOf(false)
@@ -45,10 +58,18 @@ class MainActivity : ComponentActivity() {
         resumeTick++
     }
 
+    private val lanzadorPermisoFotos = registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+        permisoFotos = concedido || tienePermisoFotos()
+        if (!permisoFotos) toast("Sin permiso no puedo ver tus fotos. Prueba «Buscar en archivos»")
+    }
+
+    private val lanzadorArchivos = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) usarFoto(uri)
+    }
+
     private val acciones by lazy {
         HomeAcciones(
             lanzarApp = { app -> launchApp(app) },
-            siguienteFondo = { nextBackground() },
             abrirAjustes = { openSettings() },
             abrirCanal = { canal -> abrirCanal(canal) },
             abrirGemini = { abrirGemini() },
@@ -62,33 +83,55 @@ class MainActivity : ComponentActivity() {
             buscarEnTienda = { nombre -> buscarEnTienda(nombre) },
             abrirInformacion = { app -> abrirInformacion(app) },
             desinstalar = { app -> desinstalar(app) },
+            elegirTamano = { t -> elegirTamano(t) },
+            elegirFondo = { f -> elegirFondo(f) },
+            cambiarOscurecido = { cambiarOscurecido() },
+            pedirPermisoFotos = { pedirPermisoFotos() },
+            buscarFotoEnArchivos = { buscarFotoEnArchivos() },
+            usarFoto = { uri -> usarFoto(uri) },
+            quitarFoto = { quitarFoto() },
         )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        backgroundIndex = prefs.getInt(KEY_BACKGROUND, 0).coerceIn(0, LuzBackgrounds.size - 1)
+        // Antes el fondo era solo un color (número guardado como «background»): se respeta si no hay uno nuevo.
+        fondo = FondoElegido.deClave(prefs.getString(KEY_FONDO, null))
+            ?: FondoElegido(TipoFondo.COLOR, prefs.getInt(KEY_BACKGROUND, 0).coerceIn(0, LuzBackgrounds.size - 1))
+        oscurecido = prefs.getInt(KEY_OSCURECIDO, 1).coerceIn(0, NIVELES_OSCURECIDO.size - 1)
+        tamanoInterfaz = leerTamano(prefs).ordinal
+        fotoGuardada = Fotos.existe(this)
+        permisoFotos = tienePermisoFotos()
+        if (fondo.tipo == TipoFondo.FOTO) lifecycleScope.launch { cargarFoto() }
         ciudad = Ciudades.porId(prefs.getString(KEY_CIUDAD, null)) ?: Ciudades.predeterminada()
         canales = Canales.cargarLocal(this)
         inicioFijo = Activacion.inicioFijo(this)
 
         setContent {
-            HomeScreen(
-                apps = apps,
-                loaded = loaded,
-                canales = canales,
-                wallpaper = LuzBackgrounds[backgroundIndex],
-                homeTick = homeTick,
-                resumeTick = resumeTick,
-                tiempo = tiempo,
-                tiempoEstado = tiempoEstado,
-                ciudad = ciudad,
-                inicioFijo = inicioFijo,
-                ventanaConFoco = ventanaConFoco,
-                personalizar = personalizar,
-                acciones = acciones,
-            )
+            val tamano = TamanoInterfaz.deIndice(tamanoInterfaz)
+            PantallaAdaptada(tamano) {
+                HomeScreen(
+                    apps = apps,
+                    loaded = loaded,
+                    canales = canales,
+                    fondo = fondo,
+                    foto = foto,
+                    fotoGuardada = fotoGuardada,
+                    oscurecido = oscurecido,
+                    permisoFotos = permisoFotos,
+                    homeTick = homeTick,
+                    resumeTick = resumeTick,
+                    tiempo = tiempo,
+                    tiempoEstado = tiempoEstado,
+                    ciudad = ciudad,
+                    inicioFijo = inicioFijo,
+                    ventanaConFoco = ventanaConFoco,
+                    tamano = tamano,
+                    personalizar = personalizar,
+                    acciones = acciones,
+                )
+            }
         }
 
         // La pantalla aparece al instante; la lista de apps se carga en segundo plano
@@ -96,8 +139,9 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
+                    val escala = escalaImagenPara(resources.displayMetrics.widthPixels, esDispositivoLigero(this@MainActivity))
                     val fresh = withContext(Dispatchers.Default) {
-                        AppLoader.load(packageManager, packageName)
+                        AppLoader.load(packageManager, packageName, escala)
                     }
                     if (fresh != apps) apps = fresh
                 } catch (e: CancellationException) {
@@ -133,6 +177,7 @@ class MainActivity : ComponentActivity() {
         // Si llegamos aquí, el último intento de «Mantener inicio» funcionó.
         Activacion.alReanudarLauncher(this)
         inicioFijo = Activacion.inicioFijo(this)
+        permisoFotos = tienePermisoFotos()
         resumeTick++
     }
 
@@ -280,11 +325,94 @@ class MainActivity : ComponentActivity() {
         if (!Activacion.abrirInicioOriginal(this)) toast("No encontré el inicio original de la TV")
     }
 
+    // ------------------------------------------------------------------ fondo de pantalla
+
+    private fun elegirFondo(f: FondoElegido) {
+        fondo = f
+        prefs.edit().putString(KEY_FONDO, f.clave).apply()
+        if (f.tipo == TipoFondo.FOTO) {
+            lifecycleScope.launch { cargarFoto() }
+        } else {
+            foto = null // la foto grande no se queda en memoria si no se usa
+        }
+    }
+
+    private fun cambiarOscurecido() {
+        oscurecido = (oscurecido + 1) % NIVELES_OSCURECIDO.size
+        prefs.edit().putInt(KEY_OSCURECIDO, oscurecido).apply()
+    }
+
+    /** Como mucho, el ancho de lo que dibuja la TV (y 1080p en una TV con poca memoria). */
+    private fun anchoMaximoFoto(): Int {
+        if (esDispositivoLigero(this)) return 1920
+        return resources.displayMetrics.widthPixels.coerceIn(1920, 3840)
+    }
+
+    private suspend fun cargarFoto() {
+        val ancho = anchoMaximoFoto()
+        val lista = withContext(Dispatchers.IO) { Fotos.cargar(applicationContext, ancho) }
+        if (lista != null) {
+            if (fondo.tipo == TipoFondo.FOTO) foto = lista.asImageBitmap()
+        } else {
+            foto = null
+            fotoGuardada = false
+            if (fondo.tipo == TipoFondo.FOTO) elegirFondo(FondoElegido.Predeterminado)
+        }
+    }
+
+    private fun usarFoto(uri: Uri) {
+        lifecycleScope.launch {
+            val ancho = anchoMaximoFoto()
+            val guardada = withContext(Dispatchers.IO) { Fotos.guardar(applicationContext, uri, ancho) }
+            if (!guardada) {
+                toast("No se pudo usar esa foto")
+                return@launch
+            }
+            fotoGuardada = true
+            elegirFondo(FondoElegido(TipoFondo.FOTO))
+        }
+    }
+
+    private fun quitarFoto() {
+        Fotos.quitar(applicationContext)
+        fotoGuardada = false
+        foto = null
+        if (fondo.tipo == TipoFondo.FOTO) elegirFondo(FondoElegido.Predeterminado)
+    }
+
+    private fun permisoDeFotos(): String =
+        if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE
+
+    private fun tienePermisoFotos(): Boolean =
+        checkCallingOrSelfPermission(permisoDeFotos()) == PackageManager.PERMISSION_GRANTED
+
+    private fun pedirPermisoFotos() {
+        if (tienePermisoFotos()) {
+            permisoFotos = true
+            return
+        }
+        try {
+            lanzadorPermisoFotos.launch(permisoDeFotos())
+        } catch (e: Exception) {
+            toast("No se pudo pedir el permiso para ver tus fotos")
+        }
+    }
+
+    private fun buscarFotoEnArchivos() {
+        try {
+            lanzadorArchivos.launch(arrayOf("image/*"))
+        } catch (e: ActivityNotFoundException) {
+            toast("Esta TV no tiene explorador de archivos. Usa «Fotos de la TV o USB».")
+        } catch (e: Exception) {
+            toast("No se pudo abrir el explorador de archivos")
+        }
+    }
+
     // ------------------------------------------------------------------ varios
 
-    private fun nextBackground() {
-        backgroundIndex = (backgroundIndex + 1) % LuzBackgrounds.size
-        prefs.edit().putInt(KEY_BACKGROUND, backgroundIndex).apply()
+    private fun elegirTamano(t: TamanoInterfaz) {
+        tamanoInterfaz = t.ordinal
+        prefs.edit().putInt(KEY_TAMANO, t.ordinal).apply()
     }
 
     private fun openSettings() {
@@ -301,6 +429,8 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val KEY_BACKGROUND = "background"
+        const val KEY_FONDO = "fondo"
+        const val KEY_OSCURECIDO = "oscurecido"
         const val KEY_CIUDAD = "ciudad"
         const val GEMINI = "com.google.android.apps.bard"
     }

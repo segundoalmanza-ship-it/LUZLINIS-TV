@@ -3,8 +3,10 @@
 # Instala el APK, lo abre y comprueba, manejándolo con un mando virtual (flechas, OK, Atrás, Menú, Inicio):
 # que arranca sin errores, el tiempo, las filas (Gemini, canales, apps), la reproducción de canales,
 # «Mis apps» (favoritas y menú de cada app), el apartado «Activar» y el servicio «Mantener inicio».
+# Prueba el apartado «Fondo» (colores, los 6 paisajes, oscurecer y la foto propia desde la galería de la TV).
 # Al final carga probar-mando.sh: mantener teclas pulsadas, el foco tras cambiar favoritas u ocultas,
-# la pantalla «Probar mando» y cientos de pulsaciones aleatorias con semilla fija.
+# la pantalla «Probar mando» y cientos de pulsaciones aleatorias con semilla fija; y por último repite
+# lo principal con una pantalla 4K simulada.
 # Deja capturas y un resumen en prueba-emulador/.
 # Uso: probar-en-emulador.sh <ruta-al-apk>   (se ejecuta desde la raíz del repositorio)
 set -u
@@ -103,6 +105,19 @@ pos_cabecera() {
   esac
 }
 es_cabecera() { [ -n "$(pos_cabecera "$1")" ]; }
+
+# ¿Estamos en la pantalla principal (sin ningún panel encima)? Los paneles se dibujan en otra ventana: el volcado solo ve la de arriba.
+en_principal() { local v; v=$(ui); tiene "$v" 'Ajustes' && tiene "$v" 'Fondo:'; }
+
+# Pulsa Atrás hasta tres veces: desde cualquier panel se tiene que llegar a la pantalla principal.
+volver_a_principal() {
+  local i
+  for i in 1 2 3; do
+    en_principal && return 0
+    tecla KEYCODE_BACK 1
+  done
+  en_principal
+}
 
 # Lleva el foco a un botón de la barra superior: 0 tiempo, 1 fondo, 2 mis apps, 3 ajustes, 4 activar.
 # Primero ARRIBA hasta llegar a la barra y luego a un lado hasta el botón.
@@ -213,7 +228,7 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-adb logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+adb logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 
 nota "== Instalación =="
@@ -308,15 +323,29 @@ else
 fi
 volver
 
-nota "== Mando: botón Fondo, tarjetas, bajar, Atrás =="
+nota "== Mando: botón Fondo (abre el panel de fondos), tarjetas, bajar, Atrás =="
 reiniciar
 if ir_a 1; then bien "ARRIBA lleva el foco a la barra superior (botón «Fondo»)"; else fallo "no se llega con el mando al botón «Fondo»"; fi
-tecla KEYCODE_DPAD_CENTER 2
+tecla KEYCODE_DPAD_CENTER 3
 captura 04-fondo
 v=$(ui)
 echo "$v" > "$OUT/ui-04-fondo.txt"
 resumen_ui "$v"
-tiene "$v" 'Fondo: Neón' && bien "pulsar «Fondo» cambia el fondo a Neón" || fallo "pulsar «Fondo» no cambió el fondo"
+if tiene "$v" 'Fondo de pantalla' && tiene "$v" 'COLORES' && tiene "$v" 'PAISAJES' && tiene "$v" 'TU FOTO'; then
+  bien "pulsar «Fondo» abre el panel con colores, paisajes y tu foto"
+else
+  fallo "pulsar «Fondo» no abrió el panel de fondos: $(textos_de "$v" 240)"
+fi
+if tiene "$(foco_de "$v")" 'Atardecer'; then bien "el panel empieza en el fondo que está puesto (Atardecer)"; else fallo "el panel no empieza en «Atardecer»: $(foco_de "$v")"; fi
+tecla KEYCODE_DPAD_RIGHT 1
+tecla KEYCODE_DPAD_CENTER 2
+v=$(ui)
+if tiene "$(foco_de "$v")" 'Neón'; then bien "DERECHA lleva al siguiente color (Neón) y OK lo aplica"; else fallo "no se llegó al color «Neón»: $(foco_de "$v")"; fi
+tiene "$v" 'Fondo de pantalla' && bien "el panel sigue abierto para ver cómo queda" || fallo "el panel se cerró al elegir un color"
+captura 04b-fondo-neon
+tecla KEYCODE_BACK 2
+v=$(ui)
+if tiene "$v" 'Fondo: Neón'; then bien "elegir un color en el panel cambia el fondo a Neón"; else fallo "elegir un color no cambió el fondo"; fi
 tecla KEYCODE_DPAD_DOWN 2
 f1=$(foco_de "$(ui)")
 nota "tras ABAJO: ${f1:-sin foco}"
@@ -344,6 +373,298 @@ nota "== Se recuerda el fondo al reiniciar =="
 reiniciar
 v=$(ui)
 tiene "$v" 'Fondo: Neón' && bien "el fondo elegido se conserva" || fallo "el fondo no se conservó"
+
+# Dentro de un panel: baja con el mando hasta el botón con ese texto (hasta 8 pulsaciones) y, si no, prueba hacia la derecha.
+ir_a_boton() {
+  local objetivo="$1" i f
+  for i in 1 2 3 4 5 6 7 8; do
+    f=$(foco_de "$(ui)")
+    tiene "$f" "$objetivo" && return 0
+    tecla KEYCODE_DPAD_DOWN 1
+  done
+  for i in 1 2 3; do
+    f=$(foco_de "$(ui)")
+    tiene "$f" "$objetivo" && return 0
+    tecla KEYCODE_DPAD_RIGHT 1
+  done
+  f=$(foco_de "$(ui)")
+  tiene "$f" "$objetivo"
+}
+
+nota "== Fondo: los 6 paisajes =="
+PAISAJES=("Montañas al atardecer" "Lago al amanecer" "Bosque con niebla" "Aurora boreal" "Playa al atardecer" "Dunas con luna")
+CORTOS=("Montañas" "Lago" "Bosque" "Aurora" "Playa" "Dunas")
+# Cómo se llega de un paisaje al siguiente (van de tres en tres): derecha, derecha, abajo y dos a la izquierda, derecha, derecha.
+MOVER=("" "RIGHT" "RIGHT" "DOWN LEFT LEFT" "RIGHT" "RIGHT")
+reiniciar
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  tecla KEYCODE_DPAD_DOWN 1
+  f=$(foco_de "$(ui)")
+  if ! tiene "$f" "${PAISAJES[0]}"; then tecla KEYCODE_DPAD_LEFT 1; f=$(foco_de "$(ui)"); fi
+  if tiene "$f" "${PAISAJES[0]}"; then
+    bien "ABAJO desde los colores llega al primer paisaje"
+    for i in 0 1 2 3 4 5; do
+      if [ "$i" -gt 0 ]; then
+        tecla KEYCODE_DPAD_CENTER 3
+        f=$(foco_de "$(ui)")
+        tiene "$f" "${PAISAJES[$((i - 1))]}" || fallo "al reabrir el panel el foco no está en el paisaje puesto «${PAISAJES[$((i - 1))]}»: $f"
+        for t in ${MOVER[$i]}; do tecla "KEYCODE_DPAD_$t" 1; done
+        f=$(foco_de "$(ui)")
+      fi
+      if ! tiene "$f" "${PAISAJES[$i]}"; then
+        fallo "el mando no llega al paisaje «${PAISAJES[$i]}»: $f"
+        volver_a_principal || true
+        continue
+      fi
+      tecla KEYCODE_DPAD_CENTER 1
+      sleep 5
+      captura "fondo-paisaje-$((i + 1))-panel"
+      tecla KEYCODE_BACK 2
+      captura "fondo-paisaje-$((i + 1))"
+      v=$(ui)
+      if tiene "$v" "Fondo: ${CORTOS[$i]}"; then bien "«${PAISAJES[$i]}» queda de fondo"; else fallo "«${PAISAJES[$i]}» no quedó de fondo: $(textos_de "$v" 120)"; fi
+    done
+  else
+    fallo "ABAJO desde los colores no llega al primer paisaje: $f"
+    volver_a_principal || true
+  fi
+else
+  fallo "no se llega con el mando al botón «Fondo»"
+fi
+
+nota "== Fondo: se recuerda el paisaje y se puede oscurecer =="
+reiniciar
+sleep 3
+captura fondo-paisaje-reiniciado
+v=$(ui)
+if tiene "$v" 'Fondo: Dunas'; then bien "el paisaje elegido se conserva al reiniciar"; else fallo "el paisaje no se conservó: $(textos_de "$v" 120)"; fi
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  if ir_a_boton "Oscurecer"; then
+    v=$(ui)
+    tiene "$v" 'Oscurecer: Normal' && bien "el oscurecido empieza en «Normal»" || fallo "el oscurecido no empieza en «Normal»: $(textos_de "$v" 200)"
+    tecla KEYCODE_DPAD_CENTER 3
+    captura fondo-oscuro-fuerte
+    v=$(ui)
+    tiene "$v" 'Oscurecer: Fuerte' && bien "OK sobre «Oscurecer» pasa a «Fuerte»" || fallo "«Oscurecer» no pasó a «Fuerte»: $(textos_de "$v" 200)"
+    tecla KEYCODE_DPAD_CENTER 3
+    captura fondo-oscuro-suave
+    v=$(ui)
+    tiene "$v" 'Oscurecer: Suave' && bien "otro OK pasa a «Suave»" || fallo "«Oscurecer» no pasó a «Suave»: $(textos_de "$v" 200)"
+  else
+    fallo "no se llega con el mando al botón «Oscurecer»: $(foco_de "$(ui)")"
+  fi
+  volver_a_principal || true
+else
+  fallo "no se llega con el mando al botón «Fondo»"
+fi
+# El nivel elegido se conserva al reiniciar; un OK más lo deja otra vez en «Normal».
+reiniciar
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  if ir_a_boton "Oscurecer"; then
+    v=$(ui)
+    tiene "$v" 'Oscurecer: Suave' && bien "el nivel de oscurecido se conserva al reiniciar" || fallo "el nivel de oscurecido no se conservó: $(echo "$v" | grep -oE 'Oscurecer: [A-Za-z]+' | head -n 1)"
+    tecla KEYCODE_DPAD_CENTER 2
+  fi
+  volver_a_principal || true
+fi
+
+nota "== Fondo: tu propia foto (galería de la TV) =="
+FOTOS=/tmp/fotos-prueba
+rm -rf "$FOTOS" && mkdir -p "$FOTOS"
+# Tres fotos de prueba (no son de nadie): una de 3:2, una de 16:9 con una rejilla fina para ver la nitidez y una vertical.
+python3 -I - "$FOTOS" <<'PY'
+import sys
+from PIL import Image, ImageDraw, ImageFont
+carpeta = sys.argv[1]
+
+def fuente(tam):
+    try:
+        return ImageFont.load_default(size=tam)
+    except Exception:
+        return ImageFont.load_default()
+
+def vertical(w, h, arriba, abajo):
+    im = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        t = y / (h - 1)
+        d.line([(0, y), (w, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(arriba, abajo)))
+    return im
+
+# 1. Paisaje 3:2
+im = vertical(3000, 2000, (30, 40, 110), (250, 150, 90))
+d = ImageDraw.Draw(im)
+d.ellipse((1900, 900, 2300, 1300), fill=(255, 235, 190))
+d.polygon([(0, 2000), (0, 1500), (500, 1150), (900, 1450), (1400, 1000), (2000, 1500), (2500, 1200), (3000, 1550), (3000, 2000)], fill=(40, 25, 70))
+d.text((120, 120), "FOTO 1 · 3000x2000", fill=(255, 255, 255), font=fuente(110))
+im.save(carpeta + "/luz-prueba-1.jpg", quality=90)
+
+# 2. 16:9 con rejilla de 1 píxel cada 40
+im = vertical(1600, 900, (10, 120, 140), (230, 90, 140))
+d = ImageDraw.Draw(im)
+for x in range(0, 1600, 40):
+    d.line([(x, 0), (x, 900)], fill=(255, 255, 255))
+for y in range(0, 900, 40):
+    d.line([(0, y), (1600, y)], fill=(255, 255, 255))
+d.ellipse((600, 250, 1000, 650), outline=(255, 255, 0), width=6)
+d.text((60, 40), "FOTO 2 · 1600x900", fill=(255, 255, 255), font=fuente(70))
+im.save(carpeta + "/luz-prueba-2.jpg", quality=90)
+
+# 3. Vertical 2:3
+im = vertical(1200, 1800, (20, 100, 60), (30, 50, 160))
+d = ImageDraw.Draw(im)
+d.ellipse((300, 600, 900, 1200), fill=(255, 210, 90))
+d.text((60, 60), "FOTO 3 · VERTICAL", fill=(255, 255, 255), font=fuente(90))
+im.save(carpeta + "/luz-prueba-3.jpg", quality=90)
+print("fotos de prueba creadas")
+PY
+adb shell mkdir -p /sdcard/Pictures > /dev/null 2>&1
+for n in 1 2 3; do
+  adb push "$FOTOS/luz-prueba-$n.jpg" /sdcard/Pictures/ > /dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/luz-prueba-$n.jpg" > /dev/null 2>&1
+done
+adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null 2>&1
+sleep 6
+nota "fotos en la TV: $(adb shell ls /sdcard/Pictures 2>&1 | tr -d '\r' | tr '\n' ' ')"
+nota "fotos que ve la galería de Android: $(adb shell content query --uri content://media/external/images/media --projection _display_name 2>&1 | tr -d '\r' | grep -c 'luz-prueba')"
+
+adb shell pm revoke "$PKG" android.permission.READ_MEDIA_IMAGES > /dev/null 2>&1
+adb shell pm revoke "$PKG" android.permission.READ_EXTERNAL_STORAGE > /dev/null 2>&1
+reiniciar
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  if ir_a_boton "Fotos de la TV o USB"; then
+    bien "el mando llega al botón «Fotos de la TV o USB»"
+    tecla KEYCODE_DPAD_CENTER 4
+    c=$(cima)
+    nota "tras pulsar «Fotos de la TV o USB» sin permiso: $c"
+    captura fondo-permiso
+    if echo "$c" | grep -qi 'permissioncontroller\|GrantPermissions'; then
+      bien "sin permiso, la TV pregunta si se dejan ver las fotos"
+    else
+      info "no apareció el aviso del permiso de fotos (en algunas TV no existe): $c"
+    fi
+    # Se rechaza con Atrás: la app no se rompe y el panel sigue ahí.
+    tecla KEYCODE_BACK 3
+    if en_launcher; then bien "si se rechaza el permiso, el launcher sigue delante"; else fallo "al rechazar el permiso el launcher dejó de estar delante: $(cima)"; fi
+    v=$(ui)
+    tiene "$v" 'Fondo de pantalla' && bien "tras rechazar el permiso, el panel «Fondo» sigue abierto" || info "tras rechazar el permiso el panel ya no está: $(textos_de "$v" 160)"
+  else
+    fallo "no se llega al botón «Fotos de la TV o USB»: $(foco_de "$(ui)")"
+  fi
+  volver_a_principal || true
+else
+  fallo "no se llega con el mando al botón «Fondo»"
+fi
+
+adb shell pm grant "$PKG" android.permission.READ_MEDIA_IMAGES > /dev/null 2>&1
+adb shell pm grant "$PKG" android.permission.READ_EXTERNAL_STORAGE > /dev/null 2>&1
+reiniciar
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  if ir_a_boton "Fotos de la TV o USB"; then
+    tecla KEYCODE_DPAD_CENTER 5
+    v=$(ui)
+    echo "$v" > "$OUT/ui-fondo-galeria.txt"
+    captura fondo-galeria
+    if tiene "$v" 'Elige una foto'; then
+      bien "con permiso, «Fotos de la TV o USB» abre la galería"
+      nota "fotos en la galería de la app: $(echo "$v" | grep -c '^CLICABLE') elementos pulsables"
+      if tiene "$v" 'No encontré fotos'; then
+        info "la galería no vio las fotos de prueba (la TV no las ha indexado todavía)"
+        volver_a_principal || true
+      else
+        tecla KEYCODE_DPAD_CENTER 1
+        sleep 7
+        v=$(ui)
+        captura fondo-foto-1-panel
+        if tiene "$v" 'Fondo de pantalla' && tiene "$v" 'Quitar foto'; then
+          bien "al elegir una foto se vuelve al panel «Fondo» con «Tu foto» y «Quitar foto»"
+        else
+          fallo "tras elegir una foto el panel no muestra «Quitar foto»: $(textos_de "$v" 240)"
+        fi
+        nota "registro de la foto: $(grep 'LuzFotos' "$OUT/registro.txt" | tail -n 2 | sed 's/^.*LuzFotos[^:]*: //' | tr '\n' ';')"
+        if grep -q 'LuzFotos.*foto guardada' "$OUT/registro.txt"; then bien "la foto se guardó en la TV (reducida al tamaño de la pantalla)"; else fallo "no consta que la foto se guardara"; fi
+        tecla KEYCODE_BACK 2
+        captura fondo-foto-1
+        v=$(ui)
+        if tiene "$v" 'Fondo: Mi foto'; then bien "la foto queda de fondo («Fondo: Mi foto»)"; else fallo "la foto no quedó de fondo: $(textos_de "$v" 120)"; fi
+
+        # Otra foto de la galería (la de 16:9, con rejilla) para ver cómo se ve de nítida.
+        ir_a 1 > /dev/null 2>&1
+        tecla KEYCODE_DPAD_CENTER 3
+        if ir_a_boton "Fotos de la TV o USB"; then
+          tecla KEYCODE_DPAD_CENTER 5
+          tecla KEYCODE_DPAD_RIGHT 1
+          tecla KEYCODE_DPAD_CENTER 1
+          sleep 7
+          tecla KEYCODE_BACK 2
+          captura fondo-foto-2
+          tiene "$(ui)" 'Fondo: Mi foto' && bien "se puede cambiar por otra foto" || fallo "no se pudo cambiar por otra foto"
+        else
+          fallo "no se vuelve a llegar al botón «Fotos de la TV o USB»"
+          volver_a_principal || true
+        fi
+
+        reiniciar
+        sleep 3
+        captura fondo-foto-reiniciada
+        v=$(ui)
+        if tiene "$v" 'Fondo: Mi foto'; then bien "la foto de fondo se conserva al reiniciar"; else fallo "la foto no se conservó al reiniciar: $(textos_de "$v" 120)"; fi
+
+        # Quitar la foto devuelve el fondo de siempre.
+        ir_a 1 > /dev/null 2>&1
+        tecla KEYCODE_DPAD_CENTER 3
+        if ir_a_boton "Quitar foto"; then
+          tecla KEYCODE_DPAD_CENTER 3
+          v=$(ui)
+          if ! tiene "$v" 'Quitar foto'; then bien "«Quitar foto» borra la foto guardada"; else fallo "«Quitar foto» no quitó la foto: $(textos_de "$v" 200)"; fi
+          tecla KEYCODE_BACK 2
+          tiene "$(ui)" 'Fondo: Atardecer' && bien "al quitar la foto vuelve el fondo Atardecer" || fallo "al quitar la foto no volvió el fondo Atardecer"
+        else
+          fallo "no se llega al botón «Quitar foto»: $(foco_de "$(ui)")"
+          volver_a_principal || true
+        fi
+      fi
+    else
+      fallo "con permiso, «Fotos de la TV o USB» no abrió la galería: $(textos_de "$v" 240)"
+      volver_a_principal || true
+    fi
+  else
+    fallo "no se llega al botón «Fotos de la TV o USB»: $(foco_de "$(ui)")"
+    volver_a_principal || true
+  fi
+else
+  fallo "no se llega con el mando al botón «Fondo»"
+fi
+
+# «Buscar en archivos» abre el explorador de archivos de la TV (si lo tiene) y al volver todo sigue igual.
+reiniciar
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  if ir_a_boton "Buscar en archivos"; then
+    tecla KEYCODE_DPAD_CENTER 4
+    c=$(cima)
+    nota "tras pulsar «Buscar en archivos»: $c"
+    captura fondo-archivos
+    if echo "$c" | grep -q "$PKG"; then
+      info "«Buscar en archivos» no abrió ningún explorador (esta TV de prueba puede no tenerlo)"
+    else
+      bien "«Buscar en archivos» abre el explorador de archivos de la TV"
+      tecla KEYCODE_BACK 3
+      if en_launcher; then bien "al volver del explorador el launcher sigue delante"; else fallo "al volver del explorador el launcher no está delante: $(cima)"; fi
+    fi
+  else
+    fallo "no se llega al botón «Buscar en archivos»: $(foco_de "$(ui)")"
+  fi
+  volver_a_principal || true
+else
+  fallo "no se llega con el mando al botón «Fondo»"
+fi
+adb shell rm -f /sdcard/Pictures/luz-prueba-1.jpg /sdcard/Pictures/luz-prueba-2.jpg /sdcard/Pictures/luz-prueba-3.jpg > /dev/null 2>&1
 
 nota "== Abrir una app desde una tarjeta =="
 tecla KEYCODE_DPAD_CENTER 6
@@ -647,6 +968,84 @@ if echo "$c" | grep -q "$PKG"; then bien "el botón Inicio del mando abre LUZLIN
 # Pruebas del mando: mantener teclas, que el foco siga a la app, «Probar mando» y pulsaciones aleatorias.
 reiniciar
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/probar-mando.sh"
+
+# ---------------------------------------------------------------- pantalla 4K de 75 pulgadas (simulada)
+# El emulador tiene una pantalla de 1920x1080; con «wm size» se le hace creer que tiene 3840x2160 (4K).
+# Dos casos reales: la TV dibuja la interfaz en 4K con la misma densidad en puntos (A) o con la densidad
+# de una TV Full HD (B, la interfaz sería enorme y la app tiene que reducirla sola).
+nota "== Pantalla 4K de 75 pulgadas (simulada con «wm size») =="
+DENS_AJUSTADA=$((DENS * 2))
+
+# Captura a tamaño real y un recorte 1:1 de la esquina de arriba (para ver la nitidez de textos e iconos).
+captura_4k() {
+  local nombre="$1"
+  captura "$nombre"
+  python3 -I - "$OUT/$nombre.png" "$OUT/$nombre-recorte.png" <<'PY'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1])
+w, h = im.size
+print("captura de", w, "x", h)
+im.crop((0, 0, min(1280, w), min(720, h))).save(sys.argv[2])
+PY
+}
+
+prueba_4k() {
+  local etiqueta="$1" tam="$2" dens="$3" paisaje="$4" v c
+  adb shell wm size "$tam" > /dev/null 2>&1
+  adb shell wm density "$dens" > /dev/null 2>&1
+  sleep 3
+  nota "[$etiqueta] pantalla: $(adb shell wm size | tr -d '\r' | tr '\n' ' ')· $(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
+  reiniciar || true
+  sleep 8
+  c=$(cima)
+  if echo "$c" | grep -q "$PKG"; then bien "[$etiqueta] el launcher arranca con la pantalla 4K"; else fallo "[$etiqueta] el launcher no arrancó con la pantalla 4K: $c"; fi
+  nota "[$etiqueta] la app dice: $(grep 'LuzPantalla' "$OUT/registro.txt" | tail -n 1 | sed 's/^.*LuzPantalla[^:]*: //')"
+  captura_4k "4k-$etiqueta-inicio" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
+  v=$(ui)
+  tiene "$v" 'Ajustes' && tiene "$v" 'Fondo:' && bien "[$etiqueta] se ve la barra de arriba" || fallo "[$etiqueta] no se ve la barra de arriba: $(textos_de "$v" 160)"
+  # El panel «Fondo» se ve entero.
+  if ir_a 1; then
+    tecla KEYCODE_DPAD_CENTER 4
+    captura_4k "4k-$etiqueta-fondo" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
+    v=$(ui)
+    tiene "$v" 'Fondo de pantalla' && bien "[$etiqueta] el panel «Fondo» se abre" || fallo "[$etiqueta] el panel «Fondo» no se abrió: $(textos_de "$v" 160)"
+    # Un paisaje (desde el color puesto, ABAJO lleva a «$paisaje»), para ver que a 4K se dibuja nítido y sin tirones
+    tecla KEYCODE_DPAD_DOWN 1
+    tecla KEYCODE_DPAD_CENTER 1
+    sleep 10
+    captura_4k "4k-$etiqueta-paisaje-panel" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
+    tecla KEYCODE_BACK 2
+    captura_4k "4k-$etiqueta-paisaje" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
+    tiene "$(ui)" "Fondo: $paisaje" && bien "[$etiqueta] el paisaje «$paisaje» queda de fondo en 4K" || info "[$etiqueta] no se pudo comprobar el paisaje «$paisaje» en 4K"
+  else
+    fallo "[$etiqueta] no se llega con el mando al botón «Fondo»"
+  fi
+  volver_a_principal || true
+  # Tarjeta «Pantalla»: dice cuántos píxeles tiene la TV y deja cambiar el tamaño.
+  if ir_a_tarjeta "Pantalla"; then
+    tecla KEYCODE_DPAD_CENTER 3
+    captura_4k "4k-$etiqueta-panel-pantalla" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
+    v=$(ui)
+    if tiene "$v" 'Pantalla y tamaño' && tiene "$v" '3840'; then
+      bien "[$etiqueta] la tarjeta «Pantalla» muestra los 3840 píxeles de la TV"
+    else
+      fallo "[$etiqueta] la tarjeta «Pantalla» no muestra la resolución: $(textos_de "$v" 300)"
+    fi
+    volver_a_principal || true
+  else
+    fallo "[$etiqueta] no se llega a la tarjeta «Pantalla»: ${FOCO_TEXTO:-sin foco}"
+  fi
+  nota "[$etiqueta] memoria: $(adb shell dumpsys meminfo "$PKG" 2> /dev/null | tr -d '\r' | grep -E 'TOTAL PSS|Java Heap:|Native Heap:|Graphics:' | head -n 4 | tr -s ' ' | tr '\n' ';')"
+}
+
+prueba_4k a 3840x2160 "$DENS_AJUSTADA" Montañas
+prueba_4k b 3840x2160 "$DENS" Aurora
+adb shell wm size reset > /dev/null 2>&1
+adb shell wm density reset > /dev/null 2>&1
+sleep 3
+nota "pantalla de nuevo como al principio: $(adb shell wm size | tr -d '\r' | tr '\n' ' ')· $(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
+reiniciar || true
 
 nota "== Estado final =="
 kill "$LOGPID" 2> /dev/null

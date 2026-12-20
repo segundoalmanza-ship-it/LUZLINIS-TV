@@ -115,7 +115,7 @@ internal fun AppTile(
                     overflow = TextOverflow.Ellipsis,
                     style = TextStyle(
                         color = LuzColors.TextPrimary,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                     ),
                     modifier = Modifier
@@ -141,7 +141,7 @@ internal fun AppTile(
                     overflow = TextOverflow.Ellipsis,
                     style = TextStyle(
                         color = LuzColors.TextPrimary,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         textAlign = TextAlign.Center,
                     ),
                     modifier = Modifier.fillMaxWidth(),
@@ -202,7 +202,7 @@ internal fun AccionTile(
                 maxLines = 1,
                 style = TextStyle(
                     color = LuzColors.TextPrimary,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
                 ),

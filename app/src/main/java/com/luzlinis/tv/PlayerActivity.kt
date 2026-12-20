@@ -1,5 +1,6 @@
 package com.luzlinis.tv
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -141,18 +142,21 @@ class PlayerActivity : ComponentActivity() {
         val pedido = intent.getStringExtra(EXTRA_CANAL)
         indice = canales.indexOfFirst { it.id == pedido }.coerceAtLeast(0)
 
+        val tamano = leerTamano(getSharedPreferences("luzlinis", Context.MODE_PRIVATE))
         setContent {
-            PantallaReproductor(
-                superficie = superficie,
-                relacion = relacion,
-                estado = estado,
-                cargando = cargando,
-                canal = canales[indice],
-                numero = indice + 1,
-                total = canales.size,
-                mensajeError = mensajeError,
-                infoTick = infoTick,
-            )
+            PantallaAdaptada(tamano) {
+                PantallaReproductor(
+                    superficie = superficie,
+                    relacion = relacion,
+                    estado = estado,
+                    cargando = cargando,
+                    canal = canales[indice],
+                    numero = indice + 1,
+                    total = canales.size,
+                    mensajeError = mensajeError,
+                    infoTick = infoTick,
+                )
+            }
         }
     }
 
