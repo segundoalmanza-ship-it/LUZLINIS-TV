@@ -81,7 +81,7 @@ jobs:
           pkill -f KotlinCompileDaemon || true
           free -m
 
-      # La salida del emulador (con los mensajes del sistema del móvil) va a un archivo para saber por qué se cae.
+      # La salida del emulador va a un archivo para saber por qué se cae si se cae.
       - name: Probar en un emulador de Android TV
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -90,7 +90,22 @@ jobs:
           arch: x86
           profile: tv_1080p
           disable-animations: true
-          emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -verbose -show-kernel > /tmp/emulador.log 2>&1"
+          emulator-boot-timeout: 300
+          emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
+          script: bash .github/scripts/probar-en-emulador.sh LUZLINIS-TV.apk
+
+      # A veces el emulador de GitHub no llega a arrancar (se queda sin autorizar a adb). Si la prueba ni empezó, se repite una vez.
+      - name: Probar en un emulador de Android TV (segundo intento si no arrancó)
+        if: failure() && hashFiles('prueba-emulador/resumen.txt') == ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: true
+          emulator-boot-timeout: 300
+          emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
           script: bash .github/scripts/probar-en-emulador.sh LUZLINIS-TV.apk
 
       # Capturas reducidas y textos, en una rama aparte que se sobrescribe cada vez.

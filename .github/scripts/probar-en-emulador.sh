@@ -72,7 +72,7 @@ diagnostico_emulador() {
 
 # Arranca otra vez el mismo emulador, reinstala la app y vuelve a poner el registro en marcha.
 revivir_emulador() {
-  local sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}} i listo=""
+  local sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}} i intento listo=""
   nota "   reiniciando el emulador…"
   kill "$LOGPID" "$AVISOSPID" 2> /dev/null
   pkill -f 'qemu-system' 2> /dev/null
@@ -81,11 +81,20 @@ revivir_emulador() {
   rm -rf "$HOME"/.android/avd/test.avd/*.lock 2> /dev/null
   timeout 20 "$ADBREAL" kill-server > /dev/null 2>&1
   timeout 20 "$ADBREAL" start-server > /dev/null 2>&1
-  SALIDAEMU="/tmp/emulador-$CAIDAS.log"
-  nohup "$sdk/emulator/emulator" -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -verbose -show-kernel > "$SALIDAEMU" 2>&1 &
-  for i in $(seq 1 60); do
-    sleep 5
-    [ "$(timeout 10 "$ADBREAL" shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = "1" ] && { listo=si; break; }
+  # Hasta dos arranques: a veces el emulador de GitHub se queda a medias sin autorizar a adb.
+  for intento in 1 2; do
+    SALIDAEMU="/tmp/emulador-$CAIDAS-$intento.log"
+    nohup "$sdk/emulator/emulator" -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > "$SALIDAEMU" 2>&1 &
+    for i in $(seq 1 36); do
+      sleep 5
+      [ "$(timeout 10 "$ADBREAL" shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = "1" ] && { listo=si; break; }
+    done
+    [ -n "$listo" ] && break
+    nota "   el emulador no arrancó (intento $intento)"
+    pkill -f 'qemu-system' 2> /dev/null
+    pkill -f 'emulator -port' 2> /dev/null
+    sleep 3
+    rm -rf "$HOME"/.android/avd/test.avd/*.lock 2> /dev/null
   done
   if [ -z "$listo" ]; then
     nota "== el emulador no volvió a arrancar: se corta la prueba =="
