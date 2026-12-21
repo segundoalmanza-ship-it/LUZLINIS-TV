@@ -45,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -94,6 +95,7 @@ internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, MIS_APPS, MANDO, FONDO, GA
 
 private const val HUECO = 14
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun HomeScreen(
     apps: List<AppEntry>,
