@@ -297,7 +297,8 @@ fi
 
 # ---------------------------------------------------------------- 4. recorrido sin trampas y pulsaciones aleatorias
 
-nota "== Recorrido sin trampas: de arriba abajo y vuelta =="
+nota "== Recorrido sin trampas: de arriba abajo y vuelta (con la fila de entradas HDMI) =="
+ARRANQUE_EXTRA="--es hdmi_prueba '$HDMI_PRUEBA'"
 reiniciar
 ir_a 3 > /dev/null 2>&1
 llego_abajo=0
@@ -325,6 +326,8 @@ if [ "$llego_arriba" = 1 ]; then
 else
   fallo "ARRIBA no vuelve a la barra de arriba en 16 pulsaciones: ${FOCO_TEXTO:-sin foco}"
 fi
+
+ARRANQUE_EXTRA=''
 
 # Pulsaciones aleatorias. La misma semilla da siempre la misma secuencia, así un fallo se puede repetir.
 # Solo se pulsa OK sobre elementos inofensivos (no abren otras apps): «Probar mando», «Fondo» (abre su panel y
@@ -417,7 +420,8 @@ fuzz() {
   fi
 }
 
-nota "== Cientos de pulsaciones aleatorias =="
+nota "== Cientos de pulsaciones aleatorias (con la fila de entradas HDMI) =="
+ARRANQUE_EXTRA="--es hdmi_prueba '$HDMI_PRUEBA'"
 reiniciar
 marca=$(marca_registro)
 fuzz 20240 14
@@ -438,3 +442,4 @@ else
   info "el vigilante devolvió el foco $restauraciones veces (se perdió un instante y se recuperó): $(grep 'foco-restaurado.*motivo=\(vigilante\|cambio-de-lista\)' "$OUT/registro.txt" | tail -n 3 | sed 's/^.*LuzMando[^:]*: //' | tr '\n' ';')"
 fi
 nota "tecla Menú / Info atendida: $(cuenta_registro 'opciones' "$marca") veces · teclas sobrantes descartadas dentro de paneles: $(cuenta_registro 'ok-sobrante' "$marca")"
+ARRANQUE_EXTRA=''

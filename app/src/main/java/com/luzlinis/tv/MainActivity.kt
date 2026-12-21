@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,6 +34,9 @@ class MainActivity : ComponentActivity() {
     private var apps by mutableStateOf<List<AppEntry>>(emptyList())
     private var loaded by mutableStateOf(false)
     private var canales by mutableStateOf<List<Canal>>(emptyList())
+    private var hdmi by mutableStateOf<List<EntradaHdmi>>(emptyList())
+    // Solo en el emulador: puertos inventados para las pruebas (ver EntradasHdmi.deTextoDePrueba).
+    private var hdmiForzado = false
     private var fondo by mutableStateOf(FondoElegido.Predeterminado)
     private var oscurecido by mutableIntStateOf(1)
     private var tamanoInterfaz by mutableIntStateOf(TamanoInterfaz.NORMAL.ordinal)
@@ -72,6 +76,7 @@ class MainActivity : ComponentActivity() {
             lanzarApp = { app -> launchApp(app) },
             abrirAjustes = { openSettings() },
             abrirCanal = { canal -> abrirCanal(canal) },
+            abrirHdmi = { entrada -> abrirHdmi(entrada) },
             abrirGemini = { abrirGemini() },
             elegirCiudad = { c -> elegirCiudad(c) },
             actualizarTiempo = { lifecycleScope.launch { cargarTiempo(forzar = true) } },
@@ -107,6 +112,7 @@ class MainActivity : ComponentActivity() {
         ciudad = Ciudades.porId(prefs.getString(KEY_CIUDAD, null)) ?: Ciudades.predeterminada()
         canales = Canales.cargarLocal(this)
         inicioFijo = Activacion.inicioFijo(this)
+        if (!usarHdmiDePrueba(intent)) hdmi = runCatching { EntradasHdmi.leer(this) }.getOrDefault(emptyList())
 
         setContent {
             val tamano = TamanoInterfaz.deIndice(tamanoInterfaz)
@@ -115,6 +121,7 @@ class MainActivity : ComponentActivity() {
                     apps = apps,
                     loaded = loaded,
                     canales = canales,
+                    hdmi = hdmi,
                     fondo = fondo,
                     foto = foto,
                     fotoGuardada = fotoGuardada,
@@ -170,6 +177,22 @@ class MainActivity : ComponentActivity() {
                 if (cambio) canales = Canales.cargarLocal(this@MainActivity)
             }
         }
+
+        // Las entradas HDMI: se leen al volver a primer plano y se vigilan mientras el launcher se ve
+        // (se enchufa o se apaga un aparato, la persona renombra una entrada…).
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                try {
+                    EntradasHdmi.vigilar(applicationContext) { lista ->
+                        if (!hdmiForzado && lista != hdmi) hdmi = lista
+                    }
+                } catch (e: CancellationException) {
+                    throw e // el launcher salió de primer plano: se deja de vigilar sin avisar
+                } catch (e: Exception) {
+                    Log.w("LuzHdmi", "no se pudieron vigilar las entradas HDMI: ${e.javaClass.simpleName}")
+                }
+            }
+        }
     }
 
     override fun onResume() {
@@ -191,6 +214,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         // Pulsar Inicio estando ya en el launcher: volver arriba.
         if (intent.hasCategory(Intent.CATEGORY_HOME)) homeTick++
+        usarHdmiDePrueba(intent)
     }
 
     // ------------------------------------------------------------------ el tiempo
@@ -278,6 +302,22 @@ class MainActivity : ComponentActivity() {
         } catch (e: Exception) {
             toast("No se pudo abrir ${canal.nombre}")
         }
+    }
+
+    // ------------------------------------------------------------------ entradas HDMI
+
+    private fun abrirHdmi(entrada: EntradaHdmi) {
+        if (!EntradasHdmi.abrir(this, entrada)) {
+            toast("No se pudo abrir ${entrada.nombre} desde aquí. Cámbialo con el botón de entradas de tu mando.")
+        }
+    }
+
+    /** Solo en un emulador: si el arranque trae puertos inventados para la prueba, se enseñan esos. */
+    private fun usarHdmiDePrueba(intent: Intent?): Boolean {
+        val inventadas = EntradasHdmi.deTextoDePrueba(intent?.getStringExtra(EXTRA_HDMI_PRUEBA)) ?: return false
+        hdmiForzado = true
+        hdmi = inventadas
+        return true
     }
 
     /** Abre Gemini si está instalado; si no, el asistente de voz de la TV. */
@@ -433,5 +473,6 @@ class MainActivity : ComponentActivity() {
         const val KEY_OSCURECIDO = "oscurecido"
         const val KEY_CIUDAD = "ciudad"
         const val GEMINI = "com.google.android.apps.bard"
+        const val EXTRA_HDMI_PRUEBA = "hdmi_prueba"
     }
 }

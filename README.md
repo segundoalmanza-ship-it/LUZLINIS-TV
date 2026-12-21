@@ -6,9 +6,10 @@ Está pensado para ir fluido: la pantalla aparece primero y las apps se cargan e
 
 ## Qué incluye
 
-- **Pantalla en filas**: Gemini, Canales en directo, Favoritas y Aplicaciones. Las tarjetas son pequeñas (5, 7 u 8 columnas según el tamaño de la TV) y hechas para el mando (flechas + OK).
+- **Pantalla en filas**: Gemini, Canales en directo, Entradas HDMI, Favoritas y Aplicaciones. Las tarjetas son pequeñas (5, 7 u 8 columnas según el tamaño de la TV) y hechas para el mando (flechas + OK).
 - **Animaciones**: al enfocar una tarjeta rebota al agrandarse, aparece un borde de color con halo y un destello la cruza; al abrir, las tarjetas entran de una en una; el fondo tiene manchas de luz que se mueven despacio.
 - **El tiempo**: botón arriba con la temperatura. Al abrirlo: tiempo de ahora, previsión de 5 días y selector de ciudad (por defecto, la de la zona horaria de la TV).
+- **Entradas HDMI**: una tarjeta por cada puerto HDMI de la TV, en su orden (HDMI 1, HDMI 2…), con su nombre, si llega señal (conectado, en espera o sin señal) y, si la TV lo sabe, el aparato enchufado (por ejemplo el nombre que da una consola o un decodificador por CEC). OK cambia la TV a esa entrada. Se actualizan solas al enchufar o apagar un aparato. Si la TV no informa de sus entradas, la fila lo dice. No necesita ningún permiso: lee la lista que la propia TV ofrece a las apps de televisión.
 - **Gemini**: franja que abre Gemini si está instalado; si no, el asistente de voz de la TV. No lleva ningún logotipo.
 - **Canales en directo**: reproductor propio con emisiones oficiales y gratuitas. Con el mando: ◀ ▶ (o ▲ ▼, o canal +/−) cambian de canal, OK enseña la información, Atrás vuelve al inicio.
 - **Mis apps**: añadir y descargar apps nuevas (abre la tienda de la TV, Downloader o busca por nombre) y cambiar las que ya tienes: favoritas, ordenarlas, ocultarlas, ver su información o desinstalarlas. También se abre ese menú manteniendo pulsado OK sobre una app (o con la tecla Menú del mando).

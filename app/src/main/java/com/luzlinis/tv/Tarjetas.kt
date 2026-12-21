@@ -1,6 +1,7 @@
 package com.luzlinis.tv
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -30,12 +31,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
@@ -297,6 +302,124 @@ internal fun CanalTile(
                 text = "EN VIVO",
                 style = TextStyle(color = Color.White, fontSize = 8.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp),
             )
+        }
+    }
+}
+
+// ------------------------------------------------------------------ entrada HDMI
+
+private val FONDO_HDMI_CONECTADA = listOf(Color(0xFF0B5C73), Color(0xFF2B3FA0))
+private val FONDO_HDMI_EN_ESPERA = listOf(Color(0xFF5B4A1E), Color(0xFF2E2A45))
+private val FONDO_HDMI_SIN_SENAL = listOf(Color(0xFF2F3345), Color(0xFF191B28))
+
+/** Altura de la tarjeta de un puerto HDMI: baja, para que la fila no alargue la pantalla principal. */
+internal val ALTO_HDMI = 50.dp
+
+/** Dibujo de un puerto HDMI (la silueta del conector), sin usar ningún logotipo. */
+@Composable
+private fun IconoHdmi(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(width = 26.dp, height = 17.dp)) {
+        val w = size.width
+        val h = size.height
+        val contorno = Path().apply {
+            moveTo(w * 0.04f, h * 0.06f)
+            lineTo(w * 0.96f, h * 0.06f)
+            lineTo(w * 0.96f, h * 0.58f)
+            lineTo(w * 0.80f, h * 0.94f)
+            lineTo(w * 0.20f, h * 0.94f)
+            lineTo(w * 0.04f, h * 0.58f)
+            close()
+        }
+        drawPath(contorno, color = color, style = Stroke(width = 2.dp.toPx(), join = StrokeJoin.Round))
+        // Los contactos del conector.
+        for (i in 0 until 5) {
+            val x = w * (0.26f + i * 0.12f)
+            drawLine(color, Offset(x, h * 0.30f), Offset(x, h * 0.62f), strokeWidth = 1.4.dp.toPx())
+        }
+    }
+}
+
+/** Un puerto HDMI de la TV: su nombre y si llega señal o qué aparato hay enchufado. */
+@Composable
+internal fun HdmiTile(
+    entrada: EntradaHdmi,
+    ancho: Dp,
+    animacion: State<Float>,
+    pulso: State<Float>,
+    onClick: () -> Unit,
+) {
+    var enfocado by remember { mutableStateOf(false) }
+    val efecto = rememberEfectoFoco(enfocado, 1.07f)
+    val forma = RoundedCornerShape(12.dp)
+    val colores = when (entrada.estado) {
+        EstadoHdmi.CONECTADA -> FONDO_HDMI_CONECTADA
+        EstadoHdmi.EN_ESPERA -> FONDO_HDMI_EN_ESPERA
+        EstadoHdmi.SIN_SENAL -> FONDO_HDMI_SIN_SENAL
+    }
+    val colorPunto = when (entrada.estado) {
+        EstadoHdmi.CONECTADA -> Color(0xFF3DDC84)
+        EstadoHdmi.EN_ESPERA -> Color(0xFFFFB84D)
+        EstadoHdmi.SIN_SENAL -> Color(0xFF8D93A8)
+    }
+    val textoEstado = when (entrada.estado) {
+        EstadoHdmi.CONECTADA -> "Conectado"
+        EstadoHdmi.EN_ESPERA -> "En espera"
+        EstadoHdmi.SIN_SENAL -> "Sin señal"
+    }
+
+    Box(
+        modifier = Modifier
+            .width(ancho)
+            .height(ALTO_HDMI)
+            .zIndex(if (enfocado) 1f else 0f)
+            .graphicsLayer {
+                val e = animacion.value
+                alpha = e
+                translationY = (1f - e) * 28f
+            }
+            .escalaYHalo(efecto, 12.dp, pulso)
+            .clip(forma)
+            .background(Brush.linearGradient(colores))
+            .onFocusChanged { enfocado = it.isFocused }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            )
+            .anilloYBrillo(efecto, 12.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconoHdmi(color = if (entrada.estado == EstadoHdmi.SIN_SENAL) Color(0xB3FFFFFF) else Color.White)
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                BasicText(
+                    text = entrada.nombre,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = TextStyle(color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .graphicsLayer { alpha = if (entrada.estado == EstadoHdmi.CONECTADA) pulso.value else 1f }
+                            .clip(CircleShape)
+                            .background(colorPunto),
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    BasicText(
+                        text = entrada.detalle ?: textoEstado,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = TextStyle(color = Color(0xD9FFFFFF), fontSize = 10.sp),
+                    )
+                }
+            }
         }
     }
 }

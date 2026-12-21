@@ -67,6 +67,7 @@ internal class HomeAcciones(
     val lanzarApp: (AppEntry) -> Unit,
     val abrirAjustes: () -> Unit,
     val abrirCanal: (Canal) -> Unit,
+    val abrirHdmi: (EntradaHdmi) -> Unit,
     val abrirGemini: () -> Unit,
     val elegirCiudad: (Ciudad) -> Unit,
     val actualizarTiempo: () -> Unit,
@@ -96,6 +97,7 @@ internal fun HomeScreen(
     apps: List<AppEntry>,
     loaded: Boolean,
     canales: List<Canal>,
+    hdmi: List<EntradaHdmi>,
     fondo: FondoElegido,
     foto: ImageBitmap?,
     fotoGuardada: Boolean,
@@ -150,6 +152,7 @@ internal fun HomeScreen(
     }
     val anchoApp = ((anchoPantalla - 104 - (columnas - 1) * HUECO) / columnas).coerceAtLeast(80).dp
     val anchoCanal = anchoApp * 1.55f
+    val anchoHdmi = anchoApp * 1.5f
 
     // Latido suave compartido (halo del foco y punto de «en vivo»). En TV con poca memoria, quieto.
     val pulso: State<Float> = if (ligero) {
@@ -181,10 +184,12 @@ internal fun HomeScreen(
         }
     }
 
-    // Sitio de una app dentro de la cuadrícula: Gemini, [rótulo y fila de canales], [rótulo y favoritas], rótulo y apps.
+    // Sitio de una app dentro de la cuadrícula: Gemini, [rótulo y fila de canales], fila de HDMI,
+    // [rótulo y favoritas], rótulo y apps.
     fun indiceEnCuadricula(clave: String): Int {
         var i = 1
         if (canales.isNotEmpty()) i += 2
+        i += 1 // la fila de las entradas HDMI (o el aviso de que la TV no tiene ninguna)
         if (favoritasApps.isNotEmpty()) {
             i += 1
             val enFavoritas = favoritasApps.indexOfFirst { it.key == clave }
@@ -362,7 +367,7 @@ internal fun HomeScreen(
                         LazyRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 14.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                         ) {
                             itemsIndexed(canales, key = { _, c -> c.id }) { i, canal ->
                                 CanalTile(
@@ -372,6 +377,36 @@ internal fun HomeScreen(
                                     pulso = pulso,
                                     onClick = { acciones.abrirCanal(canal) },
                                 )
+                            }
+                        }
+                    }
+                }
+
+                // Entradas HDMI: rótulo y una fila baja de tarjetas (una por puerto), para no alargar la pantalla principal.
+                item(key = "hdmi", span = { GridItemSpan(maxLineSpan) }) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Seccion("Entradas HDMI")
+                        if (hdmi.isEmpty()) {
+                            BasicText(
+                                text = "Esta TV no dice qué entradas HDMI tiene.",
+                                style = TextStyle(color = LuzColors.TextSecondary, fontSize = 14.sp),
+                                modifier = Modifier.padding(start = 6.dp, top = 10.dp, bottom = 10.dp),
+                            )
+                        } else {
+                            LazyRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+                            ) {
+                                itemsIndexed(hdmi, key = { _, e -> e.id }) { i, entrada ->
+                                    HdmiTile(
+                                        entrada = entrada,
+                                        ancho = anchoHdmi,
+                                        animacion = rememberEntrada(i + 2, intro),
+                                        pulso = pulso,
+                                        onClick = { acciones.abrirHdmi(entrada) },
+                                    )
+                                }
                             }
                         }
                     }

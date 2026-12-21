@@ -37,6 +37,10 @@
         </intent>
         <!-- Sección Gemini: si la app de Gemini está instalada, se abre directamente. -->
         <package android:name="com.google.android.apps.bard" />
+        <!-- Entradas HDMI: para poder leer el nombre que la TV da a cada entrada (HDMI 1, HDMI 2…). -->
+        <intent>
+            <action android:name="android.media.tv.TvInputService" />
+        </intent>
     </queries>
 
     <application

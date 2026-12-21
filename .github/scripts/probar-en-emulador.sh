@@ -14,6 +14,10 @@ set -u
 APK=$1
 PKG=com.luzlinis.tv
 ACT=$PKG/.MainActivity
+# Puertos HDMI inventados para las pruebas (el emulador no trae ninguno). Se ponen en ARRANQUE_EXTRA para que
+# «reiniciar» abra el launcher con ellos; vacío = el launcher lee lo que diga el emulador.
+HDMI_PRUEBA='HDMI 1=conectada=Consola;HDMI 2=espera;HDMI 3=sin;HDMI 4=sin'
+ARRANQUE_EXTRA=''
 OUT=prueba-emulador
 CANALES=app/src/main/assets/canales.json
 mkdir -p "$OUT"
@@ -125,7 +129,7 @@ arrancar_emulador() {
   adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
   adb install -r "$APK" > /dev/null 2>&1
   adb logcat -c
-  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
+  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
   LOGPID=$!
   "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
   AVISOSPID=$!
@@ -325,7 +329,7 @@ volver_a_principal() {
 ir_a() {
   local q="$1" f p i
   f=$(foco_de "$(ui)")
-  for i in 1 2 3 4 5; do
+  for i in 1 2 3 4 5 6 7 8; do
     p=$(pos_cabecera "$f")
     [ -n "$p" ] && break
     tecla KEYCODE_DPAD_UP 1
@@ -356,7 +360,12 @@ ir_a_canal() {
   n=$(indice_canal "$id")
   case "$n" in '' | -*) return 1 ;; esac
   f=$(foco_de "$(ui)")
-  tiene "$f" "EN VIVO" || tecla KEYCODE_DPAD_UP 1
+  # Entre las apps y los canales puede haber una fila de entradas HDMI: se sube hasta llegar a un canal.
+  for i in 1 2 3 4; do
+    tiene "$f" "EN VIVO" && break
+    tecla KEYCODE_DPAD_UP 1
+    f=$(foco_de "$(ui)")
+  done
   for i in $(seq 1 18); do adb shell input keyevent KEYCODE_DPAD_LEFT; sleep 0.3; done
   for i in $(seq 1 "$n"); do adb shell input keyevent KEYCODE_DPAD_RIGHT; sleep 0.5; done
   sleep 1
@@ -407,7 +416,7 @@ reiniciar() {
     for otra in com.android.tv com.android.vending com.google.android.katniss com.google.android.permissioncontroller; do
       adb shell am force-stop "$otra" > /dev/null 2>&1
     done
-    adb shell am start -W -n "$ACT" > /dev/null 2>&1
+    adb shell "am start -W -n $ACT $ARRANQUE_EXTRA" > /dev/null 2>&1
     sleep 6
     en_launcher && return 0
     nota "AVISO el launcher no quedó delante (intento $intento): $(cima)"
@@ -429,7 +438,7 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 # Todos los avisos y errores del móvil (el final de este registro se publica con los resultados).
 "$ADBREAL" logcat -v time '*:W' > "$OUT/logcat-avisos.txt" 2>&1 &
@@ -1012,9 +1021,12 @@ volver
 
 nota "== Gemini =="
 reiniciar
-tecla KEYCODE_DPAD_UP 1
-tecla KEYCODE_DPAD_UP 1
 f=$(foco_de "$(ui)")
+for _ in 1 2 3 4 5; do
+  tiene "$f" 'Gemini' && break
+  tecla KEYCODE_DPAD_UP 1
+  f=$(foco_de "$(ui)")
+done
 if tiene "$f" 'Gemini'; then
   bien "el mando llega a la franja de Gemini"
   tecla KEYCODE_DPAD_CENTER 4
@@ -1025,6 +1037,111 @@ if tiene "$f" 'Gemini'; then
 else
   fallo "no se llega con el mando a la franja de Gemini: $f"
 fi
+
+nota "== Entradas HDMI =="
+# Lo que dice el sistema de TV del emulador sobre sus entradas (solo para el informe).
+tvin=$(adb shell dumpsys tv_input 2>&1 | tr -d '\r')
+info "sistema de TV del emulador: $(echo "$tvin" | grep -ciE 'hdmi') líneas con «hdmi»; $(echo "$tvin" | grep -iE 'inputId|hardware|hdmi' | head -n 6 | sed 's/^ *//' | tr '\n' '|' | cut -c1-380)"
+
+# a) Con lo que informe el emulador (seguramente ningún puerto): sale el apartado, con puertos o con el aviso.
+reiniciar
+sleep 1
+v=$(ui)
+echo "$v" > "$OUT/ui-hdmi-real.txt"
+linea=$(grep 'LuzHdmi' "$OUT/registro.txt" | grep 'hdmi=' | tail -n 1 | sed 's/^.*LuzHdmi[^:]*: //' | cut -c1-320)
+nota "lo que lee el launcher: ${linea:-no consta ninguna línea LuzHdmi}"
+tipos=$(grep 'LuzHdmi' "$OUT/registro.txt" | grep 'tipos=' | tail -n 1 | sed 's/^.*LuzHdmi[^:]*: //' | cut -c1-200)
+[ -n "$tipos" ] && nota "tipos de entrada que da el emulador (3 = HDMI, 0 = sintonizador, p = directa): $tipos"
+captura hdmi-real
+if tiene "$v" 'ENTRADAS HDMI'; then bien "la pantalla principal tiene el apartado «Entradas HDMI»"; else fallo "falta el apartado «Entradas HDMI»: $(textos_de "$v" 240)"; fi
+if tiene "$v" 'Esta TV no dice qué entradas HDMI tiene'; then
+  bien "sin puertos HDMI en esta TV, el apartado lo dice en vez de quedar vacío"
+elif echo "$v" | grep -q "^CLICABLE.*HDMI"; then
+  bien "el apartado enseña los puertos HDMI que informa la TV"
+else
+  fallo "el apartado no enseña ni puertos ni el aviso: $(textos_de "$v" 240)"
+fi
+f=$(foco_de "$v")
+if [ -n "$f" ]; then bien "el foco inicial sigue estando en un sitio (${f:0:80})"; else fallo "con el apartado nuevo no hay foco al abrir el launcher"; fi
+
+# b) Con puertos inventados (solo se aceptan en un emulador): cuatro tarjetas, cada una con su estado.
+ARRANQUE_EXTRA="--es hdmi_prueba '$HDMI_PRUEBA'"
+reiniciar
+sleep 1
+v=$(ui)
+echo "$v" > "$OUT/ui-hdmi-fila.txt"
+captura hdmi-fila
+faltan=""
+for t in 'HDMI 1' 'Consola' 'HDMI 2' 'En espera' 'HDMI 3' 'Sin señal' 'HDMI 4'; do
+  tiene "$v" "$t" || faltan="$faltan «$t»"
+done
+if [ -z "$faltan" ]; then bien "se ven las 4 tarjetas de puerto, con su estado y el aparato enchufado"; else fallo "en la fila HDMI faltan:$faltan -> $(textos_de "$v" 300)"; fi
+if tiene "$v" 'Esta TV no dice qué entradas HDMI tiene'; then fallo "con puertos de prueba sigue saliendo el aviso de «sin entradas»"; fi
+nota "tarjetas HDMI pulsables: $(echo "$v" | grep '^CLICABLE' | grep -c 'HDMI')"
+
+# c) Con el mando: ARRIBA desde las apps llega a las entradas, de lado se pasa de una a otra y el foco no se pierde.
+f=$(foco_de "$(ui)")
+nota "foco al empezar: ${f:-sin foco}"
+subir=0
+for _ in 1 2 3; do
+  tecla KEYCODE_DPAD_UP 1
+  f=$(foco_de "$(ui)")
+  subir=$((subir + 1))
+  tiene "$f" 'HDMI' && break
+done
+if tiene "$f" 'HDMI'; then bien "ARRIBA lleva el foco a las entradas HDMI ($subir pulsaciones): ${f:0:70}"; else fallo "ARRIBA no llega a las entradas HDMI: ${f:-sin foco}"; fi
+# Al primer puerto, para contar bien de lado.
+for _ in 1 2 3 4; do tecla KEYCODE_DPAD_LEFT 1; done
+f=$(foco_de "$(ui)")
+if tiene "$f" 'HDMI 1'; then bien "IZQUIERDA llega al primer puerto («HDMI 1»)"; else fallo "no se llega al primer puerto: ${f:-sin foco}"; fi
+tecla KEYCODE_DPAD_RIGHT 1
+f=$(foco_de "$(ui)")
+if tiene "$f" 'HDMI 2'; then bien "DERECHA pasa de «HDMI 1» a «HDMI 2»"; else fallo "DERECHA no pasó a «HDMI 2»: ${f:-sin foco}"; fi
+for _ in 1 2 3 4 5; do tecla KEYCODE_DPAD_RIGHT 1; done
+f=$(foco_de "$(ui)")
+if tiene "$f" 'HDMI 4'; then bien "en el último puerto («HDMI 4») el foco se queda, no se pierde"; else fallo "al pasar el último puerto el foco no está en «HDMI 4»: ${f:-sin foco}"; fi
+captura hdmi-ultimo
+tecla KEYCODE_DPAD_UP 1
+f=$(foco_de "$(ui)")
+if tiene "$f" 'EN VIVO'; then bien "ARRIBA desde las entradas HDMI vuelve a los canales"; else fallo "ARRIBA desde HDMI no llegó a los canales: ${f:-sin foco}"; fi
+tecla KEYCODE_DPAD_DOWN 1
+f=$(foco_de "$(ui)")
+if tiene "$f" 'HDMI'; then bien "ABAJO desde los canales vuelve a las entradas HDMI"; else fallo "ABAJO desde los canales no llegó a HDMI: ${f:-sin foco}"; fi
+tecla KEYCODE_DPAD_DOWN 1
+f=$(foco_de "$(ui)")
+if [ -n "$f" ] && ! tiene "$f" 'HDMI' && ! tiene "$f" 'EN VIVO' && ! es_cabecera "$f"; then bien "ABAJO desde las entradas HDMI llega a las apps: ${f:0:70}"; else fallo "ABAJO desde HDMI no llegó a las apps: ${f:-sin foco}"; fi
+
+# d) OK sobre un puerto: la TV de verdad cambiaría de entrada; el emulador no tiene quien la abra, y el launcher
+#    tiene que avisar y seguir vivo (o, si algo la abre, poder volver).
+tecla KEYCODE_DPAD_UP 1
+f=$(foco_de "$(ui)")
+if tiene "$f" 'HDMI'; then
+  marca=$(marca_registro)
+  tecla KEYCODE_DPAD_CENTER 3
+  c=$(cima)
+  nota "tras pulsar un puerto HDMI: ${c:-?}"
+  tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzHdmi' | head -n 2 | cut -c1-200 | while IFS= read -r l; do nota "   $l"; done
+  if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzHdmi.*\(abierta\|ninguna app\|no se pudo abrir\)'; then
+    bien "OK sobre un puerto lo intenta abrir y deja constancia en el registro"
+  else
+    fallo "OK sobre un puerto no dejó ninguna línea en el registro (¿no se pulsó?)"
+  fi
+  if en_launcher; then
+    bien "el launcher sigue delante tras pulsar un puerto (la TV de prueba no sabe abrirlo y se avisa)"
+  else
+    info "pulsar el puerto abrió otra app: ${c:-?}"
+    volver
+    if en_launcher; then bien "se vuelve al launcher tras salir de la entrada HDMI"; else fallo "no se volvió al launcher tras la entrada HDMI: $(cima)"; fi
+  fi
+else
+  fallo "no se llegó con el mando a una entrada HDMI para pulsarla: ${f:-sin foco}"
+fi
+captura hdmi-tras-ok
+volver
+ARRANQUE_EXTRA=''
+reiniciar
+v=$(ui)
+if tiene "$v" 'Esta TV no dice qué entradas HDMI tiene' || echo "$v" | grep -q "^CLICABLE.*HDMI"; then bien "al reiniciar sin puertos de prueba se vuelve a leer lo que dice la TV"; else fallo "tras reiniciar sin puertos de prueba falta el apartado HDMI: $(textos_de "$v" 200)"; fi
 
 nota "== Mis apps, favoritas y menú de cada app =="
 reiniciar
