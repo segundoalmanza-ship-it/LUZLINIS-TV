@@ -94,11 +94,9 @@ jobs:
           free -m
 
       # La salida del emulador va a un archivo para saber por qué se cae si se cae.
-      # Con «[estres]» en el mensaje del commit se hace, en vez de la prueba completa, la prueba de aguante del panel «Fondo».
       - name: Probar en un emulador de Android TV
         env:
           GH_TOKEN: ${{ github.token }}
-          LUZ_ESTRES: ${{ contains(github.event.head_commit.message, '[estres]') && '1' || '' }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -107,7 +105,7 @@ jobs:
           profile: tv_1080p
           disable-animations: true
           emulator-boot-timeout: 300
-          emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
+          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
           script: bash .github/scripts/probar-en-emulador.sh LUZLINIS-TV.apk
 
       # A veces el emulador de GitHub no llega a arrancar (se queda sin autorizar a adb). Si la prueba ni empezó, se repite una vez.
@@ -115,7 +113,6 @@ jobs:
         if: failure() && steps.compilar.outcome == 'success' && hashFiles('prueba-emulador/resumen.txt') == ''
         env:
           GH_TOKEN: ${{ github.token }}
-          LUZ_ESTRES: ${{ contains(github.event.head_commit.message, '[estres]') && '1' || '' }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -124,7 +121,7 @@ jobs:
           profile: tv_1080p
           disable-animations: true
           emulator-boot-timeout: 300
-          emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
+          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
           script: bash .github/scripts/probar-en-emulador.sh LUZLINIS-TV.apk
 
       # Capturas reducidas y textos, en una rama aparte que se sobrescribe cada vez.

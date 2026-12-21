@@ -1,7 +1,6 @@
 package com.luzlinis.tv
 
 import android.view.KeyEvent
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -79,54 +78,6 @@ internal fun PanelBase(
 ) {
     val filtro = remember { FiltroOk(titulo) }
     val pantalla = LocalPantalla.current
-    val cuerpo: @Composable () -> Unit = {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .onPreviewKeyEvent { evento ->
-                    val tecla = evento.nativeKeyEvent
-                    when {
-                        alTecla != null && alTecla(tecla) -> true
-                        filtro.descartar(tecla) -> true
-                        else -> false
-                    }
-                }
-                .background(velo),
-            contentAlignment = if (lateral) Alignment.CenterEnd else Alignment.Center,
-        ) {
-            val forma = RoundedCornerShape(24.dp)
-            Column(
-                modifier = Modifier
-                    .then(if (lateral) Modifier.padding(16.dp).fillMaxHeight() else Modifier.heightIn(max = 500.dp))
-                    // Nunca más ancho que la pantalla (en el tamaño «Muy grande» cabe menos).
-                    .width(minOf(ancho, (pantalla.anchoDp - 48).dp))
-                    .clip(forma)
-                    .background(Color(0xF2171029))
-                    .border(1.dp, Color(0x33FFFFFF), forma)
-                    .padding(horizontal = if (lateral) 20.dp else 32.dp, vertical = if (lateral) 20.dp else 24.dp),
-            ) {
-                BasicText(
-                    text = titulo,
-                    style = TextStyle(color = LuzColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold),
-                )
-                Spacer(Modifier.height(6.dp))
-                Box(
-                    modifier = Modifier
-                        .size(width = 48.dp, height = 3.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(LuzColors.Accent),
-                )
-                Spacer(Modifier.height(16.dp))
-                contenido()
-            }
-        }
-    }
-    if (Depuracion.activa(128)) {
-        // Solo para las pruebas (ver Depuracion): el panel dentro de la misma ventana, sin ventana flotante.
-        BackHandler(onBack = alAtras)
-        cuerpo()
-        return
-    }
     Dialog(
         onDismissRequest = alAtras,
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -137,7 +88,46 @@ internal fun PanelBase(
             Density(density = real.density * pantalla.factor, fontScale = real.fontScale)
         }
         CompositionLocalProvider(LocalDensity provides densidad, LocalPantalla provides pantalla) {
-            cuerpo()
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .onPreviewKeyEvent { evento ->
+                        val tecla = evento.nativeKeyEvent
+                        when {
+                            alTecla != null && alTecla(tecla) -> true
+                            filtro.descartar(tecla) -> true
+                            else -> false
+                        }
+                    }
+                    .background(velo),
+                contentAlignment = if (lateral) Alignment.CenterEnd else Alignment.Center,
+            ) {
+                val forma = RoundedCornerShape(24.dp)
+                Column(
+                    modifier = Modifier
+                        .then(if (lateral) Modifier.padding(16.dp).fillMaxHeight() else Modifier.heightIn(max = 500.dp))
+                        // Nunca más ancho que la pantalla (en el tamaño «Muy grande» cabe menos).
+                        .width(minOf(ancho, (pantalla.anchoDp - 48).dp))
+                        .clip(forma)
+                        .background(Color(0xF2171029))
+                        .border(1.dp, Color(0x33FFFFFF), forma)
+                        .padding(horizontal = if (lateral) 20.dp else 32.dp, vertical = if (lateral) 20.dp else 24.dp),
+                ) {
+                    BasicText(
+                        text = titulo,
+                        style = TextStyle(color = LuzColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(width = 48.dp, height = 3.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(LuzColors.Accent),
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    contenido()
+                }
+            }
         }
     }
 }

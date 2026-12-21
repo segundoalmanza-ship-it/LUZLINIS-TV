@@ -31,7 +31,7 @@ SECCION="(inicio)"
 CAIDAS=0
 PRINCIPAL=$$
 SALIDAEMU=/tmp/emulador.log
-GPU=swiftshader_indirect   # modo gráfico con el que se arranca el emulador (la prueba de aguante prueba otros)
+GPU=swangle_indirect   # modo gráfico del emulador. El antiguo («swiftshader_indirect») se cae solo, con un fallo interno suyo, al abrir el panel «Fondo»
 ETIQUETAEMU=""             # nombre del archivo de salida del emulador (por defecto, el número de caída)
 EMUPID=""
 MUESTRASPID=""
@@ -224,7 +224,7 @@ VIGILANTEPID=$!
 muestreo &
 MUESTREOPID=$!
 # Memoria del equipo y del emulador con más detalle (ficheros abiertos, memoria compartida…): cada 3 s, o cada 2 s en la prueba de aguante.
-python3 "$RAIZ/.github/scripts/muestreo-emulador.py" "$OUT/emu-muestras.txt" "$OUT/emu-estado.txt" "$([ "${LUZ_ESTRES:-}" = "1" ] && echo 2 || echo 3)" > /dev/null 2>&1 &
+python3 "$RAIZ/.github/scripts/muestreo-emulador.py" "$OUT/emu-muestras.txt" "$OUT/emu-estado.txt" 3 > /dev/null 2>&1 &
 MUESTRASPID=$!
 
 captura() { adb exec-out screencap -p > "$OUT/$1.png" 2> /dev/null; }
@@ -439,12 +439,6 @@ nota "== Instalación =="
 res=$(adb install -r "$APK" 2>&1 | tr -d '\r')
 nota "$res"
 if echo "$res" | grep -q Success; then bien "APK instalado"; else fallo "no se pudo instalar el APK"; fi
-
-# Solo con «[estres]» en el mensaje del commit: en vez de la prueba completa, la prueba de aguante del panel «Fondo».
-if [ "${LUZ_ESTRES:-}" = "1" ]; then
-  . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/probar-fondo-estres.sh"
-  exit 0
-fi
 
 nota "== Se ofrece como pantalla de inicio y como app de TV =="
 casa=$(adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1 | tr -d '\r')
@@ -877,6 +871,8 @@ fi
 adb shell rm -f /sdcard/Pictures/luz-prueba-1.jpg /sdcard/Pictures/luz-prueba-2.jpg /sdcard/Pictures/luz-prueba-3.jpg > /dev/null 2>&1
 
 nota "== Abrir una app desde una tarjeta =="
+reiniciar   # el foco empieza en la primera tarjeta («Live TV»)
+nota "foco antes de pulsar: $(foco_de "$(ui)")"
 tecla KEYCODE_DPAD_CENTER 6
 c=$(cima)
 nota "tras pulsar la primera tarjeta: $c"
@@ -1202,7 +1198,7 @@ PY
 
 prueba_4k() {
   local etiqueta="$1" tam="$2" dens="$3" paisaje="$4" v c
-  adb shell wm size "$tam" > /dev/null 2>&1
+  nota "[$etiqueta] wm size $tam → $(adb shell wm size "$tam" 2>&1 | tr -d '\r' | head -n 3 | tr '\n' ' ')"
   adb shell wm density "$dens" > /dev/null 2>&1
   sleep 3
   nota "[$etiqueta] pantalla: $(adb shell wm size | tr -d '\r' | tr '\n' ' ')· $(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
@@ -1237,10 +1233,14 @@ prueba_4k() {
     tecla KEYCODE_DPAD_CENTER 3
     captura_4k "4k-$etiqueta-panel-pantalla" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
     v=$(ui)
-    if tiene "$v" 'Pantalla y tamaño' && tiene "$v" '3840'; then
-      bien "[$etiqueta] la tarjeta «Pantalla» muestra los 3840 píxeles de la TV"
+    # Ancho que tiene de verdad la pantalla ahora (si el emulador no admite «wm size», sigue siendo 1920).
+    ancho_real=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -n 1 | cut -dx -f1)
+    ancho_real=${ancho_real:-1920}
+    [ "$ancho_real" = 3840 ] || info "[$etiqueta] el emulador no aplicó «wm size $tam»: la pantalla sigue con $ancho_real píxeles de ancho; se comprueba ese valor"
+    if tiene "$v" 'Pantalla y tamaño' && tiene "$v" "$ancho_real"; then
+      bien "[$etiqueta] la tarjeta «Pantalla» muestra los $ancho_real píxeles de la TV"
     else
-      fallo "[$etiqueta] la tarjeta «Pantalla» no muestra la resolución: $(textos_de "$v" 300)"
+      fallo "[$etiqueta] la tarjeta «Pantalla» no muestra la resolución ($ancho_real): $(textos_de "$v" 300)"
     fi
     volver_a_principal || true
   else
