@@ -99,7 +99,9 @@ internal fun PanelFondo(
         velo = Color(0x33000000),
         lateral = true,
     ) {
-        FocoInicial(inicial)
+        // La clave es el sitio elegido: al volver de la galería, cuando la foto ya está guardada, el mando pasa a «Tu foto»,
+        // y al quitar la foto (desaparece el botón que tenía el foco) pasa al fondo que vuelve.
+        FocoInicial(inicial, clave = inicial)
 
         Etiqueta("Colores")
         Spacer(Modifier.height(5.dp))

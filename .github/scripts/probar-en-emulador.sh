@@ -578,9 +578,62 @@ reiniciar
 v=$(ui)
 tiene "$v" 'Fondo: Neón' && bien "el fondo elegido se conserva" || fallo "el fondo no se conservó"
 
-# Dentro de un panel: baja con el mando hasta el botón con ese texto (hasta 8 pulsaciones) y, si no, prueba hacia la derecha.
+# Hacia dónde pulsar el mando para acercar el foco a un botón (según dónde están sus cajas en la pantalla).
+# Imprime UP, DOWN, LEFT o RIGHT; no imprime nada si no ve el botón o el foco. El tercer dato es la última
+# dirección que no movió el foco: entonces se prueba con la otra línea (de lado en vez de arriba o abajo).
+direccion_hacia() {
+  python3 -I - "$1" "$2" "${3:-}" <<'PY'
+import re, sys
+objetivo, volcado, sin_efecto = sys.argv[1], sys.argv[2], sys.argv[3]
+
+def caja(linea):
+    c = re.findall(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', linea)
+    return tuple(map(int, c[-1])) if c else None
+
+foco = meta = None
+for linea in volcado.splitlines():
+    if linea.startswith('FOCO ') and foco is None:
+        foco = caja(linea)
+    elif linea.startswith('CLICABLE ') and objetivo in linea and meta is None:
+        meta = caja(linea)
+if not foco or not meta:
+    sys.exit(0)
+dx = (meta[0] + meta[2]) / 2 - (foco[0] + foco[2]) / 2
+dy = (meta[1] + meta[3]) / 2 - (foco[1] + foco[3]) / 2
+solapan_x = foco[0] < meta[2] and meta[0] < foco[2]
+solapan_y = foco[1] < meta[3] and meta[1] < foco[3]
+if solapan_x and not solapan_y:
+    vertical = True
+elif solapan_y and not solapan_x:
+    vertical = False
+else:
+    vertical = abs(dy) >= abs(dx)
+if sin_efecto in ('UP', 'DOWN') and vertical:
+    vertical = False
+elif sin_efecto in ('LEFT', 'RIGHT') and not vertical:
+    vertical = True
+if vertical:
+    print('DOWN' if dy > 0 else 'UP')
+else:
+    print('RIGHT' if dx > 0 else 'LEFT')
+PY
+}
+
+# Dentro de un panel: lleva el foco hasta el botón con ese texto mirando dónde está en pantalla (el foco inicial no siempre
+# es el mismo: puede estar en un color, en un paisaje o en «Tu foto»). Si no lo consigue, baja y va a la derecha a ciegas.
 ir_a_boton() {
-  local objetivo="$1" i f
+  local objetivo="$1" i f v d previo="" ultima=""
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    v=$(ui)
+    f=$(foco_de "$v")
+    tiene "$f" "$objetivo" && return 0
+    if [ -n "$ultima" ] && [ "$f" != "$previo" ]; then ultima=""; fi
+    d=$(direccion_hacia "$objetivo" "$v" "$ultima")
+    [ -z "$d" ] && break
+    previo="$f"
+    ultima="$d"
+    tecla "KEYCODE_DPAD_$d" 1
+  done
   for i in 1 2 3 4 5 6 7 8; do
     f=$(foco_de "$(ui)")
     tiene "$f" "$objetivo" && return 0
