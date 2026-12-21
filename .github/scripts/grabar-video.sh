@@ -12,6 +12,11 @@ PKG=com.luzlinis.tv
 ACT=$PKG/.MainActivity
 OUT=video-emulador
 HDMI_EJEMPLO='HDMI 1=conectada=Consola;HDMI 2=conectada=Decodificador;HDMI 3=espera;HDMI 4=sin'
+# El emulador de GitHub dibuja por software y a velocidad normal solo saca unos 6 fotogramas por segundo.
+# Al grabar, las animaciones van ESCALA veces más lentas y las pausas entre teclas ESCALA veces más largas;
+# luego el vídeo se acelera ESCALA veces y queda fluido. Las pausas se escriben en segundos «del vídeo final».
+ESCALA=3
+K=1   # factor de las pausas: 1 en los ensayos (sin grabar), ESCALA al grabar
 mkdir -p "$OUT"
 : > "$OUT/resumen.txt"
 fallos=0
@@ -21,7 +26,8 @@ bien()  { nota "OK    $*"; }
 info()  { nota "INFO  $*"; }
 fallo() { nota "FALLO $*"; fallos=$((fallos + 1)); }
 
-tecla() { adb shell input keyevent "$1"; sleep "${2:-1.2}"; }
+pausa() { sleep "$(awk -v t="$1" -v k="$K" 'BEGIN { printf "%.2f", t * k }')"; }
+tecla() { adb shell input keyevent "$1"; pausa "${2:-1.2}"; }
 cima()  { adb shell dumpsys activity activities | tr -d '\r' | grep -E 'topResumedActivity|mResumedActivity' | head -n 1 | sed 's/^ *//'; }
 foto()  { adb exec-out screencap -p > "$OUT/$1.png" 2> /dev/null; }
 
@@ -78,7 +84,7 @@ arriba_de() { echo "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tail -
 # -S lo para antes de abrirlo: la animación de entrada se repite igual que al abrir la app de verdad.
 lanzar() {
   adb shell "am start -S -W -n $ACT --es hdmi_prueba '$HDMI_EJEMPLO'" > /dev/null 2>&1
-  sleep "${1:-7}"
+  pausa "${1:-7}"
 }
 
 # Ensayo sin grabar: qué teclas llevan el foco desde la primera tarjeta hasta el botón «Fondo» de la barra superior.
@@ -89,7 +95,7 @@ ensayo_fondo() {
   for i in 1 2 3 4 5 6; do
     f=$(foco_de "$(ui)")
     y=$(arriba_de "$f")
-    [ -n "$y" ] && [ "$y" -lt 130 ] && break
+    [ -n "$y" ] && [ "$y" -lt "$((ALTO / 10))" ] && break
     tecla KEYCODE_DPAD_UP 1
     SEQ_FONDO="$SEQ_FONDO KEYCODE_DPAD_UP"
   done
@@ -128,7 +134,7 @@ ensayo_panel() {
 REC_PID=""
 grabar_inicio() {
   adb shell rm -f "/sdcard/$1.mp4" > /dev/null 2>&1
-  adb shell "screenrecord --size 1280x720 --bit-rate 6000000 --time-limit 120 /sdcard/$1.mp4" \
+  adb shell "screenrecord --size 1280x720 --bit-rate 6000000 --time-limit 175 /sdcard/$1.mp4" \
     < /dev/null > "$OUT/$1-screenrecord.log" 2>&1 &
   REC_PID=$!
   sleep 2
@@ -161,6 +167,9 @@ grabar_fin() {
   fi
 }
 
+ALTO=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -n 1 | cut -dx -f2)
+ALTO=${ALTO:-720}
+
 nota "== Dispositivo =="
 nota "Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell getprop ro.product.model | tr -d '\r'), $(adb shell wm size | tr -d '\r' | tail -n 1), $(adb shell wm density | tr -d '\r' | tail -n 1)"
 
@@ -168,7 +177,7 @@ nota "== Preparación =="
 res=$(adb install -r "$APK" 2>&1 | tr -d '\r')
 if echo "$res" | grep -q Success; then bien "APK instalado"; else fallo "no se pudo instalar el APK: $res"; fi
 adb shell pm clear "$PKG" > /dev/null 2>&1   # empieza con el fondo por defecto (Atardecer)
-# Las animaciones del sistema, a velocidad normal: las de las tarjetas dependen de este ajuste.
+# Las animaciones del sistema, a velocidad normal en los ensayos: las de las tarjetas dependen de este ajuste.
 for k in window_animation_scale transition_animation_scale animator_duration_scale; do
   adb shell settings put global "$k" 1.0 > /dev/null 2>&1
 done
@@ -196,22 +205,27 @@ fi
 tecla KEYCODE_BACK 1.5
 adb shell am force-stop "$PKG"
 
+# A partir de aquí se graba: animaciones ESCALA veces más lentas y pausas ESCALA veces más largas.
+adb shell settings put global animator_duration_scale "$ESCALA.0" > /dev/null 2>&1
+K=$ESCALA
+
 nota "== Tramo 1: pantalla principal y entradas HDMI =="
 lanzar 3     # deja el launcher abierto (sin grabar): el tramo empieza al relanzarlo, con la animación de entrada
 grabar_inicio 01-hdmi
 sleep 0.5
-lanzar 7.5
+lanzar 5.5
 tecla KEYCODE_DPAD_UP 2.2           # de las apps a la primera entrada HDMI
-tecla KEYCODE_DPAD_RIGHT 1.9        # HDMI 2
-tecla KEYCODE_DPAD_RIGHT 1.9        # HDMI 3
-tecla KEYCODE_DPAD_RIGHT 1.9        # HDMI 4
-for _ in 1 2 3; do tecla KEYCODE_DPAD_LEFT 0.9; done
-tecla KEYCODE_DPAD_UP 1.9           # a los canales
-for _ in 1 2 3; do tecla KEYCODE_DPAD_RIGHT 1.2; done
+tecla KEYCODE_DPAD_RIGHT 1.7        # HDMI 2
+tecla KEYCODE_DPAD_RIGHT 1.7        # HDMI 3
+tecla KEYCODE_DPAD_RIGHT 1.7        # HDMI 4
+tecla KEYCODE_DPAD_UP 1.7           # a los canales
+tecla KEYCODE_DPAD_RIGHT 1.2
+tecla KEYCODE_DPAD_RIGHT 1.2
 tecla KEYCODE_DPAD_DOWN 1.7         # otra vez a las entradas HDMI
 tecla KEYCODE_DPAD_DOWN 1.7         # a las apps
-for _ in 1 2 3; do tecla KEYCODE_DPAD_RIGHT 1.2; done
-sleep 1
+for _ in 1 2 3; do tecla KEYCODE_DPAD_LEFT 1.1; done
+tecla KEYCODE_DPAD_DOWN 1.2
+sleep "$(awk -v k="$K" 'BEGIN { print 1.2 * k }')"
 foto 01-hdmi-apps
 grabar_fin 01-hdmi
 c=$(cima)
@@ -221,22 +235,23 @@ nota "== Tramo 2: cambiar el fondo =="
 lanzar 3
 grabar_inicio 02-fondo
 sleep 0.5
-lanzar 7
+lanzar 5
 for k in $SEQ_FONDO; do tecla "$k" 1.3; done
-tecla KEYCODE_DPAD_CENTER 3          # abre el panel de fondos
+tecla KEYCODE_DPAD_CENTER 2.6        # abre el panel de fondos
 for k in $SEQ_PANEL; do tecla "$k" 1.3; done
-tecla KEYCODE_DPAD_CENTER 5          # primer paisaje
-tecla KEYCODE_DPAD_RIGHT 1.3
-tecla KEYCODE_DPAD_CENTER 5          # segundo paisaje
-tecla KEYCODE_DPAD_RIGHT 1.3
-tecla KEYCODE_DPAD_CENTER 5          # tercer paisaje
-tecla KEYCODE_BACK 2.5               # cierra el panel
+tecla KEYCODE_DPAD_CENTER 2.4        # primer paisaje
+tecla KEYCODE_DPAD_RIGHT 1.0
+tecla KEYCODE_DPAD_CENTER 2.4        # segundo paisaje
+tecla KEYCODE_DPAD_RIGHT 1.0
+tecla KEYCODE_DPAD_CENTER 2.4        # tercer paisaje
+tecla KEYCODE_BACK 2.2               # cierra el panel
 foto 02-fondo
 grabar_fin 02-fondo
 c=$(cima)
 if echo "$c" | grep -q "$PKG"; then bien "el launcher sigue delante tras el tramo 2"; else fallo "el launcher no está delante tras el tramo 2: $c"; fi
 
 nota "== Estado final =="
+adb shell settings put global animator_duration_scale 1.0 > /dev/null 2>&1
 parar_screenrecord
 adb logcat -d -b crash > "$OUT/crash.txt" 2>&1
 if grep -q "$PKG" "$OUT/crash.txt"; then fallo "la app tuvo un cierre inesperado (ver crash.txt)"; else bien "sin cierres inesperados"; fi

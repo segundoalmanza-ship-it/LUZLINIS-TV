@@ -71,7 +71,8 @@ jobs:
           api-level: 34
           target: android-tv
           arch: x86
-          profile: tv_1080p
+          profile: tv_720p
+          cores: 4
           disable-animations: false
           emulator-boot-timeout: 300
           emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador1.log 2>&1"
@@ -85,7 +86,8 @@ jobs:
           api-level: 34
           target: android-tv
           arch: x86
-          profile: tv_1080p
+          profile: tv_720p
+          cores: 4
           disable-animations: false
           emulator-boot-timeout: 300
           emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador2.log 2>&1"
@@ -99,7 +101,8 @@ jobs:
           api-level: 34
           target: android-tv
           arch: x86
-          profile: tv_1080p
+          profile: tv_720p
+          cores: 4
           disable-animations: false
           emulator-boot-timeout: 300
           emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador3.log 2>&1"
