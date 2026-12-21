@@ -1,0 +1,23 @@
+== Dispositivo ==
+Android 14 (API 34), AOSP TV on x86, Physical size: 1920x1080, Physical density: 320
+== Preparación ==
+OK    APK instalado
+primer plano: topResumedActivity=ActivityRecord{f08bd98 u0 com.luzlinis.tv/.MainActivity t6}
+OK    LUZLINIS está en primer plano
+NODOS 81
+PULSABLES ☁️ 7° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | 🎙️ / Gemini / Pulsa OK para hablar con el asistente de tu TV / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | HDMI 1 / Consola | HDMI 2 / Decodificador | HDMI 3 / En espera | HDMI 4 / Sin señal | Play Games | Play Store | Settings | YouTube | YouTube Music | ＋ / Añadir ap
+FOCO 'Live TV' android.view.View [94,907][335,1043]
+OK    se ven las entradas HDMI de ejemplo
+== Ensayo (sin grabar) ==
+OK    al botón «Fondo» se llega con:  UP  UP  UP  UP
+OK    en el panel de fondos, al primer paisaje se llega con:  DOWN
+== Tramo 1: pantalla principal y entradas HDMI ==
+OK    tramo 01-hdmi grabado (5702272 bytes)
+OK    el launcher sigue delante tras el tramo 1
+== Tramo 2: cambiar el fondo ==
+OK    tramo 02-fondo grabado (4316512 bytes)
+OK    el launcher sigue delante tras el tramo 2
+== Estado final ==
+OK    sin cierres inesperados
+fotogramas saltados (Choreographer): 25
+archivos: 01-hdmi-apps.png=933858 01-hdmi-screenrecord.log=0 01-hdmi.mp4=5702272 02-fondo-screenrecord.log=0 02-fondo.mp4=4316512 02-fondo.png=985193 crash.txt=0 logcat.txt=2789970 resumen.txt=1401 ui.xml=10599 
