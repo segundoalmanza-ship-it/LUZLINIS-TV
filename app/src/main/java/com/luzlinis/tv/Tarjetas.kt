@@ -471,7 +471,7 @@ internal fun GeminiBanner(entrada: State<Float>, onClick: () -> Unit, modifier: 
                     style = TextStyle(color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold),
                 )
                 BasicText(
-                    text = "Pulsa OK para hablar con el asistente de tu TV",
+                    text = "Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando",
                     maxLines = 1,
                     style = TextStyle(color = Color(0xCCFFFFFF), fontSize = 12.sp),
                 )

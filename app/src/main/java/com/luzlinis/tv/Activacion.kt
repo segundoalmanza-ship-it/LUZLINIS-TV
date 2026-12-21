@@ -1,11 +1,14 @@
 package com.luzlinis.tv
 
+import android.app.AppOpsManager
 import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
@@ -30,6 +33,7 @@ object Activacion {
     private const val K_ULTIMO = "ultimo_intento"
     private const val K_RAFAGA_INICIO = "rafaga_inicio"
     private const val K_RAFAGA_N = "rafaga_n"
+    private const val OP_AJUSTES_RESTRINGIDOS = "android:access_restricted_settings"
 
     enum class Resultado { YA, PEDIDO, AJUSTES, NINGUNO }
 
@@ -60,6 +64,27 @@ object Activacion {
 
     fun inicioFijo(c: Context): Boolean = esInicioPredeterminado(c) || servicioActivado(c)
 
+    /**
+     * Android 13 y posteriores bloquean el interruptor de Accesibilidad de las apps instaladas a mano
+     * (no desde una tienda): el interruptor se apaga solo hasta que se permiten los «ajustes restringidos»
+     * de la app. Devuelve el modo que Android guarda para LUZLINIS (0 permitido, 1 ignorado, 2 denegado) o
+     * null si no se puede saber (Android anterior o la TV no deja consultarlo).
+     */
+    fun modoAjustesRestringidos(c: Context): Int? {
+        if (Build.VERSION.SDK_INT < 33) return null
+        return try {
+            val ops = c.getSystemService(AppOpsManager::class.java) ?: return null
+            ops.unsafeCheckOpNoThrow(OP_AJUSTES_RESTRINGIDOS, Process.myUid(), c.packageName)
+        } catch (e: Exception) {
+            Log.w(TAG, "no se pudo consultar los ajustes restringidos: ${e.javaClass.simpleName}")
+            null
+        }
+    }
+
+    /** true si Android bloquea el servicio; false si no; null si no se puede saber. */
+    fun ajustesRestringidosBloquean(c: Context): Boolean? =
+        modoAjustesRestringidos(c)?.let { it != AppOpsManager.MODE_ALLOWED }
+
     // ---------------------------------------------------------------- acciones del apartado
 
     /** Pide a Android que LUZLINIS sea la pantalla de inicio. */
@@ -80,6 +105,10 @@ object Activacion {
     }
 
     fun abrirAjustesAccesibilidad(c: Context): Boolean = abrir(c, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+
+    /** La pantalla «Información de la app» de LUZLINIS: ahí está «Permitir ajustes restringidos». */
+    fun abrirAjustesDeLaApp(c: Context): Boolean =
+        abrir(c, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}")))
 
     /** Abre el inicio de fábrica y deja el redireccionamiento en pausa unos minutos. */
     fun abrirInicioOriginal(c: Context, minutos: Int = 5): Boolean {

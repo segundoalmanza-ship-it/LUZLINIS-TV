@@ -137,7 +137,7 @@ jobs:
           rm -f /tmp/resultados/logcat.txt /tmp/resultados/logcat-avisos.txt
           tail -n 1500 prueba-emulador/logcat-avisos.txt 2>/dev/null | cut -c1-300 > /tmp/resultados/logcat-avisos.txt || true
           for f in /tmp/emulador*.log; do [ -f "$f" ] && { echo "=== $f"; tail -n 250 "$f" | cut -c1-300; }; done > /tmp/resultados/emulador-salida.txt 2>/dev/null || true
-          grep -E 'LuzPlayer|LuzInicio|LuzMando|LuzHdmi|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
+          grep -E 'LuzPlayer|LuzInicio|LuzMando|LuzHdmi|LuzGemini|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
           cd /tmp/resultados
           git init -q -b claude/resultados-prueba
           git config user.name "github-actions[bot]"

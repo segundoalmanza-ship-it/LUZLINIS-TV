@@ -76,6 +76,7 @@ internal class HomeAcciones(
     val actualizarTiempo: () -> Unit,
     val pedirRolInicio: () -> Unit,
     val abrirAccesibilidad: () -> Unit,
+    val abrirAjustesApp: () -> Unit,
     val abrirInicioOriginal: () -> Unit,
     val abrirTienda: () -> Unit,
     val abrirDownloader: () -> Unit,
@@ -91,7 +92,7 @@ internal class HomeAcciones(
     val quitarFoto: () -> Unit,
 )
 
-internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, MIS_APPS, MANDO, FONDO, GALERIA, PANTALLA }
+internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, BLOQUEO, MIS_APPS, MANDO, FONDO, GALERIA, PANTALLA }
 
 private const val HUECO = 14
 
@@ -541,7 +542,13 @@ internal fun HomeScreen(
             Panel.ACTIVAR -> PanelActivar(
                 refresco = resumeTick,
                 acciones = acciones,
+                alAyuda = { panel = Panel.BLOQUEO },
                 alCerrar = { panel = Panel.NINGUNO },
+            )
+            Panel.BLOQUEO -> PanelBloqueo(
+                refresco = resumeTick,
+                acciones = acciones,
+                alCerrar = { panel = Panel.ACTIVAR },
             )
             Panel.MIS_APPS -> PanelMisApps(
                 apps = apps,

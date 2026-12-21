@@ -129,7 +129,7 @@ arrancar_emulador() {
   adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
   adb install -r "$APK" > /dev/null 2>&1
   adb logcat -c
-  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
+  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
   LOGPID=$!
   "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
   AVISOSPID=$!
@@ -438,7 +438,7 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 # Todos los avisos y errores del móvil (el final de este registro se publica con los resultados).
 "$ADBREAL" logcat -v time '*:W' > "$OUT/logcat-avisos.txt" 2>&1 &
@@ -1029,8 +1029,18 @@ for _ in 1 2 3 4 5; do
 done
 if tiene "$f" 'Gemini'; then
   bien "el mando llega a la franja de Gemini"
+  nota "el emulador resuelve: asistente=$(adb shell cmd package resolve-activity --brief -a android.intent.action.ASSIST 2>&1 | tr -d '\r' | tail -n 1) | búsqueda por voz=$(adb shell cmd package resolve-activity --brief -a android.speech.action.WEB_SEARCH 2>&1 | tr -d '\r' | tail -n 1)"
+  marca=$(marca_registro)
   tecla KEYCODE_DPAD_CENTER 4
   nota "tras pulsar Gemini: $(cima)"
+  captura 15b-gemini
+  sleep 3
+  nota "registro de Gemini: $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //' | tr '\n' ';')"
+  if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzGemini.*\(se abrió\|ningún asistente\)'; then
+    bien "el botón de Gemini intentó abrir el asistente y dejó anotado qué pasó"
+  else
+    fallo "el botón de Gemini no dejó ningún intento anotado"
+  fi
   info "en un emulador sin Gemini se abre el asistente de Android si existe, o sale un aviso"
   volver
   if en_launcher; then bien "el launcher sigue vivo tras pulsar Gemini"; else fallo "el launcher no está tras pulsar Gemini: $(cima)"; fi
@@ -1219,7 +1229,26 @@ tecla KEYCODE_BACK 2
 if en_launcher; then bien "al soltar OK no se abrió la app y Atrás cierra el menú"; else fallo "tras la pulsación larga no se está en el launcher: $(cima)"; fi
 volver
 
+# Ayudas para los apartados del interruptor de «Mantener inicio» y los «ajustes restringidos» de Android 13 o posterior.
+modo_bloqueo() { adb shell appops get "$PKG" ACCESS_RESTRICTED_SETTINGS 2>&1 | tr -d '\r' | head -n 1; }
+servicios_activos() { adb shell settings get secure enabled_accessibility_services 2>&1 | tr -d '\r'; }
+# Vuelve con Atrás (hasta 4 veces) a LUZLINIS sin cerrarle nada más: si el launcher ya está delante, no pulsa nada.
+atras_hasta_launcher() {
+  local i
+  for i in 1 2 3 4; do
+    en_launcher && return 0
+    tecla KEYCODE_BACK 2
+  done
+  en_launcher
+}
+# ¿Hay en este emulador una pantalla que responda a esa petición? (si no, no se puede pedir que el botón la abra)
+hay_pantalla() { adb shell cmd package resolve-activity --brief "$@" 2>&1 | tr -d '\r' | tail -n 1 | grep -q '/'; }
+
 nota "== Apartado «Activar» =="
+nota "ajustes restringidos de la app tal como la dejó la instalación por adb: $(modo_bloqueo)"
+# Para este apartado el bloqueo va apagado: es lo que ve quien ya lo quitó. El caso bloqueado se prueba más abajo.
+adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
+nota "ajustes restringidos permitidos para esta comprobación: $(modo_bloqueo)"
 reiniciar
 if ir_a 4; then
   tecla KEYCODE_DPAD_CENTER 3
@@ -1231,6 +1260,8 @@ if ir_a 4; then
   tiene "$v" 'Elegir LUZLINIS como inicio' && tiene "$v" 'Mantener inicio' && bien "ofrece elegir el inicio y activar «Mantener inicio»" || fallo "faltan los botones de «Activar»"
   tiene "$v" 'Abrir el inicio original' && bien "ofrece abrir el inicio original" || fallo "falta «Abrir el inicio original»"
   tiene "$v" 'ajustes restringidos' && bien "explica el bloqueo de ajustes restringidos" || fallo "no explica el bloqueo de ajustes restringidos"
+  tiene "$v" 'Se apaga solo' && bien "ofrece la ayuda «Se apaga solo: ver pasos»" || fallo "falta la ayuda «Se apaga solo: ver pasos»"
+  tiene "$v" 'Android no bloquea' && bien "con los ajustes permitidos, dice que Android no bloquea el interruptor" || fallo "no dice que Android no bloquea el interruptor: $(textos_de "$v" 300)"
   tiene "$v" 'No · Servicio' && bien "indica que el servicio todavía no está activado" || info "estado del servicio: $(textos_de "$v" 200)"
   tecla KEYCODE_DPAD_CENTER 4
   nota "tras «Elegir LUZLINIS como inicio»: $(cima)"
@@ -1241,6 +1272,138 @@ else
   fallo "no se llega con el mando al botón «Activar»"
 fi
 volver
+
+nota "== Interruptor bloqueado por Android (ajustes restringidos) =="
+reiniciar
+adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
+adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
+adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS deny > /dev/null 2>&1
+nota "ajustes restringidos puestos en «deny», como una app instalada a mano en la TV: $(modo_bloqueo)"
+# El síntoma de la TV: se enciende el servicio y Android lo apaga solo.
+adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
+adb shell settings put secure accessibility_enabled 1
+sleep 5
+act=$(servicios_activos)
+nota "con el bloqueo, 5 s después, Accesibilidad tiene: $act"
+if echo "$act" | grep -q 'InicioFijoService'; then
+  info "en este emulador Android no apagó el servicio al escribirlo por adb (la TV real sí lo hace desde su pantalla); se comprueba lo demás igualmente"
+else
+  bien "reproducido: con el bloqueo, Android apaga solo el servicio (el mismo síntoma que en la TV)"
+fi
+adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
+adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
+sleep 2
+reiniciar
+
+if ir_a 4; then
+  tecla KEYCODE_DPAD_CENTER 3
+  v=$(ui)
+  captura 16b-activar-bloqueado
+  echo "$v" > "$OUT/ui-16b-activar-bloqueado.txt"
+  nota "panel Activar con el bloqueo: $(textos_de "$v" 460)"
+  tiene "$v" 'Android bloquea' && bien "el apartado «Activar» avisa de que Android bloquea el interruptor" || fallo "el apartado «Activar» no avisa del bloqueo: $(textos_de "$v" 300)"
+  f=$(foco_de "$v")
+  if tiene "$f" 'Se apaga solo'; then bien "con el bloqueo, el foco empieza en «Se apaga solo: ver pasos»"; else fallo "con el bloqueo, el foco no empieza en la ayuda: $f"; fi
+  if ir_a_boton 'Se apaga solo'; then
+    tecla KEYCODE_DPAD_CENTER 3
+    v=$(ui)
+    captura 16c-ayuda-bloqueo
+    echo "$v" > "$OUT/ui-16c-ayuda-bloqueo.txt"
+    nota "ayuda del bloqueo: $(textos_de "$v" 700)"
+    if tiene "$v" 'Si el interruptor se apaga solo' && tiene "$v" '1 · Accesibilidad' && tiene "$v" '2 · Ajustes de LUZLINIS' && tiene "$v" 'ajustes restringidos'; then
+      bien "se abre la ayuda con los pasos y los dos botones"
+    else
+      fallo "la ayuda del bloqueo no se ve completa: $(textos_de "$v" 300)"
+    fi
+    f=$(foco_de "$v")
+    if tiene "$f" '1 · Accesibilidad'; then bien "en la ayuda el foco empieza en «1 · Accesibilidad»"; else info "foco inicial de la ayuda: $f"; fi
+
+    # Paso 1: la pantalla de Accesibilidad de la TV.
+    if ir_a_boton '1 · Accesibilidad'; then
+      tecla KEYCODE_DPAD_CENTER 4
+      nota "tras «1 · Accesibilidad»: $(cima)"
+      captura 16d-accesibilidad
+      if hay_pantalla -a android.settings.ACCESSIBILITY_SETTINGS; then
+        if en_launcher; then fallo "«1 · Accesibilidad» no abrió los ajustes de Accesibilidad"; else bien "«1 · Accesibilidad» abre los ajustes de Accesibilidad"; fi
+      else
+        info "este emulador no tiene pantalla de Accesibilidad que responda; en la TV real sí"
+      fi
+      if atras_hasta_launcher; then
+        sleep 2
+        v=$(ui)
+        if tiene "$v" 'Si el interruptor se apaga solo'; then bien "al volver de Accesibilidad la ayuda sigue abierta"; else info "al volver, la pantalla muestra: $(textos_de "$v" 200)"; fi
+      else
+        fallo "no se pudo volver al launcher desde Accesibilidad: $(cima)"
+        reiniciar
+      fi
+    else
+      fallo "no se llega al botón «1 · Accesibilidad»"
+    fi
+
+    # Paso 2: la información de la app. Tras probar el interruptor una vez, Android pasa el bloqueo a «ignore» y entonces enseña «Permitir ajustes restringidos».
+    adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS ignore > /dev/null 2>&1
+    nota "ajustes restringidos tras probar el interruptor («ignore»): $(modo_bloqueo)"
+    if en_launcher && ir_a_boton '2 · Ajustes de LUZLINIS'; then
+      tecla KEYCODE_DPAD_CENTER 4
+      nota "tras «2 · Ajustes de LUZLINIS»: $(cima)"
+      captura 16e-info-app
+      v=$(ui)
+      echo "$v" > "$OUT/ui-16e-info-app.txt"
+      nota "información de la app en este emulador: $(textos_de "$v" 700)"
+      if hay_pantalla -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$PKG"; then
+        if en_launcher; then fallo "«2 · Ajustes de LUZLINIS» no abrió la información de la app"; else bien "«2 · Ajustes de LUZLINIS» abre la información de la app"; fi
+      else
+        info "este emulador no tiene pantalla de información de la app que responda; en la TV real sí"
+      fi
+      if tiene "$v" 'estringid' || tiene "$v" 'estricted'; then
+        bien "la información de la app de este emulador ofrece «Permitir ajustes restringidos»"
+      else
+        info "la información de la app de este emulador no muestra «Permitir ajustes restringidos» (en la TV real puede estar en el menú de los tres puntos)"
+      fi
+      atras_hasta_launcher || { fallo "no se pudo volver al launcher desde la información de la app: $(cima)"; reiniciar; }
+    else
+      fallo "no se llega al botón «2 · Ajustes de LUZLINIS»"
+    fi
+
+    # Atrás en la ayuda vuelve al apartado «Activar»; otra vez Atrás lo cierra.
+    if en_launcher; then
+      tecla KEYCODE_BACK 2
+      v=$(ui)
+      if tiene "$v" 'Dejar LUZLINIS como inicio'; then bien "Atrás en la ayuda vuelve al apartado «Activar»"; else info "tras Atrás en la ayuda: $(textos_de "$v" 200)"; fi
+    fi
+  else
+    fallo "no se llega al botón «Se apaga solo: ver pasos»"
+  fi
+else
+  fallo "no se llega con el mando al botón «Activar» (con el bloqueo)"
+fi
+reiniciar
+
+# Con los ajustes restringidos permitidos, el servicio se queda encendido y el apartado lo ve.
+adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
+nota "ajustes restringidos tras permitirlos: $(modo_bloqueo)"
+adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
+adb shell settings put secure accessibility_enabled 1
+sleep 5
+act=$(servicios_activos)
+nota "con los ajustes permitidos, 5 s después, Accesibilidad tiene: $act"
+if echo "$act" | grep -q 'InicioFijoService'; then bien "con los ajustes restringidos permitidos el servicio se queda encendido"; else fallo "aun permitidos los ajustes restringidos el servicio se apagó: $act"; fi
+if ir_a 4; then
+  tecla KEYCODE_DPAD_CENTER 3
+  v=$(ui)
+  captura 16f-activar-permitido
+  nota "panel Activar con los ajustes permitidos y el servicio encendido: $(textos_de "$v" 460)"
+  if tiene "$v" 'Sí · Servicio' && tiene "$v" 'Android no bloquea'; then
+    bien "el apartado «Activar» ve el servicio encendido y sin bloqueo"
+  else
+    fallo "el apartado «Activar» no refleja el servicio permitido: $(textos_de "$v" 300)"
+  fi
+else
+  fallo "no se llega con el mando al botón «Activar» (con los ajustes permitidos)"
+fi
+adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
+adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
+reiniciar
 
 nota "== «Mantener inicio»: el inicio de fábrica devuelve a LUZLINIS =="
 reiniciar
