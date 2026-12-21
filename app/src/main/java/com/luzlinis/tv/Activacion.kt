@@ -1,6 +1,5 @@
 package com.luzlinis.tv
 
-import android.app.AppOpsManager
 import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
@@ -8,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
@@ -33,7 +31,7 @@ object Activacion {
     private const val K_ULTIMO = "ultimo_intento"
     private const val K_RAFAGA_INICIO = "rafaga_inicio"
     private const val K_RAFAGA_N = "rafaga_n"
-    private const val OP_AJUSTES_RESTRINGIDOS = "android:access_restricted_settings"
+    private const val K_INTENTO_SERVICIO = "intento_servicio"
 
     enum class Resultado { YA, PEDIDO, AJUSTES, NINGUNO }
 
@@ -66,24 +64,23 @@ object Activacion {
 
     /**
      * Android 13 y posteriores bloquean el interruptor de Accesibilidad de las apps instaladas a mano
-     * (no desde una tienda): el interruptor se apaga solo hasta que se permiten los «ajustes restringidos»
-     * de la app. Devuelve el modo que Android guarda para LUZLINIS (0 permitido, 1 ignorado, 2 denegado) o
-     * null si no se puede saber (Android anterior o la TV no deja consultarlo).
+     * (no desde una tienda): el interruptor se apaga solo hasta que se permiten los «ajustes restringidos».
+     * Una app no puede preguntarle a Android si está bloqueada (lo prohíbe con una SecurityException), así que
+     * se deduce de lo que pasó: true si ya se abrió Accesibilidad desde aquí para encender el servicio y sigue apagado.
      */
-    fun modoAjustesRestringidos(c: Context): Int? {
-        if (Build.VERSION.SDK_INT < 33) return null
-        return try {
-            val ops = c.getSystemService(AppOpsManager::class.java) ?: return null
-            ops.unsafeCheckOpNoThrow(OP_AJUSTES_RESTRINGIDOS, Process.myUid(), c.packageName)
-        } catch (e: Exception) {
-            Log.w(TAG, "no se pudo consultar los ajustes restringidos: ${e.javaClass.simpleName}")
-            null
+    fun encendidoFallido(c: Context): Boolean {
+        val p = prefs(c)
+        if (servicioActivado(c)) {
+            if (p.getBoolean(K_INTENTO_SERVICIO, false)) p.edit().remove(K_INTENTO_SERVICIO).apply()
+            return false
         }
+        return p.getBoolean(K_INTENTO_SERVICIO, false)
     }
 
-    /** true si Android bloquea el servicio; false si no; null si no se puede saber. */
-    fun ajustesRestringidosBloquean(c: Context): Boolean? =
-        modoAjustesRestringidos(c)?.let { it != AppOpsManager.MODE_ALLOWED }
+    /** Lo llama el servicio al conectarse: si llegó a conectarse, Android no lo está bloqueando. */
+    fun servicioConectado(c: Context) {
+        prefs(c).edit().remove(K_INTENTO_SERVICIO).apply()
+    }
 
     // ---------------------------------------------------------------- acciones del apartado
 
@@ -104,9 +101,14 @@ object Activacion {
         return if (abrir(a, Intent(Settings.ACTION_HOME_SETTINGS))) Resultado.AJUSTES else Resultado.NINGUNO
     }
 
-    fun abrirAjustesAccesibilidad(c: Context): Boolean = abrir(c, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+    /** Abre Accesibilidad y apunta que se intentó encender el servicio (ver [encendidoFallido]). */
+    fun abrirAjustesAccesibilidad(c: Context): Boolean {
+        val abierto = abrir(c, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        if (abierto && !servicioActivado(c)) prefs(c).edit().putBoolean(K_INTENTO_SERVICIO, true).apply()
+        return abierto
+    }
 
-    /** La pantalla «Información de la app» de LUZLINIS: ahí está «Permitir ajustes restringidos». */
+    /** La pantalla «Información de la app» de LUZLINIS (en algunas TV trae «Permitir ajustes restringidos»). */
     fun abrirAjustesDeLaApp(c: Context): Boolean =
         abrir(c, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}")))
 

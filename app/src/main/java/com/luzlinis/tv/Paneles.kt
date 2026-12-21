@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
 
 // ------------------------------------------------------------------ piezas comunes
 
@@ -388,10 +389,16 @@ internal fun PanelActivar(
     var toques by remember { mutableIntStateOf(0) }
     val porDefecto = remember(refresco, toques) { Activacion.esInicioPredeterminado(contexto) }
     val servicio = remember(refresco, toques) { Activacion.servicioActivado(contexto) }
-    val bloqueo = remember(refresco, toques) { Activacion.ajustesRestringidosBloquean(contexto) }
+    // Se probó a encender «Mantener inicio» y sigue apagado: casi seguro lo bloquea Android (ajustes restringidos).
+    val fallido = remember(refresco, toques) { Activacion.encendidoFallido(contexto) }
     val primero = remember { FocusRequester() }
-    // Si Android ya bloquea el interruptor, lo primero que hace falta son los pasos de la ayuda: el foco empieza ahí.
-    val ayudaPrimero = remember { Activacion.ajustesRestringidosBloquean(contexto) == true && !Activacion.servicioActivado(contexto) }
+    // Al volver de Accesibilidad con el servicio apagado, el foco pasa solo a la ayuda.
+    LaunchedEffect(fallido) {
+        if (fallido) {
+            delay(600) // deja que Android devuelva el foco a esta ventana antes de moverlo
+            runCatching { primero.requestFocus() }
+        }
+    }
 
     PanelBase(titulo = "Dejar LUZLINIS como inicio", alAtras = alCerrar) {
         // Dentro del panel: así el botón ya existe cuando se pide el foco.
@@ -399,9 +406,9 @@ internal fun PanelActivar(
         Estado("Android abre LUZLINIS al pulsar Inicio", porDefecto)
         Spacer(Modifier.height(6.dp))
         Estado("Servicio «Mantener inicio» (Accesibilidad)", servicio)
-        if (bloqueo != null) {
+        if (fallido) {
             Spacer(Modifier.height(6.dp))
-            EstadoBloqueo(bloqueo)
+            AvisoBloqueo()
         }
         Spacer(Modifier.height(14.dp))
         BasicText(
@@ -411,13 +418,13 @@ internal fun PanelActivar(
         )
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BotonLuz("Elegir LUZLINIS como inicio", { acciones.pedirRolInicio(); toques++ }, peticion = if (ayudaPrimero) null else primero)
-            BotonLuz("Activar «Mantener inicio»", { acciones.abrirAccesibilidad(); toques++ })
+            BotonLuz("Elegir LUZLINIS como inicio", { acciones.pedirRolInicio(); toques++ }, peticion = if (fallido) null else primero)
+            BotonLuz("Activar «Mantener inicio»", { acciones.abrirAccesibilidad() })
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             BotonLuz("Abrir el inicio original (pausa 5 min)", { acciones.abrirInicioOriginal() }, compacto = true)
-            BotonLuz("Se apaga solo: ver pasos", alAyuda, compacto = true, peticion = if (ayudaPrimero) primero else null)
+            BotonLuz("Se apaga solo: ver pasos", alAyuda, compacto = true, peticion = if (fallido) primero else null)
             BotonLuz("Cerrar", alCerrar, compacto = true)
         }
         Spacer(Modifier.height(12.dp))
@@ -439,15 +446,10 @@ internal fun PanelBloqueo(
     val contexto = LocalContext.current
     var toques by remember { mutableIntStateOf(0) }
     val servicio = remember(refresco, toques) { Activacion.servicioActivado(contexto) }
-    val bloqueo = remember(refresco, toques) { Activacion.ajustesRestringidosBloquean(contexto) }
     val primero = remember { FocusRequester() }
 
     PanelBase(titulo = "Si el interruptor se apaga solo", alAtras = alCerrar) {
         FocoInicial(primero)
-        if (bloqueo != null) {
-            EstadoBloqueo(bloqueo)
-            Spacer(Modifier.height(6.dp))
-        }
         Estado("Servicio «Mantener inicio» (Accesibilidad)", servicio)
         Spacer(Modifier.height(12.dp))
         BasicText(
@@ -457,7 +459,7 @@ internal fun PanelBloqueo(
         )
         Spacer(Modifier.height(8.dp))
         Paso("1", "Pulsa «1 · Accesibilidad», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». Saldrá un aviso: acéptalo.")
-        Paso("2", "Pulsa «2 · Ajustes de LUZLINIS» y activa «Permitir ajustes restringidos» (si no lo ves, está en el menú de los tres puntos o en «Más»).")
+        Paso("2", "Pulsa «2 · Ajustes de LUZLINIS» y, si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo.")
         Paso("3", "Vuelve a pulsar «1 · Accesibilidad» y pulsa OK en «Habilitar»: ahora se queda encendido.")
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -467,7 +469,7 @@ internal fun PanelBloqueo(
         }
         Spacer(Modifier.height(10.dp))
         BasicText(
-            text = "¿No encuentras «Permitir ajustes restringidos»? Entonces esta TV lo esconde y hay que darlo por ADB desde un ordenador: " +
+            text = "Muchas TV no traen «Permitir ajustes restringidos». Entonces hay que darlo una sola vez por ADB (desde un ordenador o con una app de ADB): " +
                 "adb shell appops set com.luzlinis.tv ACCESS_RESTRICTED_SETTINGS allow",
             style = TextStyle(color = LuzColors.TextSecondary, fontSize = 12.sp),
         )
@@ -490,19 +492,19 @@ private fun Paso(numero: String, texto: String) {
     }
 }
 
-/** Dice si Android bloquea el interruptor de «Mantener inicio» (solo Android 13 o posterior). */
+/** Aviso naranja: se probó a encender «Mantener inicio» y sigue apagado. */
 @Composable
-private fun EstadoBloqueo(bloqueado: Boolean) {
+private fun AvisoBloqueo() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
                 .size(12.dp)
                 .clip(RoundedCornerShape(50))
-                .background(if (bloqueado) Color(0xFFFFB020) else Color(0xFF3DDC84)),
+                .background(Color(0xFFFFB020)),
         )
         Spacer(Modifier.width(10.dp))
         BasicText(
-            text = if (bloqueado) "Android bloquea «Mantener inicio» (ajuste restringido)" else "Android no bloquea «Mantener inicio»",
+            text = "Sigue apagado. Si se apagó solo, es el bloqueo de Android",
             style = TextStyle(color = LuzColors.TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Medium),
         )
     }

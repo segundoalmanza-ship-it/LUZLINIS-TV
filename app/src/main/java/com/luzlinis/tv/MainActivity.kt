@@ -414,7 +414,7 @@ class MainActivity : ComponentActivity() {
         if (Activacion.abrirAjustesDeLaApp(this)) {
             Toast.makeText(
                 this,
-                "Busca «Permitir ajustes restringidos» (a veces está en el menú de los tres puntos o en «Más») y actívalo.",
+                "Si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo. Si tu TV no lo trae, mira la nota de abajo en la ayuda.",
                 Toast.LENGTH_LONG,
             ).show()
         } else {

@@ -1246,9 +1246,6 @@ hay_pantalla() { adb shell cmd package resolve-activity --brief "$@" 2>&1 | tr -
 
 nota "== Apartado «Activar» =="
 nota "ajustes restringidos de la app tal como la dejó la instalación por adb: $(modo_bloqueo)"
-# Para este apartado el bloqueo va apagado: es lo que ve quien ya lo quitó. El caso bloqueado se prueba más abajo.
-adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
-nota "ajustes restringidos permitidos para esta comprobación: $(modo_bloqueo)"
 reiniciar
 if ir_a 4; then
   tecla KEYCODE_DPAD_CENTER 3
@@ -1261,7 +1258,7 @@ if ir_a 4; then
   tiene "$v" 'Abrir el inicio original' && bien "ofrece abrir el inicio original" || fallo "falta «Abrir el inicio original»"
   tiene "$v" 'ajustes restringidos' && bien "explica el bloqueo de ajustes restringidos" || fallo "no explica el bloqueo de ajustes restringidos"
   tiene "$v" 'Se apaga solo' && bien "ofrece la ayuda «Se apaga solo: ver pasos»" || fallo "falta la ayuda «Se apaga solo: ver pasos»"
-  tiene "$v" 'Android no bloquea' && bien "con los ajustes permitidos, dice que Android no bloquea el interruptor" || fallo "no dice que Android no bloquea el interruptor: $(textos_de "$v" 300)"
+  if tiene "$v" 'Sigue apagado'; then info "el apartado ya traía el aviso «Sigue apagado» (una prueba anterior abrió Accesibilidad desde la app)"; else bien "sin haber probado el interruptor, el apartado no avisa de ningún bloqueo"; fi
   tiene "$v" 'No · Servicio' && bien "indica que el servicio todavía no está activado" || info "estado del servicio: $(textos_de "$v" 200)"
   tecla KEYCODE_DPAD_CENTER 4
   nota "tras «Elegir LUZLINIS como inicio»: $(cima)"
@@ -1275,11 +1272,19 @@ volver
 
 nota "== Interruptor bloqueado por Android (ajustes restringidos) =="
 reiniciar
+# Para empezar limpio: si el servicio llega a conectarse, la app olvida cualquier aviso de «sigue apagado».
+adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
+adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
+adb shell settings put secure accessibility_enabled 1
+sleep 5
+nota "con los ajustes permitidos el servicio se conecta: $(servicios_activos)"
 adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
 adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
+sleep 2
+
+# El síntoma de la TV: se enciende el servicio y Android lo apaga solo.
 adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS deny > /dev/null 2>&1
 nota "ajustes restringidos puestos en «deny», como una app instalada a mano en la TV: $(modo_bloqueo)"
-# El síntoma de la TV: se enciende el servicio y Android lo apaga solo.
 adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
 adb shell settings put secure accessibility_enabled 1
 sleep 5
@@ -1298,17 +1303,47 @@ reiniciar
 if ir_a 4; then
   tecla KEYCODE_DPAD_CENTER 3
   v=$(ui)
-  captura 16b-activar-bloqueado
-  echo "$v" > "$OUT/ui-16b-activar-bloqueado.txt"
-  nota "panel Activar con el bloqueo: $(textos_de "$v" 460)"
-  tiene "$v" 'Android bloquea' && bien "el apartado «Activar» avisa de que Android bloquea el interruptor" || fallo "el apartado «Activar» no avisa del bloqueo: $(textos_de "$v" 300)"
+  captura 16b-activar-antes-de-probar
+  nota "panel Activar antes de probar el interruptor: $(textos_de "$v" 300)"
+  if tiene "$v" 'Sigue apagado'; then fallo "el apartado avisa de un bloqueo sin haber probado el interruptor"; else bien "antes de probar el interruptor no hay ningún aviso"; fi
   f=$(foco_de "$v")
-  if tiene "$f" 'Se apaga solo'; then bien "con el bloqueo, el foco empieza en «Se apaga solo: ver pasos»"; else fallo "con el bloqueo, el foco no empieza en la ayuda: $f"; fi
+  if tiene "$f" 'Elegir LUZLINIS'; then bien "sin aviso, el foco empieza en «Elegir LUZLINIS como inicio»"; else info "foco inicial sin aviso: $f"; fi
+
+  # Se prueba a encender el servicio desde el botón del apartado: Android lo deja apagado (bloqueo).
+  if ir_a_boton 'Activar «Mantener inicio»'; then
+    tecla KEYCODE_DPAD_CENTER 4
+    nota "tras «Activar «Mantener inicio»»: $(cima)"
+    captura 16c-accesibilidad
+    if hay_pantalla -a android.settings.ACCESSIBILITY_SETTINGS; then
+      if en_launcher; then fallo "«Activar «Mantener inicio»» no abrió los ajustes de Accesibilidad"; else bien "«Activar «Mantener inicio»» abre los ajustes de Accesibilidad"; fi
+    else
+      info "este emulador no tiene pantalla de Accesibilidad que responda; en la TV real sí"
+    fi
+    if atras_hasta_launcher; then
+      sleep 3
+      v=$(ui)
+      captura 16d-activar-tras-probar
+      nota "panel Activar tras volver de Accesibilidad con el servicio apagado: $(textos_de "$v" 320)"
+      if tiene "$v" 'Sigue apagado'; then
+        bien "al volver de Accesibilidad con el servicio apagado, el apartado avisa: sigue apagado, puede ser el bloqueo de Android"
+      else
+        fallo "al volver de Accesibilidad con el servicio apagado no sale el aviso: $(textos_de "$v" 300)"
+      fi
+      f=$(foco_de "$v")
+      if tiene "$f" 'Se apaga solo'; then bien "el foco pasó solo a «Se apaga solo: ver pasos»"; else info "tras el aviso el foco está en: $f"; fi
+    else
+      fallo "no se pudo volver al launcher desde Accesibilidad: $(cima)"
+      reiniciar
+    fi
+  else
+    fallo "no se llega al botón «Activar «Mantener inicio»»"
+  fi
+
   if ir_a_boton 'Se apaga solo'; then
     tecla KEYCODE_DPAD_CENTER 3
     v=$(ui)
-    captura 16c-ayuda-bloqueo
-    echo "$v" > "$OUT/ui-16c-ayuda-bloqueo.txt"
+    captura 16e-ayuda-bloqueo
+    echo "$v" > "$OUT/ui-16e-ayuda-bloqueo.txt"
     nota "ayuda del bloqueo: $(textos_de "$v" 700)"
     if tiene "$v" 'Si el interruptor se apaga solo' && tiene "$v" '1 · Accesibilidad' && tiene "$v" '2 · Ajustes de LUZLINIS' && tiene "$v" 'ajustes restringidos'; then
       bien "se abre la ayuda con los pasos y los dos botones"
@@ -1318,15 +1353,12 @@ if ir_a 4; then
     f=$(foco_de "$v")
     if tiene "$f" '1 · Accesibilidad'; then bien "en la ayuda el foco empieza en «1 · Accesibilidad»"; else info "foco inicial de la ayuda: $f"; fi
 
-    # Paso 1: la pantalla de Accesibilidad de la TV.
+    # Paso 1: la pantalla de Accesibilidad de la TV, desde la ayuda.
     if ir_a_boton '1 · Accesibilidad'; then
       tecla KEYCODE_DPAD_CENTER 4
       nota "tras «1 · Accesibilidad»: $(cima)"
-      captura 16d-accesibilidad
       if hay_pantalla -a android.settings.ACCESSIBILITY_SETTINGS; then
         if en_launcher; then fallo "«1 · Accesibilidad» no abrió los ajustes de Accesibilidad"; else bien "«1 · Accesibilidad» abre los ajustes de Accesibilidad"; fi
-      else
-        info "este emulador no tiene pantalla de Accesibilidad que responda; en la TV real sí"
       fi
       if atras_hasta_launcher; then
         sleep 2
@@ -1340,32 +1372,40 @@ if ir_a 4; then
       fallo "no se llega al botón «1 · Accesibilidad»"
     fi
 
-    # Paso 2: la información de la app. Tras probar el interruptor una vez, Android pasa el bloqueo a «ignore» y entonces enseña «Permitir ajustes restringidos».
+    # Paso 2: la información de la app. Tras probar el interruptor una vez, Android pasa el bloqueo a «ignore»;
+    # en los móviles entonces sale «Permitir ajustes restringidos». Se recorre la lista entera para saber si la de la TV lo trae.
     adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS ignore > /dev/null 2>&1
     nota "ajustes restringidos tras probar el interruptor («ignore»): $(modo_bloqueo)"
     if en_launcher && ir_a_boton '2 · Ajustes de LUZLINIS'; then
       tecla KEYCODE_DPAD_CENTER 4
       nota "tras «2 · Ajustes de LUZLINIS»: $(cima)"
-      captura 16e-info-app
-      v=$(ui)
-      echo "$v" > "$OUT/ui-16e-info-app.txt"
-      nota "información de la app en este emulador: $(textos_de "$v" 700)"
+      captura 16f-info-app
       if hay_pantalla -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$PKG"; then
         if en_launcher; then fallo "«2 · Ajustes de LUZLINIS» no abrió la información de la app"; else bien "«2 · Ajustes de LUZLINIS» abre la información de la app"; fi
       else
         info "este emulador no tiene pantalla de información de la app que responda; en la TV real sí"
       fi
-      if tiene "$v" 'estringid' || tiene "$v" 'estricted'; then
+      : > "$OUT/info-app-textos.txt"
+      encontrada=0
+      for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
+        v=$(ui)
+        echo "$v" | grep '^TEXTOS' | cut -c8- | tr '|' '\n' | sed 's/^ *//;s/ *$//' >> "$OUT/info-app-textos.txt"
+        if tiene "$v" 'estringid' || tiene "$v" 'estricted'; then encontrada=1; captura 16g-info-app-restringidos; break; fi
+        tecla KEYCODE_DPAD_DOWN 1
+      done
+      captura 16h-info-app-final
+      nota "la información de la app de este emulador muestra: $(awk 'NF && !visto[$0]++' "$OUT/info-app-textos.txt" | tr '\n' '|' | cut -c1-800)"
+      if [ "$encontrada" = 1 ]; then
         bien "la información de la app de este emulador ofrece «Permitir ajustes restringidos»"
       else
-        info "la información de la app de este emulador no muestra «Permitir ajustes restringidos» (en la TV real puede estar en el menú de los tres puntos)"
+        info "la información de la app de este emulador NO trae «Permitir ajustes restringidos» (coincide con el código de Android TV): en la TV hará falta ADB"
       fi
       atras_hasta_launcher || { fallo "no se pudo volver al launcher desde la información de la app: $(cima)"; reiniciar; }
     else
       fallo "no se llega al botón «2 · Ajustes de LUZLINIS»"
     fi
 
-    # Atrás en la ayuda vuelve al apartado «Activar»; otra vez Atrás lo cierra.
+    # Atrás en la ayuda vuelve al apartado «Activar».
     if en_launcher; then
       tecla KEYCODE_BACK 2
       v=$(ui)
@@ -1379,7 +1419,7 @@ else
 fi
 reiniciar
 
-# Con los ajustes restringidos permitidos, el servicio se queda encendido y el apartado lo ve.
+# Con los ajustes restringidos permitidos, el servicio se queda encendido, se conecta y el apartado ya no avisa de nada.
 adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
 nota "ajustes restringidos tras permitirlos: $(modo_bloqueo)"
 adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
@@ -1391,12 +1431,12 @@ if echo "$act" | grep -q 'InicioFijoService'; then bien "con los ajustes restrin
 if ir_a 4; then
   tecla KEYCODE_DPAD_CENTER 3
   v=$(ui)
-  captura 16f-activar-permitido
+  captura 16i-activar-permitido
   nota "panel Activar con los ajustes permitidos y el servicio encendido: $(textos_de "$v" 460)"
-  if tiene "$v" 'Sí · Servicio' && tiene "$v" 'Android no bloquea'; then
-    bien "el apartado «Activar» ve el servicio encendido y sin bloqueo"
+  if tiene "$v" 'Sí · Servicio' && ! tiene "$v" 'Sigue apagado'; then
+    bien "el apartado «Activar» ve el servicio encendido y ya no avisa de bloqueo"
   else
-    fallo "el apartado «Activar» no refleja el servicio permitido: $(textos_de "$v" 300)"
+    fallo "el apartado «Activar» no refleja el servicio encendido: $(textos_de "$v" 300)"
   fi
 else
   fallo "no se llega con el mando al botón «Activar» (con los ajustes permitidos)"

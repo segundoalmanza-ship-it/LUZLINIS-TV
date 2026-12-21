@@ -22,6 +22,12 @@ class InicioFijoService : AccessibilityService() {
         }
     }
 
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        // Si llega a conectarse, Android no lo está bloqueando: se olvida el aviso de «sigue apagado».
+        Activacion.servicioConectado(this)
+    }
+
     override fun onInterrupt() {
         // Nada que interrumpir: el servicio no mantiene ningún proceso en marcha.
     }
