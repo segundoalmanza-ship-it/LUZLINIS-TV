@@ -1,0 +1,100 @@
+name: Grabar vídeo
+
+# Graba en vídeo cómo se ve y se maneja el launcher en un emulador de Android TV.
+# Solo se ejecuta en ramas temporales claude/video-*: deja el vídeo en esa misma rama.
+# No toca main ni la Release: usa el APK que ya está publicado en la Release «latest»
+# (el mismo que se instala en la TV) y, si no se puede descargar, lo compila.
+on:
+  push:
+    branches: ["claude/video-*"]
+
+concurrency:
+  group: video-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Conseguir el APK (el publicado en «latest»; si no, se compila)
+        shell: bash
+        run: |
+          if curl -fsSL --retry 3 -o LUZLINIS-TV.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/latest/LUZLINIS-TV.apk" \
+             && [ "$(stat -c %s LUZLINIS-TV.apk)" -gt 500000 ]; then
+            echo "APK descargado de la Release latest:"
+            ls -l LUZLINIS-TV.apk
+          else
+            echo "No se pudo descargar el APK publicado; se compila."
+            chmod +x ./gradlew
+            ./gradlew assembleRelease --console=plain
+            cp app/build/outputs/apk/release/*.apk LUZLINIS-TV.apk
+          fi
+
+      - name: Preparar el visor de capturas
+        continue-on-error: true
+        run: python3 -c 'import PIL' 2>/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil; } || pip install --user --break-system-packages pillow
+
+      - name: Activar KVM (emulador rápido)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Liberar memoria antes del emulador
+        run: |
+          ./gradlew --stop || true
+          pkill -f KotlinCompileDaemon || true
+          free -m
+
+      - name: Grabar en un emulador de Android TV
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
+          script: bash .github/scripts/grabar-video.sh LUZLINIS-TV.apk
+
+      - name: Guardar la grabación en la rama
+        if: always()
+        run: |
+          [ -d video-emulador ] || { echo "No hay grabación que guardar"; exit 0; }
+          python3 -I - <<'PY'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob('video-emulador/*.png'):
+              try:
+                  Image.open(p).convert('RGB').resize((960, 540)).save(p[:-4] + '.jpg', quality=85)
+              except Exception as e:
+                  print('captura descartada', p, e)
+              os.remove(p)
+          PY
+          rm -f video-emulador/ui.xml video-emulador/logcat.txt
+          ls -l video-emulador
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f video-emulador
+          git commit -m "Grabación del launcher en el emulador (rama temporal)"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
