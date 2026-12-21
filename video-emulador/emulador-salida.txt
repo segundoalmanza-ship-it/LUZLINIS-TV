@@ -26,8 +26,7 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `test` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-ERROR        | Unable to connect to adb daemon on port: 5037
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 3123
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 3060
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -46,15 +45,15 @@ INFO         | SharedLibrary::open for [libX11.so.6]
 INFO         | SharedLibrary::open for [libX11-xcb]
 WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
 INFO         | SharedLibrary::open for [libX11-xcb.so.1]
-INFO         | queryConfigs: Host EGL config 0x55fad4905af0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad480e1c0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad480e020 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad4905e30 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad4905bc0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad480e290 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad480e0f0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad4905f00 was not added
-INFO         | queryConfigs: Host EGL config 0x55fad4905d60 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6349af0 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f62861c0 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6286020 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6349e30 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6349bc0 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6286290 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f62860f0 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6349f00 was not added
+INFO         | queryConfigs: Host EGL config 0x5574f6349d60 was not added
 INFO         | Initializing VkEmulation features:
 INFO         |     glInteropSupported: false
 INFO         |     useDeferredCommands: true
@@ -76,7 +75,7 @@ INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
 ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
 INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
-INFO         | Sending adb public key [QAAAAMvSCLodfdnQug+JbKtQg6jJIMtOLZFr3a+3UHe88HI4OQ9r1Xbrvt2wG5vi+gDxcH7dMoU3l1g0qieHV+6xAfULsuI/7q4P7fxdZbwEqWXODKSuOE6CRvgyEgPpe5Qe6rRzFODy1QOpwTg7UQJI6k1C32EJwBk1ZJNZu4abbM+tyaAeti2it/nJo3rX1ce4iO9YebpHMEUUuPMkY/cgem38qERcuo8ki8okK9ZVnQg8ZPVc0bqwR25mA2q7gNb3d
+INFO         | Sending adb public key [QAAAAD2AybPr6BAOCsBRJW/FJBfDTBkuK8MHWkjVYyvKSLby/Coi0HlEuzeW47FzjIqxBIRH4AuvIuJcWwNclzY7enCrN4u1Yi/T8URMzwhRiV1Ir4rtnzfe/7rsAzs5rO8zhwTP0MoQ3TooiKv+xs6RYZb4+WJ5kBMo5C6fl4arhFop4AgTPAd76mMAGClX3a3AbElvmIdFX8UMKj+RWQwO/fGLQuSYOlrxOsqFumPa6MMpC/8ctoSHIBv4i71J6QbE1
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=384m
@@ -88,7 +87,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAMvSCLodfdnQug+JbKtQg6jJIMtOLZFr3a+3UHe88HI4OQ9r1Xbrvt2wG5vi+gDxcH7dMoU3l1g0qieHV+6xAfULsuI/7q4P7fxdZbwEqWXODKSuOE6CRvgyEgPpe5Qe6rRzFODy1QOpwTg7UQJI6k1C32EJwBk1ZJNZu4abbM+tyaAeti2it/nJo3rX1ce4iO9YebpHMEUUuPMkY/cgem38qERcuo8ki8okK9ZVnQg8ZPVc0bqwR25mA2q
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAD2AybPr6BAOCsBRJW/FJBfDTBkuK8MHWkjVYyvKSLby/Coi0HlEuzeW47FzjIqxBIRH4AuvIuJcWwNclzY7enCrN4u1Yi/T8URMzwhRiV1Ir4rtnzfe/7rsAzs5rO8zhwTP0MoQ3TooiKv+xs6RYZb4+WJ5kBMo5C6fl4arhFop4AgTPAd76mMAGClX3a3AbElvmIdFX8UMKj+RWQwO/fGLQuSYOlrxOsqFumPa6MMpC/8ctoSHIBv4i71
 INFO         |   androidboot.qemu.avd_name=test
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -99,7 +98,7 @@ INFO         |   androidboot.qemu.hwcodec.avcdec=2
 INFO         |   androidboot.qemu.hwcodec.hevcdec=2
 INFO         |   androidboot.qemu.hwcodec.vpxdec=2
 INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1920x1080
+INFO         |   androidboot.qemu.skin=1280x720
 INFO         |   androidboot.qemu.virtiowifi=1
 INFO         |   androidboot.qemu.vsync=60
 INFO         |   androidboot.serialno=EMULATOR37X3X10X0
@@ -107,23 +106,23 @@ INFO         |   androidboot.vbmeta.digest=950a5afc43f13c7eacbe3369f4a9a70b670b0
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6592
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f166ae01000 as it is in the protected range from 0x7f160ae00000 to 0x7f166b000000
+WARNING: cannnot unmap ptr 0x7f087fe01000 as it is in the protected range from 0x7f081fe00000 to 0x7f0880000000
 INFO         | Monitoring duration of emulator setup.
-INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1920x1080, dpi: 320x320 
-INFO         | setDisplayActiveConfig: id:0, 1920x1080
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1280x720, dpi: 213x213 
+INFO         | setDisplayActiveConfig: id:0, 1280x720
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 25491 ms
+INFO         | Boot completed in 24677 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put system screen_off_timeout 2147483647 ' failed: 'adb: device offline'
 WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put system screen_off_timeout 2147483647 ' failed: 'adb: device offline'
-ERROR        | Failed to find ColorBuffer: 181
+ERROR        | Failed to find ColorBuffer: 178
 ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Wait for emulator (pid 3123) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+INFO         | Wait for emulator (pid 3060) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
 
 USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
 INFO         | Saving snapshot 'default_boot' took 1 ms
