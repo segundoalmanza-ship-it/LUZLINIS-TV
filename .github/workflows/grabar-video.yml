@@ -74,13 +74,42 @@ jobs:
           profile: tv_1080p
           disable-animations: false
           emulator-boot-timeout: 300
-          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador.log 2>&1"
+          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador1.log 2>&1"
+          script: bash .github/scripts/grabar-video.sh LUZLINIS-TV.apk
+
+      # A veces el emulador de GitHub no llega a arrancar. Si la grabación ni empezó, se repite.
+      - name: Grabar en un emulador de Android TV (segundo intento si no arrancó)
+        if: failure() && hashFiles('video-emulador/resumen.txt') == ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador2.log 2>&1"
+          script: bash .github/scripts/grabar-video.sh LUZLINIS-TV.apk
+
+      # A veces el emulador de GitHub no llega a arrancar. Si la grabación ni empezó, se repite.
+      - name: Grabar en un emulador de Android TV (tercer intento si no arrancó)
+        if: failure() && hashFiles('video-emulador/resumen.txt') == ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: false
+          emulator-boot-timeout: 300
+          emulator-options: "-no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim > /tmp/emulador3.log 2>&1"
           script: bash .github/scripts/grabar-video.sh LUZLINIS-TV.apk
 
       - name: Guardar la grabación en la rama
         if: always()
         run: |
-          [ -d video-emulador ] || { echo "No hay grabación que guardar"; exit 0; }
+          mkdir -p video-emulador
+          for f in /tmp/emulador*.log; do [ -f "$f" ] && { echo "=== $f"; tail -n 200 "$f" | cut -c1-300; }; done > video-emulador/emulador-salida.txt 2>/dev/null || true
           python3 -I - <<'PY'
           import glob, os
           from PIL import Image
