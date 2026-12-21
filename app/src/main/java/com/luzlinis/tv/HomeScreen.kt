@@ -42,11 +42,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
@@ -230,13 +232,39 @@ internal fun HomeScreen(
     LaunchedEffect(hayApps) {
         if (hayApps) {
             val primera = visibles.first().key
-            repeat(4) {
+            repeat(4) { intento ->
                 withFrameNanos { }
-                if (foco.pedir(primera)) return@LaunchedEffect
+                if (foco.pedir(primera)) {
+                    Log.i("LuzMando", "foco-inicial intento=${intento + 1}")
+                    return@LaunchedEffect
+                }
                 delay(100)
             }
             runCatching { focoGemini.requestFocus() }
         }
+    }
+
+    // Al abrir el launcher, antes de la primera pulsación, la pantalla se queda arriba (Gemini y canales a la vista).
+    // Con la fila de entradas HDMI no siempre cabe todo en pantalla, y colocar el foco o las tarjetas no debe dejarla
+    // desplazada hacia abajo. Solo vale en los primeros segundos (20 como mucho) y mientras no se pulse nada (por si alguien usa un ratón).
+    LaunchedEffect(gridState) {
+        val inicio = System.nanoTime()
+        var avisos = 0
+        snapshotFlow { gridState.firstVisibleItemIndex to gridState.firstVisibleItemScrollOffset }
+            .collect { (indice, desfase) ->
+                if (indice == 0 && desfase == 0) return@collect
+                val segundos = (System.nanoTime() - inicio) / 1_000_000_000L
+                if (avisos < 12) {
+                    avisos++
+                    val info = gridState.layoutInfo
+                    Log.i(
+                        "LuzMando",
+                        "desplazamiento indice=$indice desfase=$desfase teclas=${foco.teclas} a_los=${segundos}s " +
+                            "alto=${info.viewportSize.height} elementos=${info.totalItemsCount}",
+                    )
+                }
+                if (foco.teclas == 0 && segundos < 20) gridState.scrollToItem(0)
+            }
     }
 
     // Tras cambiar favoritas, ocultas o la lista de apps, la tarjeta que tenía el foco pudo cambiar de sitio
@@ -405,6 +433,12 @@ internal fun HomeScreen(
                                         animacion = rememberEntrada(i + 2, intro),
                                         pulso = pulso,
                                         onClick = { acciones.abrirHdmi(entrada) },
+                                        // En los extremos de la fila el foco se queda donde está: sin esto, IZQUIERDA en el
+                                        // primer puerto o DERECHA en el último saltaban a una app de la fila de abajo.
+                                        modifier = Modifier.focusProperties {
+                                            if (i == 0) left = FocusRequester.Cancel
+                                            if (i == hdmi.lastIndex) right = FocusRequester.Cancel
+                                        },
                                     )
                                 }
                             }

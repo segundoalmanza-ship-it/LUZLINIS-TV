@@ -347,6 +347,7 @@ internal fun HdmiTile(
     animacion: State<Float>,
     pulso: State<Float>,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var enfocado by remember { mutableStateOf(false) }
     val efecto = rememberEfectoFoco(enfocado, 1.07f)
@@ -368,7 +369,7 @@ internal fun HdmiTile(
     }
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .width(ancho)
             .height(ALTO_HDMI)
             .zIndex(if (enfocado) 1f else 0f)

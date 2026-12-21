@@ -1051,7 +1051,7 @@ echo "$v" > "$OUT/ui-hdmi-real.txt"
 linea=$(grep 'LuzHdmi' "$OUT/registro.txt" | grep 'hdmi=' | tail -n 1 | sed 's/^.*LuzHdmi[^:]*: //' | cut -c1-320)
 nota "lo que lee el launcher: ${linea:-no consta ninguna línea LuzHdmi}"
 tipos=$(grep 'LuzHdmi' "$OUT/registro.txt" | grep 'tipos=' | tail -n 1 | sed 's/^.*LuzHdmi[^:]*: //' | cut -c1-200)
-[ -n "$tipos" ] && nota "tipos de entrada que da el emulador (3 = HDMI, 0 = sintonizador, p = directa): $tipos"
+[ -n "$tipos" ] && nota "tipos de entrada que da el emulador (1007 = HDMI, 1 = sintonizador, p = directa): $tipos"
 captura hdmi-real
 if tiene "$v" 'ENTRADAS HDMI'; then bien "la pantalla principal tiene el apartado «Entradas HDMI»"; else fallo "falta el apartado «Entradas HDMI»: $(textos_de "$v" 240)"; fi
 if tiene "$v" 'Esta TV no dice qué entradas HDMI tiene'; then
