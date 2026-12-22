@@ -130,7 +130,7 @@ arrancar_emulador() {
   adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
   adb install -r "$APK" > /dev/null 2>&1
   adb logcat -c
-  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
+  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I LuzCabecera:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
   LOGPID=$!
   "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
   AVISOSPID=$!
@@ -306,6 +306,7 @@ pos_cabecera() {
     *"Mis apps"*) echo 2 ;;
     *"Ajustes"*) echo 3 ;;
     *"Activar"* | *"Inicio fijo"*) echo 4 ;;
+    "Actualizar" | *"'Actualizar'"*) echo 5 ;;
     *"°"* | *"Tiempo…"* | *"Tiempo no disponible"*) echo 0 ;;
     *) echo "" ;;
   esac
@@ -325,7 +326,7 @@ volver_a_principal() {
   en_principal
 }
 
-# Lleva el foco a un botón de la barra superior: 0 tiempo, 1 fondo, 2 mis apps, 3 ajustes, 4 activar.
+# Lleva el foco a un botón de la barra superior: 0 tiempo, 1 fondo, 2 mis apps, 3 ajustes, 4 activar, 5 actualizar.
 # Primero ARRIBA hasta llegar a la barra y luego a un lado hasta el botón.
 ir_a() {
   local q="$1" f p i
@@ -336,7 +337,7 @@ ir_a() {
     tecla KEYCODE_DPAD_UP 1
     f=$(foco_de "$(ui)")
   done
-  for i in 1 2 3 4 5 6; do
+  for i in 1 2 3 4 5 6 7 8; do
     p=$(pos_cabecera "$f")
     [ -z "$p" ] && return 1
     [ "$p" -eq "$q" ] && return 0
@@ -434,12 +435,14 @@ nota "== Dispositivo =="
 nota "Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell getprop ro.product.model | tr -d '\r'), $(adb shell wm size | tr -d '\r' | tail -n 1), $(adb shell wm density | tr -d '\r' | tail -n 1)"
 ALTO=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -n 1 | cut -dx -f2)
 ALTO=${ALTO:-1080}
+ANCHO=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -n 1 | cut -dx -f1)
+ANCHO=${ANCHO:-1920}
 DENS=$(adb shell wm density | tr -d '\r' | grep -oE '[0-9]+' | tail -n 1)
 DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I LuzCabecera:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 # Todos los avisos y errores del móvil (el final de este registro se publica con los resultados).
 "$ADBREAL" logcat -v time '*:W' > "$OUT/logcat-avisos.txt" 2>&1 &
@@ -536,6 +539,137 @@ else
   fallo "no se llega con el mando al botón del tiempo"
 fi
 volver
+
+# ---------------------------------------------------------------- Muchas aplicaciones instaladas
+# Una TV de verdad tiene decenas de apps. Con pocas, todo cabe en pantalla y no se nota si algo queda enterrado al final
+# de la cuadrícula (así pasó con la tarjeta «Actualizar»: abajo del todo, detrás de todas las apps, y nadie la encontraba).
+# Aquí se instalan 40 apps de relleno (paquetes vacíos con nombre y entrada en el menú de apps; las prepara el workflow en
+# relleno/) y se comprueba lo que importa a quien tiene muchas: la barra de arriba entera y con la versión, «Actualizar» a la
+# vista y alcanzable con el mando, y bajar hasta el final y volver a subir sin perder el foco.
+nota "== Pantalla de inicio con muchas aplicaciones (40 apps de relleno) =="
+RELLENO="$(dirname "$APK")/relleno"
+nrelleno=$(ls "$RELLENO"/relleno-*.apk 2> /dev/null | wc -l | tr -d ' ')
+if [ "${nrelleno:-0}" -lt 20 ]; then
+  fallo "faltan las apps de relleno para probar la pantalla con muchas apps (¿falló su preparación en el workflow?): ${nrelleno:-0} en $RELLENO"
+else
+  puestas=0
+  for f in "$RELLENO"/relleno-*.apk; do
+    if adb install -r "$f" 2>&1 | grep -q Success; then puestas=$((puestas + 1)); fi
+  done
+  enmovil=$(adb shell pm list packages com.luzlinis.prueba | wc -l | tr -d ' ')
+  nota "apps de relleno instaladas: $puestas de $nrelleno · en la TV: $enmovil"
+  if [ "$puestas" -ge 20 ] && [ "$enmovil" -ge 20 ]; then bien "se instalaron $puestas apps de relleno"; else fallo "no se instalaron las apps de relleno ($puestas de $nrelleno)"; fi
+
+  marca=$(marca_registro)
+  reiniciar || true
+  sleep 5
+  captura 02c-muchas-apps
+  v=$(ui)
+  echo "$v" > "$OUT/ui-02c-muchas-apps.txt"
+  resumen_ui "$v"
+  nota "textos de la pantalla: $(textos_de "$v" 360)"
+
+  # 1. La barra de arriba, entera y con la versión.
+  tiene "$v" 'LUZLINIS' && bien "con muchas apps se ve el título LUZLINIS" || fallo "con muchas apps no se ve el título"
+  instalada=$(adb shell dumpsys package "$PKG" 2> /dev/null | tr -d '\r' | grep -m1 'versionName=' | sed 's/^ *versionName=//')
+  visible=$(echo "$v" | grep '^TEXTOS' | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
+  if [ -n "$visible" ] && [ "$visible" = "v$instalada" ]; then
+    bien "la barra de arriba enseña la versión instalada ($visible)"
+  else
+    fallo "la barra de arriba no enseña la versión instalada (se ve «${visible:-nada}», instalada «${instalada:-?}»)"
+  fi
+  caja=$(echo "$v" | grep -F "CLICABLE 'Actualizar' " | head -n 1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -n 1)
+  if [ -n "$caja" ]; then
+    read -r bx1 by1 bx2 by2 <<< "$(echo "$caja" | grep -oE '[0-9]+' | tr '\n' ' ')"
+    nota "botón «Actualizar» de la barra: izquierda $bx1, arriba $by1, derecha $bx2, abajo $by2 (pantalla ${ANCHO}x${ALTO})"
+    if [ "$((by2 * 3))" -le "$ALTO" ]; then bien "el botón «Actualizar» está arriba del todo, a la vista aunque haya muchas apps"; else fallo "el botón «Actualizar» no está arriba (su borde de abajo está en $by2 de $ALTO)"; fi
+    if [ "$bx1" -ge 0 ] && [ "$bx2" -le "$ANCHO" ]; then bien "el botón «Actualizar» cabe entero en la pantalla"; else fallo "el botón «Actualizar» se sale de la pantalla ($bx1 a $bx2 de $ANCHO)"; fi
+  else
+    fallo "con muchas apps no hay botón «Actualizar» en la barra de arriba: $(echo "$v" | grep '^PULSABLES' | cut -c1-240)"
+  fi
+  for boton in 'Fondo:' 'Mis apps' 'Ajustes'; do
+    tiene "$v" "$boton" && bien "con muchas apps se ve «$boton»" || fallo "con muchas apps no se ve «$boton»"
+  done
+  recortes=$(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzCabecera' | sed 's/^.*LuzCabecera[^:]*: //' | sort -u | tr '\n' ';')
+  if [ -z "$recortes" ]; then bien "ningún texto de la barra de arriba se corta"; else fallo "se corta algún texto de la barra de arriba: $recortes"; fi
+  if tiene "$v" '🔄'; then
+    info "la tarjeta «Actualizar» de abajo se ve en la primera pantalla"
+  else
+    info "con $puestas apps de relleno la tarjeta «Actualizar» de abajo NO se ve en la primera pantalla (así estaba en tu TV): por eso ahora hay también un botón arriba"
+  fi
+
+  # 2. Con el mando: ARRIBA hasta la barra, al botón «Actualizar», OK abre su panel y Atrás lo cierra.
+  if ir_a 5; then
+    bien "con el mando se llega al botón «Actualizar» de la barra de arriba"
+    tecla KEYCODE_DPAD_CENTER 3
+    captura 02d-muchas-apps-actualizar
+    v=$(ui)
+    if tiene "$v" 'Actualizar LUZLINIS'; then bien "OK en «Actualizar» abre el panel «Actualizar LUZLINIS»"; else fallo "OK en «Actualizar» no abrió el panel: $(textos_de "$v" 240)"; fi
+    tecla KEYCODE_BACK 2
+    if en_principal; then
+      f=$(foco_de "$(ui)")
+      if tiene "$f" "'Actualizar'"; then bien "Atrás cierra el panel y el foco vuelve al botón «Actualizar»"; else info "Atrás cierra el panel; el foco queda en: ${f:-ninguno}"; fi
+    else
+      fallo "Atrás no devuelve a la pantalla principal desde «Actualizar»: $(cima)"
+    fi
+  else
+    fallo "con muchas apps no se llega con el mando al botón «Actualizar» de la barra de arriba"
+  fi
+
+  # 3. Bajar con el mando hasta el final de la cuadrícula (sin perder nunca el foco) y volver a subir.
+  ir_a 5 > /dev/null 2>&1
+  ultimo=""; bajadas=0; sin_foco=0
+  for i in $(seq 1 45); do
+    tecla KEYCODE_DPAD_DOWN 1
+    f=$(foco_de "$(ui)")
+    if [ -z "$f" ]; then sin_foco=$((sin_foco + 1)); continue; fi
+    if [ "$f" = "$ultimo" ]; then
+      sleep 1.5
+      f=$(foco_de "$(ui)")
+      [ "$f" = "$ultimo" ] && break
+    fi
+    ultimo="$f"; bajadas=$i
+  done
+  captura 02e-muchas-apps-final
+  nota "tras $bajadas pulsaciones de ABAJO el foco acabó en: ${ultimo:-ninguno}"
+  if [ "$sin_foco" -eq 0 ]; then bien "bajando por la cuadrícula con muchas apps el foco no se pierde nunca"; else fallo "bajando por la cuadrícula con muchas apps el foco se perdió $sin_foco veces"; fi
+  if [ -n "$ultimo" ] && ! es_cabecera "$ultimo" && [ "$bajadas" -ge 6 ]; then
+    bien "ABAJO recorre toda la cuadrícula ($bajadas pulsaciones) hasta las tarjetas del final"
+  else
+    fallo "ABAJO no llegó al final de la cuadrícula (pulsaciones $bajadas, foco: ${ultimo:-ninguno})"
+  fi
+  alcanzada=0
+  tiene "$ultimo" 'Actualizar' && alcanzada=1
+  for dir in KEYCODE_DPAD_LEFT KEYCODE_DPAD_RIGHT; do
+    for i in 1 2 3 4; do
+      [ "$alcanzada" = 1 ] && break
+      tecla "$dir" 1
+      f=$(foco_de "$(ui)")
+      if tiene "$f" 'Actualizar' && ! es_cabecera "$f"; then alcanzada=1; fi
+    done
+  done
+  if [ "$alcanzada" = 1 ]; then
+    bien "al final de la cuadrícula se llega a la tarjeta «Actualizar»"
+    tecla KEYCODE_DPAD_CENTER 3
+    tiene "$(ui)" 'Actualizar LUZLINIS' && bien "la tarjeta «Actualizar» de abajo también abre el panel" || fallo "la tarjeta «Actualizar» de abajo no abrió el panel"
+    tecla KEYCODE_BACK 2
+  else
+    info "desde la última fila no se llegó a la tarjeta «Actualizar» de abajo (el foco acabó en: $(foco_de "$(ui)"))"
+  fi
+  subidas=0; llegado=0
+  for i in $(seq 1 45); do
+    tecla KEYCODE_DPAD_UP 1
+    f=$(foco_de "$(ui)")
+    subidas=$i
+    if [ -n "$f" ] && es_cabecera "$f"; then llegado=1; break; fi
+  done
+  if [ "$llegado" = 1 ]; then bien "ARRIBA vuelve a la barra de arriba desde el final ($subidas pulsaciones)"; else fallo "ARRIBA no vuelve a la barra de arriba desde el final en $subidas pulsaciones"; fi
+
+  # Se quitan las apps de relleno: el resto de la prueba sigue con la TV como estaba.
+  for n in $(seq -w 1 "$nrelleno"); do adb uninstall "com.luzlinis.prueba.app$n" > /dev/null 2>&1; done
+  nota "apps de relleno que quedan en la TV: $(adb shell pm list packages com.luzlinis.prueba | wc -l | tr -d ' ')"
+  reiniciar || true
+fi
 
 nota "== Mando: botón Fondo (abre el panel de fondos), tarjetas, bajar, Atrás =="
 reiniciar
@@ -1584,6 +1718,7 @@ prueba_4k() {
   captura_4k "4k-$etiqueta-inicio" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
   v=$(ui)
   tiene "$v" 'Ajustes' && tiene "$v" 'Fondo:' && bien "[$etiqueta] se ve la barra de arriba" || fallo "[$etiqueta] no se ve la barra de arriba: $(textos_de "$v" 160)"
+  if echo "$v" | grep -qF "CLICABLE 'Actualizar' "; then bien "[$etiqueta] se ve el botón «Actualizar» de la barra de arriba"; else fallo "[$etiqueta] no se ve el botón «Actualizar» de la barra de arriba: $(echo "$v" | grep '^PULSABLES' | cut -c1-200)"; fi
   # El panel «Fondo» se ve entero.
   if ir_a 1; then
     tecla KEYCODE_DPAD_CENTER 4
@@ -1645,6 +1780,84 @@ sleep 3
 nota "pantalla de nuevo como al principio: $(adb shell wm size | tr -d '\r' | tr '\n' ' ')· $(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
 reiniciar || true
 
+# ---------------------------------------------------------------- Barra de arriba con cada tamaño de interfaz
+# «Grande» y «Muy grande» dibujan todo mayor (la app se dibuja como si la pantalla midiera 840 o 740 dp de ancho, no 960):
+# ahí el título y los seis botones ya no caben en una línea y los botones pasan debajo del título. Se prueba cada tamaño
+# desde la tarjeta «Pantalla» (se aplica al momento): que no se corte ningún texto, que todo cabe en la pantalla y que el
+# mando llega al último botón («Actualizar»).
+nota "== Barra de arriba con cada tamaño de interfaz =="
+TAMANOS_ORDEN=("Pequeño" "Normal" "Grande" "Muy grande")
+indice_tamano() {
+  local i
+  for i in 0 1 2 3; do
+    if [ "${TAMANOS_ORDEN[$i]}" = "$1" ]; then echo "$i"; return; fi
+  done
+  echo -1
+}
+
+# Caja ([izq,arriba][der,abajo]) del botón pulsable cuyo texto empieza por $2; vacío si no está.
+caja_de_boton() { echo "$1" | grep -F "CLICABLE '$2" | head -n 1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -n 1; }
+
+# Desde el launcher, abre la tarjeta «Pantalla», elige el tamaño $1, lo aplica y vuelve a la pantalla principal.
+# Si el mando no llega a la tarjeta (el emulador a veces tarda en atender las teclas), se anota y se repite una vez.
+poner_tamano() {
+  local objetivo="$1" i f actual quiero intento llego=0
+  for intento in 1 2; do
+    reiniciar || return 1
+    if ir_a_tarjeta "Pantalla"; then llego=1; break; fi
+    nota "AVISO [$objetivo] el mando no llegó a la tarjeta «Pantalla» (intento $intento de 2): foco en «${FOCO_TEXTO:-sin foco}» ·$TRAZA_TARJETA"
+  done
+  [ "$llego" = 1 ] || return 1
+  tecla KEYCODE_DPAD_CENTER 3
+  quiero=$(indice_tamano "$objetivo")
+  for i in 1 2 3 4; do
+    f=$(foco_texto "$(ui)")
+    [ "$f" = "$objetivo" ] && break
+    actual=$(indice_tamano "$f")
+    [ "$actual" -lt 0 ] && return 1
+    if [ "$actual" -lt "$quiero" ]; then tecla KEYCODE_DPAD_RIGHT 1; else tecla KEYCODE_DPAD_LEFT 1; fi
+  done
+  [ "$(foco_texto "$(ui)")" = "$objetivo" ] || return 1
+  tecla KEYCODE_DPAD_CENTER 3
+  volver_a_principal
+}
+
+for tam in "Muy grande" "Grande" "Pequeño"; do
+  case "$tam" in "Muy grande") corto=muy-grande ;; "Grande") corto=grande ;; *) corto=pequeno ;; esac
+  marca=$(marca_registro)
+  if poner_tamano "$tam"; then
+    sleep 2
+    captura "02f-tamano-$corto"
+    v=$(ui)
+    echo "$v" > "$OUT/ui-02f-tamano-$corto.txt"
+    nota "[$tam] la app dice: $(grep 'LuzPantalla' "$OUT/registro.txt" | tail -n 1 | sed 's/^.*LuzPantalla[^:]*: //' | cut -c1-200)"
+    if en_principal; then bien "[$tam] la pantalla principal se ve con el tamaño nuevo"; else fallo "[$tam] no se ve la pantalla principal tras cambiar el tamaño: $(textos_de "$v" 200)"; fi
+    for boton in 'Fondo:' 'Mis apps' 'Ajustes' 'Actualizar'; do
+      caja=$(caja_de_boton "$v" "$boton")
+      if [ -z "$caja" ]; then
+        fallo "[$tam] no se ve el botón «$boton» de la barra de arriba"
+        continue
+      fi
+      read -r bx1 by1 bx2 by2 <<< "$(echo "$caja" | grep -oE '[0-9]+' | tr '\n' ' ')"
+      if [ "$bx1" -ge 0 ] && [ "$bx2" -le "$ANCHO" ] && [ "$by2" -le "$ALTO" ]; then
+        bien "[$tam] el botón «$boton» cabe en la pantalla ($bx1,$by1 a $bx2,$by2)"
+      else
+        fallo "[$tam] el botón «$boton» se sale de la pantalla ($bx1,$by1 a $bx2,$by2 en ${ANCHO}x${ALTO})"
+      fi
+    done
+    recortes=$(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzCabecera' | sed 's/^.*LuzCabecera[^:]*: //' | sort -u | tr '\n' ';')
+    if [ -z "$recortes" ]; then bien "[$tam] ningún texto de la barra de arriba se corta"; else fallo "[$tam] se corta algún texto de la barra de arriba: $recortes"; fi
+    if ir_a 5; then bien "[$tam] con el mando se llega al botón «Actualizar»"; else fallo "[$tam] con el mando no se llega al botón «Actualizar»: $(foco_de "$(ui)")"; fi
+  else
+    fallo "[$tam] no se pudo poner este tamaño desde la tarjeta «Pantalla»: foco en «${FOCO_TEXTO:-sin foco}» ·$TRAZA_TARJETA"
+    captura "02f-tamano-$corto-no-llega"
+  fi
+done
+# Todo vuelve a como estaba (tamaño «Normal», sin favoritas ni ajustes de esta parte).
+adb shell pm clear "$PKG" > /dev/null 2>&1
+reiniciar || true
+tiene "$(ui)" 'Fondo:' && bien "el tamaño vuelve a «Normal» y la pantalla principal se ve" || fallo "tras restablecer el tamaño no se ve la pantalla principal"
+
 # ---------------------------------------------------------------- Actualizar desde la propia app
 # Va la última a propósito: si la actualización sale bien, el emulador se queda con la versión publicada en GitHub
 # (que puede ser anterior a este código) y ya no se puede probar nada más de la versión que se está probando.
@@ -1667,10 +1880,11 @@ esperar_texto() {
   return 1
 }
 
-# Abre el launcher desde cero y entra en la tarjeta «Actualizar».
+# Abre el launcher desde cero y entra en «Actualizar» por el botón de la barra de arriba (así lo busca quien lo necesita;
+# la tarjeta del final de la cuadrícula se prueba aparte, en la pantalla con muchas aplicaciones).
 abrir_actualizar() {
   reiniciar || return 1
-  ir_a_tarjeta "Actualizar" || return 1
+  ir_a 5 || return 1
   tecla KEYCODE_DPAD_CENTER 3
 }
 
@@ -1749,7 +1963,7 @@ else
     fi
     volver_a_principal || true
   else
-    fallo "no se llegó con el mando a la tarjeta «Actualizar»: ${FOCO_TEXTO:-sin foco} · $(cima)"
+    fallo "no se llegó con el mando al botón «Actualizar» de la barra de arriba: ${FOCO_TEXTO:-sin foco} · $(cima)"
     captura 70-actualizar-sin-tarjeta
   fi
   grep 'LuzActualizar' "$OUT/registro.txt" | tail -n 8 | cut -c1-240 | while IFS= read -r l; do nota "   $l"; done

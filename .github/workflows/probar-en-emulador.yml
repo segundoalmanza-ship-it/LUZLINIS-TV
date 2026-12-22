@@ -5,6 +5,8 @@ name: Probar en emulador
 # la reproducción de canales, «Mis apps», el apartado «Activar» y el servicio «Mantener inicio».
 # Al final prueba el mando a fondo: teclas mantenidas, el foco al cambiar favoritas u ocultas, la pantalla
 # «Probar mando» y cientos de pulsaciones aleatorias con semilla fija (el detalle queda en fuzz.txt).
+# Con 40 apps de relleno instaladas comprueba que la barra de arriba (con «Actualizar» y la versión) sigue a la vista y que se
+# baja hasta el final de la cuadrícula y se vuelve a subir sin perder el foco; y la barra con cada tamaño de interfaz.
 # Y al final el apartado «Actualizar»: instala una versión vieja y la actualiza desde la propia app (necesita internet).
 #
 # Se lanza de dos maneras:
@@ -91,6 +93,12 @@ jobs:
             done
           done
           ls -l LUZLINIS-TV*.apk
+
+      # Para probar la pantalla de inicio con muchas aplicaciones, como en una TV de verdad: 40 apps de relleno (paquetes vacíos
+      # con nombre y entrada en el menú de apps) que la prueba instala un rato y quita. Si esto falla, la prueba lo cuenta como fallo.
+      - name: Preparar 40 apps de relleno
+        continue-on-error: true
+        run: bash .github/scripts/preparar-apps-relleno.sh 40 relleno
 
       # Solo hace falta para recortar capturas; si la descarga falla (apt o pip), la prueba sigue sin recortes.
       - name: Preparar el visor de capturas

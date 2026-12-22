@@ -38,11 +38,11 @@ Cada vez que se actualiza `main`, GitHub compila el APK y lo deja en **Releases*
 
 3. Instala. Aparecerá como **LUZLINIS** en tus aplicaciones.
 
-## Actualizarlo desde la propia app (tarjeta «Actualizar»)
+## Actualizarlo desde la propia app (botón «Actualizar»)
 
 Una vez instalada una versión que ya trae el apartado, no hace falta volver a Downloader ni desinstalar nada:
 
-1. En la pantalla principal, baja hasta la última fila y abre la tarjeta **Actualizar** (junto a «Probar mando» y «Pantalla»). Al abrirla busca la última versión publicada en GitHub (la misma que se baja con Downloader).
+1. Arriba del todo, en la barra de la pantalla principal, está el botón **Actualizar** (el último, junto a «Activar»); debajo de «LUZLINIS» se ve la versión que tienes instalada (por ejemplo, `v0.3.40`). Pulsa ARRIBA hasta la barra y ve a la derecha hasta «Actualizar». También sigue la tarjeta **Actualizar** al final de la cuadrícula (junto a «Probar mando» y «Pantalla»), pero con muchas apps queda muy abajo. Al abrirlo busca la última versión publicada en GitHub (la misma que se baja con Downloader).
 2. Si hay una más nueva, pulsa **Instalar ahora**. Android enseña su ventana para confirmar: elige **Instalar** o **Actualizar**. Se instala encima de la actual y se conservan el fondo, la ciudad, las favoritas y las apps ocultas.
 3. LUZLINIS se cierra al actualizarse: cuando Android termine, pulsa **Abrir** o entra otra vez en LUZLINIS.
 
@@ -54,6 +54,7 @@ Cómo funciona y qué garantías tiene:
 - Antes de ofrecer la instalación comprueba que el archivo es LUZLINIS y que lleva la misma firma que la app instalada.
 - Nada se instala sin que lo confirmes en la ventana de Android.
 - La primera vez que lo uses hay que instalar con Downloader una versión que ya incluya el apartado; desde entonces, se actualiza desde la propia app.
+- Si debajo de «LUZLINIS» no sale ninguna versión o falta el botón «Actualizar» arriba, es que tienes una versión anterior: instala la última con Downloader.
 
 ## Dejar LUZLINIS como inicio (botón «Activar»)
 

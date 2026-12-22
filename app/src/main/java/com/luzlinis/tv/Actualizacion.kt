@@ -415,6 +415,12 @@ internal object Actualizador {
 
     // ---------------------------------------------------------------- versiones y firmas
 
+    /** La versión instalada, lista para enseñarla en pantalla («v0.3.38»); vacía si Android no la da. */
+    fun versionParaMostrar(app: Context): String {
+        val nombre = versionInstalada(app).nombre.trim()
+        return if (nombre.isEmpty() || nombre == "?") "" else "v$nombre"
+    }
+
     private fun versionInstalada(app: Context): VersionApp {
         val info = infoInstalada(app, 0)
         return if (info != null) VersionApp(codigoDe(info), info.versionName ?: "?") else VersionApp(0L, "?")

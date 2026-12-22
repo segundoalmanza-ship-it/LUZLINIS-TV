@@ -1,5 +1,6 @@
 package com.luzlinis.tv
 
+import android.util.Log
 import android.view.KeyEvent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -46,6 +47,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -142,7 +144,10 @@ internal fun FocoInicial(peticion: FocusRequester, clave: Any? = Unit) {
     }
 }
 
-/** Botón redondeado del mando: crece con rebote, se ilumina y lleva un borde de color al enfocarlo. */
+/**
+ * Botón redondeado del mando: crece con rebote, se ilumina y lleva un borde de color al enfocarlo.
+ * [denso] lo hace algo más estrecho todavía (la barra de arriba, cuando todos sus botones tienen que caber en una línea).
+ */
 @Composable
 internal fun BotonLuz(
     texto: String,
@@ -151,6 +156,8 @@ internal fun BotonLuz(
     peticion: FocusRequester? = null,
     compacto: Boolean = false,
     marcado: Boolean = false,
+    denso: Boolean = false,
+    avisarRecorte: Boolean = false,
 ) {
     var enfocado by remember { mutableStateOf(false) }
     val efecto = rememberEfectoFoco(enfocado, 1.06f)
@@ -160,6 +167,10 @@ internal fun BotonLuz(
         enfocado -> LuzColors.ButtonFocused
         marcado -> LuzColors.Pink.copy(alpha = 0.28f)
         else -> LuzColors.Button
+    }
+    // Con [avisarRecorte], si el texto no cabe y se acorta con «…», queda anotado en el registro (la prueba lo lee).
+    val medirTexto: (TextLayoutResult) -> Unit = { resultado ->
+        if (avisarRecorte && resultado.hasVisualOverflow) Log.i("LuzCabecera", "boton-recortado: $texto")
     }
 
     Box(
@@ -175,16 +186,20 @@ internal fun BotonLuz(
                 onClick = onClick,
             )
             .anilloYBrillo(efecto, radio)
-            .padding(horizontal = if (compacto) 14.dp else 20.dp, vertical = if (compacto) 7.dp else 10.dp),
+            .padding(
+                horizontal = if (denso) 11.dp else if (compacto) 14.dp else 20.dp,
+                vertical = if (compacto) 7.dp else 10.dp,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         BasicText(
             text = texto,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            onTextLayout = medirTexto,
             style = TextStyle(
                 color = LuzColors.TextPrimary,
-                fontSize = if (compacto) 14.sp else 16.sp,
+                fontSize = if (denso) 13.sp else if (compacto) 14.sp else 16.sp,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
             ),

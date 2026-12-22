@@ -99,10 +99,11 @@ ir_a_tarjeta() {
     [ "$r" = 2 ] && return 1
     [ "$r" = 1 ] && break
   done
-  # En la última fila: a la derecha hasta el final y vuelta a la izquierda. Si la tarjeta no está en esa fila
-  # (con más tarjetas, la última fila puede quedarse con una sola), se sube una fila y se repite (hasta 3 filas).
+  # En la última fila: a la izquierda hasta el principio y vuelta a la derecha. Se empieza por la izquierda porque ABAJO suele
+  # terminar en la última tarjeta de la fila y, desde allí, DERECHA salta a otra fila (así falló una vez en 4K). Si la tarjeta
+  # no está en esa fila (con más tarjetas, la última fila puede quedarse con una sola), se sube una fila y se repite (hasta 3).
   for fila in 1 2 3; do
-    for dir in KEYCODE_DPAD_RIGHT KEYCODE_DPAD_LEFT; do
+    for dir in KEYCODE_DPAD_LEFT KEYCODE_DPAD_RIGHT; do
       for i in $(seq 1 12); do
         tiene "$FOCO_ACTUAL" "$objetivo" && return 0
         pulsar_y_mirar "$dir" && r=0 || r=$?

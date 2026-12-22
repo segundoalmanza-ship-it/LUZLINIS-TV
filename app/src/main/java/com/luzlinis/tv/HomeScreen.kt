@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -55,9 +56,11 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -372,6 +375,7 @@ internal fun HomeScreen(
                 alMisApps = { panel = Panel.MIS_APPS },
                 alAjustes = acciones.abrirAjustes,
                 alActivar = { panel = Panel.ACTIVAR },
+                alActualizar = { panel = Panel.ACTUALIZAR },
             )
             Spacer(Modifier.height(8.dp))
 
@@ -630,6 +634,11 @@ private fun Seccion(texto: String) {
     )
 }
 
+/**
+ * Barra de arriba: el título con la versión, los seis botones (tiempo, fondo, mis apps, ajustes, activar y actualizar)
+ * y el reloj. Todo en una línea si cabe; si no (ciudad con nombre largo, «Inicio fijo ✓», tamaños de interfaz «Grande» y
+ * «Muy grande»), los botones pasan a una segunda línea en vez de cortarse o apretar el título.
+ */
 @Composable
 private fun Header(
     nombreFondo: String,
@@ -642,50 +651,124 @@ private fun Header(
     alMisApps: () -> Unit,
     alAjustes: () -> Unit,
     alActivar: () -> Unit,
+    alActualizar: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val version = remember { Actualizador.versionParaMostrar(context) }
     val textoTiempo = when {
         tiempo != null -> Weather.emoji(tiempo.codigo, tiempo.esDia) + " " + tiempo.temperatura + "° " + ciudad.nombre
         tiempoEstado == TiempoEstado.CARGANDO -> "Tiempo…"
         else -> "Tiempo no disponible"
     }
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            BasicText(
-                text = "LUZLINIS",
-                maxLines = 1,
-                style = TextStyle(
-                    color = LuzColors.TextPrimary,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 5.sp,
-                ),
+    CabeceraAdaptable(
+        titulo = { TituloLuz(version) },
+        botones = {
+            // Botones algo más estrechos que los de los paneles (denso). El del tiempo es el único que se acorta con «…»
+            // (si la ciudad tiene un nombre muy largo); los demás tienen que verse enteros y, si no, la prueba lo anota.
+            BotonLuz(textoTiempo, alTiempo, modifier = Modifier.widthIn(max = 150.dp), compacto = true, denso = true)
+            BotonLuz("Fondo: $nombreFondo", alFondo, compacto = true, denso = true, avisarRecorte = true)
+            BotonLuz("Mis apps", alMisApps, compacto = true, denso = true, avisarRecorte = true)
+            BotonLuz("Ajustes", alAjustes, compacto = true, denso = true, avisarRecorte = true)
+            BotonLuz(
+                texto = if (inicioFijo) "Inicio fijo ✓" else "Activar",
+                onClick = alActivar,
+                compacto = true,
+                denso = true,
+                marcado = !inicioFijo,
+                avisarRecorte = true,
             )
-            Spacer(Modifier.height(5.dp))
+            BotonLuz("Actualizar", alActualizar, compacto = true, denso = true, avisarRecorte = true)
+        },
+        reloj = { Reloj() },
+    )
+}
+
+/**
+ * Coloca título, botones y reloj. Mide cada cosa con su ancho natural: si los tres caben en una línea, el título va a la
+ * izquierda y los botones junto al reloj, a la derecha; si no caben, el título y el reloj quedan arriba y los botones debajo.
+ * Los botones son los mismos en los dos casos (no se vuelven a crear), así que el foco del mando no se pierde al cambiar.
+ */
+@Composable
+private fun CabeceraAdaptable(
+    titulo: @Composable () -> Unit,
+    botones: @Composable () -> Unit,
+    reloj: @Composable () -> Unit,
+) {
+    Layout(
+        content = {
+            Box { titulo() }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) { botones() }
+            Box { reloj() }
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) { medibles, restricciones ->
+        val ancho = restricciones.maxWidth
+        val hueco = 14.dp.roundToPx()
+        val sinLimite = Constraints()
+        val pTitulo = medibles[0].measure(sinLimite)
+        val pBotones = medibles[1].measure(sinLimite)
+        val pReloj = medibles[2].measure(sinLimite)
+        val enUnaLinea = pTitulo.width + hueco + pBotones.width + hueco + pReloj.width <= ancho
+        if (enUnaLinea) {
+            val alto = maxOf(pTitulo.height, pBotones.height, pReloj.height)
+            layout(ancho, alto) {
+                pTitulo.place(0, (alto - pTitulo.height) / 2)
+                pBotones.place(ancho - pReloj.width - hueco - pBotones.width, (alto - pBotones.height) / 2)
+                pReloj.place(ancho - pReloj.width, (alto - pReloj.height) / 2)
+            }
+        } else {
+            val altoArriba = maxOf(pTitulo.height, pReloj.height)
+            val separacion = 8.dp.roundToPx()
+            layout(ancho, altoArriba + separacion + pBotones.height) {
+                pTitulo.place(0, (altoArriba - pTitulo.height) / 2)
+                pReloj.place(ancho - pReloj.width, (altoArriba - pReloj.height) / 2)
+                pBotones.place(0, altoArriba + separacion)
+            }
+        }
+    }
+}
+
+/** «LUZLINIS», debajo la barra de color y, al lado de la barra, la versión instalada (para saber qué app se tiene). */
+@Composable
+private fun TituloLuz(version: String) {
+    Column {
+        BasicText(
+            text = "LUZLINIS",
+            maxLines = 1,
+            onTextLayout = { if (it.hasVisualOverflow) Log.i("LuzCabecera", "titulo-recortado") },
+            style = TextStyle(
+                color = LuzColors.TextPrimary,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 5.sp,
+            ),
+        )
+        Spacer(Modifier.height(4.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
                     .size(width = 48.dp, height = 3.dp)
                     .clip(RoundedCornerShape(2.dp))
                     .background(LuzColors.Accent),
             )
+            if (version.isNotEmpty()) {
+                Spacer(Modifier.width(10.dp))
+                BasicText(
+                    text = version,
+                    maxLines = 1,
+                    style = TextStyle(
+                        color = LuzColors.TextSecondary,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = 1.sp,
+                    ),
+                )
+            }
         }
-
-        BotonLuz(textoTiempo, alTiempo, compacto = true)
-        BotonLuz("Fondo: $nombreFondo", alFondo, compacto = true)
-        BotonLuz("Mis apps", alMisApps, compacto = true)
-        BotonLuz("Ajustes", alAjustes, compacto = true)
-        BotonLuz(
-            texto = if (inicioFijo) "Inicio fijo ✓" else "Activar",
-            onClick = alActivar,
-            compacto = true,
-            marcado = !inicioFijo,
-        )
-        Spacer(Modifier.width(6.dp))
-        Reloj()
     }
 }
 
