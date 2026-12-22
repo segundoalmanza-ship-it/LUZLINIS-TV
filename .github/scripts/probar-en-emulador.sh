@@ -5,8 +5,9 @@
 # «Mis apps» (favoritas y menú de cada app), el apartado «Activar» y el servicio «Mantener inicio».
 # Prueba el apartado «Fondo» (colores, los 6 paisajes, oscurecer y la foto propia desde la galería de la TV).
 # Al final carga probar-mando.sh: mantener teclas pulsadas, el foco tras cambiar favoritas u ocultas,
-# la pantalla «Probar mando» y cientos de pulsaciones aleatorias con semilla fija; y por último repite
-# lo principal con una pantalla 4K simulada.
+# la pantalla «Probar mando» y cientos de pulsaciones aleatorias con semilla fija; repite
+# lo principal con una pantalla 4K simulada; y por último prueba «Actualizar»: instala una versión vieja, la
+# actualiza desde la propia app con la que hay publicada en GitHub y comprueba que la versión sube.
 # Deja capturas y un resumen en prueba-emulador/.
 # Uso: probar-en-emulador.sh <ruta-al-apk>   (se ejecuta desde la raíz del repositorio)
 set -u
@@ -129,7 +130,7 @@ arrancar_emulador() {
   adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
   adb install -r "$APK" > /dev/null 2>&1
   adb logcat -c
-  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
+  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
   LOGPID=$!
   "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
   AVISOSPID=$!
@@ -438,7 +439,7 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 # Todos los avisos y errores del móvil (el final de este registro se publica con los resultados).
 "$ADBREAL" logcat -v time '*:W' > "$OUT/logcat-avisos.txt" 2>&1 &
@@ -1629,6 +1630,226 @@ adb shell wm density reset > /dev/null 2>&1
 sleep 3
 nota "pantalla de nuevo como al principio: $(adb shell wm size | tr -d '\r' | tr '\n' ' ')· $(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
 reiniciar || true
+
+# ---------------------------------------------------------------- Actualizar desde la propia app
+# Va la última a propósito: si la actualización sale bien, el emulador se queda con la versión publicada en GitHub
+# (que puede ser anterior a este código) y ya no se puede probar nada más de la versión que se está probando.
+nota "== Actualizar desde la propia app =="
+VIEJA="$(dirname "$APK")/LUZLINIS-TV-vieja.apk"
+NUEVA="$(dirname "$APK")/LUZLINIS-TV-nueva.apk"
+
+# Versión que Android tiene instalada ahora (por ejemplo «0.3.120»).
+version_instalada() { adb shell dumpsys package "$PKG" 2> /dev/null | tr -d '\r' | grep -m1 'versionName=' | sed 's/^ *versionName=//'; }
+
+# Espera hasta $2 veces (unos 4 s cada una) a que la pantalla muestre el texto $1; deja el último volcado en $ESPERA_UI.
+esperar_texto() {
+  local texto="$1" max="$2" i
+  ESPERA_UI=""
+  for i in $(seq 1 "$max"); do
+    ESPERA_UI=$(ui)
+    tiene "$ESPERA_UI" "$texto" && return 0
+    sleep 2
+  done
+  return 1
+}
+
+# Abre el launcher desde cero y entra en la tarjeta «Actualizar».
+abrir_actualizar() {
+  reiniciar || return 1
+  ir_a_tarjeta "Actualizar" || return 1
+  tecla KEYCODE_DPAD_CENTER 3
+}
+
+# Del último volcado ($OUT/ui.xml): el botón para confirmar del instalador de Android (Instalar, Actualizar…).
+# Escribe «x y enfocado paquete etiqueta» del mejor candidato, o nada si no hay.
+boton_instalador() {
+  python3 -I - "$OUT/ui.xml" "$PKG" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+sys.stdout.reconfigure(encoding='utf-8')
+try:
+    raiz = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    sys.exit(0)
+padres = {hijo: padre for padre in raiz.iter() for hijo in padre}
+propio = sys.argv[2]
+orden = ['install anyway', 'install without scanning', 'instalar de todos modos', 'instalar sin analizar',
+         'install', 'update', 'instalar', 'actualizar', 'next', 'siguiente']
+
+def enfocado(n):
+    while n is not None:
+        if n.get('focused') == 'true':
+            return True
+        n = padres.get(n)
+    return False
+
+mejor = None
+for n in raiz.iter('node'):
+    if n.get('package') == propio:
+        continue
+    t = (n.get('text') or n.get('content-desc') or '').strip()
+    k = t.lower()
+    if k not in orden:
+        continue
+    m = re.findall(r'\d+', n.get('bounds') or '')
+    if len(m) != 4:
+        continue
+    x0, y0, x1, y1 = map(int, m)
+    cand = (orden.index(k), (x0 + x1) // 2, (y0 + y1) // 2, 'si' if enfocado(n) else 'no', n.get('package') or '?', t)
+    if mejor is None or cand[0] < mejor[0]:
+        mejor = cand
+if mejor:
+    print(*mejor[1:])
+PY
+}
+
+if [ ! -f "$VIEJA" ] || [ ! -f "$NUEVA" ]; then
+  fallo "faltan las versiones vieja y nueva del APK para probar «Actualizar» (¿falló su compilación en el workflow?): $(ls LUZLINIS-TV*.apk 2>&1 | tr '\n' ' ')"
+else
+  nota "-- A) con la versión más nueva instalada, «Actualizar» tiene que decir que ya está al día --"
+  adb uninstall "$PKG" > /dev/null 2>&1
+  res=$(adb install "$NUEVA" 2>&1 | tr -d '\r' | tail -n 1)
+  nota "instalada la versión «nueva» (número de versión enorme): $res · versionName=$(version_instalada)"
+  marca=$(marca_registro)
+  if abrir_actualizar; then
+    captura 70-actualizar-abierto
+    if esperar_texto 'Ya tienes la última versión' 30; then
+      bien "con la versión más nueva instalada, «Actualizar» dice que ya está al día"
+      captura 71-actualizar-al-dia
+      nota "el panel dice: $(textos_de "$ESPERA_UI" 420)"
+      tiene "$ESPERA_UI" 'Actualizar LUZLINIS' && bien "el panel lleva su título" || fallo "el panel no lleva el título «Actualizar LUZLINIS»"
+      if tiene "$ESPERA_UI" 'Buscar otra vez'; then
+        tecla KEYCODE_DPAD_CENTER 1
+        if esperar_texto 'Ya tienes la última versión' 30; then
+          sleep 2
+          n=$(cuenta_registro 'comprobando:' "$marca")
+          if [ "${n:-0}" -ge 2 ]; then bien "«Buscar otra vez» vuelve a comprobar ($n comprobaciones en el registro de la app)"; else fallo "«Buscar otra vez» no volvió a comprobar (comprobaciones en el registro: ${n:-0})"; fi
+        else
+          fallo "tras «Buscar otra vez» el panel no volvió a decir que está al día: $(textos_de "$ESPERA_UI" 300)"
+        fi
+      else
+        fallo "en «al día» falta el botón «Buscar otra vez»: $(textos_de "$ESPERA_UI" 300)"
+      fi
+    else
+      fallo "«Actualizar» no llegó a decir que ya está al día: $(textos_de "$ESPERA_UI" 400)"
+      captura 71-actualizar-fallo
+    fi
+    volver_a_principal || true
+  else
+    fallo "no se llegó con el mando a la tarjeta «Actualizar»: ${FOCO_TEXTO:-sin foco} · $(cima)"
+    captura 70-actualizar-sin-tarjeta
+  fi
+  grep 'LuzActualizar' "$OUT/registro.txt" | tail -n 8 | cut -c1-240 | while IFS= read -r l; do nota "   $l"; done
+
+  nota "-- B) con una versión vieja instalada: encuentra la publicada y se instala encima desde la propia app --"
+  adb uninstall "$PKG" > /dev/null 2>&1
+  res=$(adb install "$VIEJA" 2>&1 | tr -d '\r' | tail -n 1)
+  VER_ANTES=$(version_instalada)
+  nota "instalada la versión «vieja» (número de versión 1): $res · versionName=$VER_ANTES"
+  marca=$(marca_registro)
+  if abrir_actualizar && esperar_texto 'Hay una versión nueva' 40; then
+    captura 72-actualizar-hay-nueva
+    bien "con la versión vieja instalada, «Actualizar» encuentra una versión más nueva en GitHub"
+    nota "el panel dice: $(textos_de "$ESPERA_UI" 600)"
+    anunciada=$(echo "$ESPERA_UI" | grep -oE 'Hay una versión nueva: [0-9]+\.[0-9]+\.[0-9]+' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+    nota "el panel anuncia la versión ${anunciada:-?}; en el emulador está la ${VER_ANTES:-?}"
+    if tiene "$ESPERA_UI" "tienes la $VER_ANTES)"; then bien "dice cuál es la versión instalada ($VER_ANTES)"; else fallo "no dice la versión instalada «$VER_ANTES»: $(textos_de "$ESPERA_UI" 300)"; fi
+
+    # Sin el permiso de Android «Instalar apps desconocidas», el apartado tiene que guiar para darlo.
+    if tiene "$ESPERA_UI" 'Dar permiso'; then
+      bien "sin el permiso de Android para instalar apps, el apartado enseña «1 · Dar permiso»"
+      nota "permiso «instalar apps desconocidas» ahora: $(adb shell appops get "$PKG" REQUEST_INSTALL_PACKAGES 2>&1 | tr -d '\r' | head -n 1)"
+      if hay_pantalla -a android.settings.MANAGE_UNKNOWN_APP_SOURCES -d "package:$PKG"; then info "este emulador tiene la pantalla de Ajustes para ese permiso"; else info "este emulador no tiene la pantalla de Ajustes para ese permiso: el botón tiene que avisar de dónde buscarlo"; fi
+      foco_actual
+      if tiene "$FOCO_ACTUAL" 'Dar permiso'; then bien "el foco empieza en «1 · Dar permiso»"; else fallo "el foco no empieza en «1 · Dar permiso»: ${FOCO_TEXTO:-ninguno}"; fi
+      tecla KEYCODE_DPAD_CENTER 4
+      nota "tras pulsar «1 · Dar permiso»: $(cima)"
+      captura 73-actualizar-dar-permiso
+      SALIO=0
+      en_launcher || SALIO=1
+      nota "lo que se ve ahora: $(textos_de "$(ui)" 420)"
+      # Se da el permiso como lo haría la persona en Ajustes y se vuelve a la app.
+      adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow 2>&1 | tr -d '\r' | head -n 2
+      nota "permiso «instalar apps desconocidas» tras darlo: $(adb shell appops get "$PKG" REQUEST_INSTALL_PACKAGES 2>&1 | tr -d '\r' | head -n 1)"
+      atras_hasta_launcher || info "no se volvió con Atrás al launcher: $(cima)"
+      sleep 2
+      v=$(ui)
+      if tiene "$v" 'Instalar ahora' && ! tiene "$v" 'Dar permiso'; then
+        bien "al volver, el panel ya sabe que hay permiso y enseña «Instalar ahora»"
+      elif [ "$SALIO" = 1 ]; then
+        fallo "tras dar el permiso y volver de Ajustes, el panel no se actualizó: $(textos_de "$v" 400)"
+        abrir_actualizar && esperar_texto 'Instalar ahora' 40
+      else
+        info "no se salió de la app, así que el panel no tenía por qué refrescarse; se abre de nuevo para seguir"
+        abrir_actualizar && esperar_texto 'Instalar ahora' 40
+      fi
+    else
+      info "el emulador ya dejaba instalar apps a LUZLINIS: $(adb shell appops get "$PKG" REQUEST_INSTALL_PACKAGES 2>&1 | tr -d '\r' | head -n 1)"
+    fi
+
+    # «Instalar ahora»: Android enseña su ventana para confirmar; se pulsa Instalar/Actualizar como lo haría la persona.
+    marca=$(marca_registro)
+    foco_actual
+    tiene "$FOCO_ACTUAL" 'Cerrar' && tecla KEYCODE_DPAD_LEFT 1 && foco_actual
+    if tiene "$FOCO_ACTUAL" 'Instalar ahora'; then
+      bien "el foco está en «Instalar ahora»"
+    else
+      nota "AVISO el foco no está en «Instalar ahora»: ${FOCO_TEXTO:-ninguno}"
+    fi
+    tecla KEYCODE_DPAD_CENTER 3
+    captura 74-actualizar-instalando
+    nota "primer plano tras «Instalar ahora»: $(cima)"
+    inicio=$(date +%s)
+    ultimo=0
+    ultimo_boton=""
+    pulsos=0
+    alterna=0
+    while [ $(($(date +%s) - inicio)) -lt 150 ]; do
+      nueva=$(version_instalada)
+      if [ -n "$nueva" ] && [ "$nueva" != "$VER_ANTES" ]; then break; fi
+      v=$(ui)
+      b=$(boton_instalador)
+      if [ -n "$b" ]; then
+        read -r bx by bfoco bpaq betiq <<< "$b"
+        ahora=$(date +%s)
+        if [ $((ahora - ultimo)) -ge 8 ]; then
+          if [ "$betiq" = "$ultimo_boton" ]; then alterna=$((1 - alterna)); else alterna=0; fi
+          [ "$pulsos" -eq 0 ] && captura 75-instalador-de-android
+          if [ "$bfoco" = si ] && [ "$alterna" = 0 ]; then
+            adb shell input keyevent KEYCODE_DPAD_CENTER
+            metodo="OK del mando (tenía el foco)"
+          else
+            adb shell input tap "$bx" "$by"
+            metodo="un toque en pantalla"
+          fi
+          pulsos=$((pulsos + 1))
+          ultimo=$ahora
+          ultimo_boton="$betiq"
+          nota "   instalador de Android ($bpaq): pulsado «$betiq» con $metodo"
+        fi
+      fi
+      sleep 3
+    done
+    nueva=$(version_instalada)
+    captura 76-instalador-final
+    nota "tras el instalador: primer plano $(cima) · $(textos_de "$(ui)" 300)"
+    tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzActualizar' | cut -c1-240 | while IFS= read -r l; do nota "   $l"; done
+    if [ "$pulsos" -eq 0 ]; then
+      fallo "no apareció ningún botón de Instalar/Actualizar de Android que pulsar (revisar 75/76 y los textos de arriba)"
+    fi
+    if [ -n "${anunciada:-}" ] && [ "$nueva" = "$anunciada" ]; then
+      bien "la app se actualizó desde sí misma, sin desinstalar: de $VER_ANTES a $nueva (la que anunciaba el panel)"
+    else
+      fallo "tras instalar desde el panel, la versión es «${nueva:-?}» y se esperaba la «${anunciada:-?}» (antes: $VER_ANTES; botones pulsados en el instalador: $pulsos)"
+    fi
+    if reiniciar; then bien "la app actualizada arranca y se queda delante"; else fallo "la app actualizada no arrancó: $(cima)"; fi
+    captura 77-actualizada-arranca
+    nota "la app actualizada dice (registro): $(grep -c 'LuzActualizar' "$OUT/registro.txt") líneas de «Actualizar» en total"
+  else
+    fallo "con la versión vieja instalada, «Actualizar» no llegó a decir que hay una versión nueva: ${FOCO_TEXTO:-sin foco} · $(textos_de "${ESPERA_UI:-}" 500)"
+    captura 72-actualizar-fallo
+    grep 'LuzActualizar' "$OUT/registro.txt" | tail -n 10 | cut -c1-240 | while IFS= read -r l; do nota "   $l"; done
+  fi
+fi
 
 nota "== Estado final =="
 kill "$LOGPID" 2> /dev/null

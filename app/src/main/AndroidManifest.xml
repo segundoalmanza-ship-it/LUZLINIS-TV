@@ -14,6 +14,10 @@
     <!-- Solo para enseñar el aviso de Android «¿Desinstalar esta app?». Nada se borra sin que la persona acepte. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- Apartado «Actualizar»: poder instalar la versión nueva de LUZLINIS encima de la actual. Android pide un permiso
+         de una sola vez («Instalar apps desconocidas») y la confirmación de cada instalación. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <!-- Solo para elegir una foto de fondo de la TV o de un USB. Se pide al pulsar «Fotos de la TV o USB»; las fotos no salen de la TV. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission
@@ -77,6 +81,11 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:exported="false"
             android:theme="@style/Theme.Luzlinis.Player" />
+
+        <!-- Recibe de Android el resultado de «Actualizar» (si hay que confirmar la instalación, si salió bien o mal). Solo lo avisa el sistema. -->
+        <receiver
+            android:name=".ResultadoInstalacion"
+            android:exported="false" />
 
         <!-- «Mantener inicio»: opcional, solo funciona si lo activas en Accesibilidad. -->
         <service

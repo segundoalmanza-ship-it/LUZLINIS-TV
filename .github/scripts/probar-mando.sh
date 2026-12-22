@@ -58,7 +58,7 @@ foco_actual() {
 
 # Lleva el foco a una tarjeta de la última fila por su texto: abajo del todo y luego a la derecha.
 ir_a_tarjeta() {
-  local objetivo="$1" i anterior
+  local objetivo="$1" i fila dir anterior
   foco_actual || return 1
   tiene "$FOCO_ACTUAL" "$objetivo" && return 0
   for i in $(seq 1 14); do
@@ -67,12 +67,21 @@ ir_a_tarjeta() {
     foco_actual || return 1
     [ "$FOCO_TEXTO" = "$anterior" ] && break
   done
-  for i in $(seq 1 12); do
+  # En la última fila: a la derecha hasta el final y vuelta a la izquierda. Si la tarjeta no está en esa fila
+  # (con más tarjetas, la última fila puede quedarse con una sola), se sube una fila y se repite (hasta 3 filas).
+  for fila in 1 2 3; do
+    for dir in KEYCODE_DPAD_RIGHT KEYCODE_DPAD_LEFT; do
+      for i in $(seq 1 12); do
+        tiene "$FOCO_ACTUAL" "$objetivo" && return 0
+        anterior="$FOCO_TEXTO"
+        tecla "$dir" 0.6
+        foco_actual || return 1
+        [ "$FOCO_TEXTO" = "$anterior" ] && break
+      done
+    done
     tiene "$FOCO_ACTUAL" "$objetivo" && return 0
-    anterior="$FOCO_TEXTO"
-    tecla KEYCODE_DPAD_RIGHT 0.6
+    tecla KEYCODE_DPAD_UP 0.6
     foco_actual || return 1
-    [ "$FOCO_TEXTO" = "$anterior" ] && break
   done
   tiene "$FOCO_ACTUAL" "$objetivo"
 }

@@ -5,6 +5,7 @@ name: Probar en emulador
 # la reproducción de canales, «Mis apps», el apartado «Activar» y el servicio «Mantener inicio».
 # Al final prueba el mando a fondo: teclas mantenidas, el foco al cambiar favoritas u ocultas, la pantalla
 # «Probar mando» y cientos de pulsaciones aleatorias con semilla fija (el detalle queda en fuzz.txt).
+# Y al final el apartado «Actualizar»: instala una versión vieja y la actualiza desde la propia app (necesita internet).
 #
 # Se lanza de dos maneras:
 #  - a mano: pestaña Actions → "Probar en emulador" → Run workflow;
@@ -67,6 +68,29 @@ jobs:
 
       - name: Preparar el APK
         run: cp app/build/outputs/apk/release/*.apk LUZLINIS-TV.apk
+
+      # Para probar «Actualizar»: la misma app con el número de versión forzado a 1 (vieja) y a un número enorme (nueva).
+      # La prueba instala la vieja y comprueba que el apartado encuentra la publicada en GitHub y se actualiza desde la propia app.
+      # Si esto falla, solo se salta esa parte de la prueba (y la prueba lo cuenta como fallo).
+      - name: Preparar versiones vieja y nueva para probar «Actualizar»
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          for version in "vieja:1" "nueva:2000000000"; do
+            nombre="${version%%:*}"
+            numero="${version##*:}"
+            for intento in 1 2 3; do
+              if GITHUB_RUN_NUMBER="$numero" ./gradlew assembleRelease --console=plain 2>&1 | tee "build-$nombre.log" | tail -n 3; then
+                cp app/build/outputs/apk/release/*.apk "LUZLINIS-TV-$nombre.apk"
+                break
+              fi
+              grep -qE 'Could not (GET|resolve|get resource)|status code (429|5[0-9][0-9])|Read timed out|Connection reset' "build-$nombre.log" || exit 1
+              echo "Falló una descarga (intento $intento de 3); espero y repito."
+              sleep $((intento * 60))
+            done
+          done
+          ls -l LUZLINIS-TV*.apk
 
       # Solo hace falta para recortar capturas; si la descarga falla (apt o pip), la prueba sigue sin recortes.
       - name: Preparar el visor de capturas
@@ -137,7 +161,7 @@ jobs:
           rm -f /tmp/resultados/logcat.txt /tmp/resultados/logcat-avisos.txt
           tail -n 1500 prueba-emulador/logcat-avisos.txt 2>/dev/null | cut -c1-300 > /tmp/resultados/logcat-avisos.txt || true
           for f in /tmp/emulador*.log; do [ -f "$f" ] && { echo "=== $f"; tail -n 250 "$f" | cut -c1-300; }; done > /tmp/resultados/emulador-salida.txt 2>/dev/null || true
-          grep -E 'LuzPlayer|LuzInicio|LuzMando|LuzHdmi|LuzGemini|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
+          grep -E 'LuzPlayer|LuzInicio|LuzMando|LuzHdmi|LuzGemini|LuzActualizar|AndroidRuntime|FATAL|ANR in|ExoPlayer|luzlinis' prueba-emulador/logcat.txt 2>/dev/null | tail -n 400 > /tmp/resultados/registro-luzlinis.txt || true
           cd /tmp/resultados
           git init -q -b claude/resultados-prueba
           git config user.name "github-actions[bot]"

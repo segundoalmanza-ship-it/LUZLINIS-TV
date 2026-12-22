@@ -36,9 +36,24 @@ Cada vez que se actualiza `main`, GitHub compila el APK y lo deja en **Releases*
 
    `github.com/segundoalmanza-ship-it/LUZLINIS-TV/releases/download/latest/LUZLINIS-TV.apk`
 
-3. Instala. Para actualizar, repite los pasos: se instala encima y se conservan el fondo, la ciudad, las favoritas y las apps ocultas.
+3. Instala. Aparecerá como **LUZLINIS** en tus aplicaciones.
 
-Aparecerá como **LUZLINIS** en tus aplicaciones.
+## Actualizarlo desde la propia app (tarjeta «Actualizar»)
+
+Una vez instalada una versión que ya trae el apartado, no hace falta volver a Downloader ni desinstalar nada:
+
+1. En la pantalla principal, baja hasta la última fila y abre la tarjeta **Actualizar** (junto a «Probar mando» y «Pantalla»). Al abrirla busca la última versión publicada en GitHub (la misma que se baja con Downloader).
+2. Si hay una más nueva, pulsa **Instalar ahora**. Android enseña su ventana para confirmar: elige **Instalar** o **Actualizar**. Se instala encima de la actual y se conservan el fondo, la ciudad, las favoritas y las apps ocultas.
+3. LUZLINIS se cierra al actualizarse: cuando Android termine, pulsa **Abrir** o entra otra vez en LUZLINIS.
+
+La primera vez Android pide un permiso de una sola vez, **«Instalar apps desconocidas»** para LUZLINIS: el propio apartado lo explica y el botón **1 · Dar permiso** abre esa pantalla de Ajustes (si tu TV no la tiene, dice dónde buscarlo).
+
+Cómo funciona y qué garantías tiene:
+
+- Solo se descarga de `github.com/segundoalmanza-ship-it/LUZLINIS-TV` (por HTTPS; se rechaza cualquier redirección a otro servidor). No mira nada por su cuenta: busca únicamente al abrir el apartado.
+- Antes de ofrecer la instalación comprueba que el archivo es LUZLINIS y que lleva la misma firma que la app instalada.
+- Nada se instala sin que lo confirmes en la ventana de Android.
+- La primera vez que lo uses hay que instalar con Downloader una versión que ya incluya el apartado; desde entonces, se actualiza desde la propia app.
 
 ## Dejar LUZLINIS como inicio (botón «Activar»)
 
@@ -79,10 +94,10 @@ La lista está en `app/src/main/assets/canales.json`. Cada canal lleva `id`, `no
 
 ## Datos y privacidad
 
-- Se usa internet para el tiempo, la lista de canales y los canales en directo. Nada de lo que ves en la TV ni la lista de tus apps sale de ella.
+- Se usa internet para el tiempo, la lista de canales, los canales en directo y, solo cuando abres «Actualizar», para buscar la última versión de LUZLINIS en GitHub. Nada de lo que ves en la TV ni la lista de tus apps sale de ella.
 - La ciudad, las favoritas, las apps ocultas y el fondo se guardan solo en la TV.
 - Si eliges una foto como fondo, se copia dentro de la app (reducida a lo que cabe en la pantalla) y no sale de la TV. Para ver las fotos de la TV o de un USB, Android te pide un permiso solo al pulsar «Fotos de la TV o USB»; «Buscar en archivos» no necesita ningún permiso. «Quitar mi foto» borra la copia.
-- LUZLINIS no descarga ni instala apps por su cuenta: abre la tienda de la TV y Android pide confirmación para instalar o desinstalar.
+- LUZLINIS no descarga ni instala apps de otros por su cuenta: abre la tienda de la TV y Android pide confirmación para instalar o desinstalar. Lo único que baja e instala es su propia actualización, solo desde su página de GitHub y solo si lo pides en «Actualizar» y lo confirmas en Android.
 - Datos del tiempo: [Open-Meteo.com](https://open-meteo.com/) (licencia CC BY 4.0).
 - Gemini es una marca de Google; esta app no está afiliada a Google ni a ninguna de las cadenas de televisión de la lista.
 
@@ -90,7 +105,7 @@ La lista está en `app/src/main/assets/canales.json`. Cada canal lleva `id`, `no
 
 - Kotlin + Jetpack Compose, y Media3 (ExoPlayer, de AndroidX) solo para el vídeo. Sin TV Material: menos peso y menos cosas que puedan romperse.
 - Se muestran las apps con categoría de TV y también las de móvil instaladas a mano.
-- El APK se firma con una clave de pruebas **pública** incluida en el repositorio (`app/luzlinis.keystore`). Sirve para instalar y actualizar en tu TV; no vale para Google Play.
+- El APK se firma con una clave de pruebas **pública** incluida en el repositorio (`app/luzlinis.keystore`). Sirve para instalar y actualizar en tu TV; no vale para Google Play. Al ser pública, la firma no demuestra por sí sola quién publicó el archivo: la confianza de «Actualizar» descansa en que se baja por HTTPS de tu repositorio de GitHub.
 
 ## Ideas para más adelante
 

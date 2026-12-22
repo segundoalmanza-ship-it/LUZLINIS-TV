@@ -92,7 +92,7 @@ internal class HomeAcciones(
     val quitarFoto: () -> Unit,
 )
 
-internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, BLOQUEO, MIS_APPS, MANDO, FONDO, GALERIA, PANTALLA }
+internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, BLOQUEO, MIS_APPS, MANDO, FONDO, GALERIA, PANTALLA, ACTUALIZAR }
 
 private const val HUECO = 14
 
@@ -519,6 +519,15 @@ internal fun HomeScreen(
                         onClick = { panel = Panel.PANTALLA },
                     )
                 }
+                item(key = "actualizar") {
+                    AccionTile(
+                        emoji = "🔄",
+                        texto = "Actualizar",
+                        entrada = rememberEntrada(resto.size + 9, intro),
+                        pulso = pulso,
+                        onClick = { panel = Panel.ACTUALIZAR },
+                    )
+                }
                 if (loaded && !hayApps) {
                     item(key = "vacio", span = { GridItemSpan(maxLineSpan) }) {
                         BasicText(
@@ -586,6 +595,10 @@ internal fun HomeScreen(
             Panel.PANTALLA -> PanelPantalla(
                 tamano = tamano,
                 alElegir = acciones.elegirTamano,
+                alCerrar = { panel = Panel.NINGUNO },
+            )
+            Panel.ACTUALIZAR -> PanelActualizar(
+                refresco = resumeTick,
                 alCerrar = { panel = Panel.NINGUNO },
             )
             Panel.NINGUNO -> Unit
