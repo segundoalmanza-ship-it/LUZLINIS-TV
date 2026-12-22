@@ -87,8 +87,8 @@ pulsar_y_mirar() {
   [ -z "$marca" ]
 }
 
-# Lleva el foco a una tarjeta de la última fila por su texto: abajo del todo y luego a un lado y a otro.
-ir_a_tarjeta() {
+# Primer intento de ir_a_tarjeta, a ciegas: abajo del todo y luego a un lado y a otro.
+ir_a_tarjeta_barrido() {
   local objetivo="$1" i fila dir r
   TRAZA_TARJETA=""
   foco_actual || return 1
@@ -115,6 +115,58 @@ ir_a_tarjeta() {
     pulsar_y_mirar KEYCODE_DPAD_UP > /dev/null || true
   done
   tiene "$FOCO_ACTUAL" "$objetivo"
+}
+
+# Los cuatro números de unos límites «[izq,arr][der,aba]» (los últimos de la línea): «izq arr der aba».
+numeros_de() {
+  echo "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tail -n 1 | tr -c '0-9\n' ' ' | tr -s ' '
+}
+
+# Segundo intento de ir_a_tarjeta: camina hacia la tarjeta mirando, tras cada tecla, dónde está respecto a lo que tiene el
+# foco. Hace falta cuando el barrido a ciegas se pierde: con el tamaño «Muy grande» la última fila empieza justo debajo de la
+# barra de arriba (ABAJO acaba en su primera tarjeta e IZQUIERDA salta al botón del tiempo, y de ahí no se vuelve a la fila).
+# Si la tarjeta no se ve en la pantalla todavía, baja. Si una tecla no mueve el foco, prueba con el otro eje.
+ir_a_tarjeta_mirando() {
+  local objetivo="$1" i r dir linea f_izq f_arr f_der f_aba t_izq t_arr t_der t_aba alto cxf cyf cxt cyt sin_mover=0 ultimo=""
+  TRAZA_TARJETA="$TRAZA_TARJETA ‖ mirando dónde está:"
+  foco_actual || return 1
+  for i in $(seq 1 40); do
+    tiene "$FOCO_ACTUAL" "$objetivo" && return 0
+    linea=$(echo "$VOLCADO" | grep '^CLICABLE' | grep -F -- "$objetivo" | head -n 1)
+    read -r f_izq f_arr f_der f_aba <<< "$(numeros_de "$FOCO_ACTUAL")"
+    read -r t_izq t_arr t_der t_aba <<< "$(numeros_de "$linea")"
+    dir=DOWN
+    if [ -n "$linea" ] && [ -n "${f_aba:-}" ] && [ -n "${t_aba:-}" ]; then
+      cxf=$(( (f_izq + f_der) / 2 )); cyf=$(( (f_arr + f_aba) / 2 ))
+      cxt=$(( (t_izq + t_der) / 2 )); cyt=$(( (t_arr + t_aba) / 2 ))
+      alto=$(( f_aba - f_arr )); [ "$alto" -lt 2 ] && alto=2
+      if [ $(( cyt - cyf )) -gt $(( alto / 2 )) ]; then dir=DOWN
+      elif [ $(( cyf - cyt )) -gt $(( alto / 2 )) ]; then dir=UP
+      elif [ "$cxt" -gt "$cxf" ]; then dir=RIGHT
+      else dir=LEFT; fi
+    fi
+    # Si la última tecla (del mismo sentido) no movió el foco, se prueba con el otro eje en vez de repetirla.
+    if [ "$sin_mover" -ge 1 ] && [ "$dir" = "$ultimo" ]; then
+      case "$dir" in
+        DOWN | UP) if [ "${cxt:-0}" -ge "${cxf:-0}" ]; then dir=RIGHT; else dir=LEFT; fi ;;
+        *) dir=DOWN ;;
+      esac
+    fi
+    pulsar_y_mirar "KEYCODE_DPAD_$dir" && r=0 || r=$?
+    [ "$r" = 2 ] && return 1
+    if [ "$r" = 1 ]; then sin_mover=$((sin_mover + 1)); else sin_mover=0; fi
+    ultimo="$dir"
+    [ "$sin_mover" -ge 4 ] && break
+  done
+  tiene "$FOCO_ACTUAL" "$objetivo"
+}
+
+# Lleva el foco a una tarjeta de la última fila por su texto: primero a ciegas (así se probó siempre) y, si se pierde,
+# mirando dónde está la tarjeta.
+ir_a_tarjeta() {
+  local objetivo="$1"
+  ir_a_tarjeta_barrido "$objetivo" && return 0
+  ir_a_tarjeta_mirando "$objetivo"
 }
 
 # Cuántas veces consta una marca en el registro de la app desde la línea $2.

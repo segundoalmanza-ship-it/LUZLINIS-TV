@@ -762,7 +762,7 @@ private fun TituloLuz(version: String) {
                     maxLines = 1,
                     style = TextStyle(
                         color = LuzColors.TextSecondary,
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         letterSpacing = 1.sp,
                     ),
