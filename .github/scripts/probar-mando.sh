@@ -56,16 +56,48 @@ foco_actual() {
   return 1
 }
 
-# Lleva el foco a una tarjeta de la última fila por su texto: abajo del todo y luego a la derecha.
+# Lo que hizo la última llamada a ir_a_tarjeta: cada tecla y dónde quedó el foco («=» si no se movió). Se enseña si falla.
+TRAZA_TARJETA=""
+
+# Nombre corto de lo enfocado: «🔄 / Actualizar» → «Actualizar»; «🎙️ / Gemini / Pulsa OK…» → «Gemini».
+nombre_corto() {
+  local t="${1#* / }"
+  echo "${t%% / *}"
+}
+
+# Pulsa una tecla y mira si el foco se movió. Si no se ve movimiento, espera un poco y mira otra vez: el emulador a veces
+# tarda en atender la tecla y un volcado hecho enseguida todavía enseña lo de antes.
+# Devuelve 0 si el foco se movió, 1 si no, 2 si el volcado no encuentra foco.
+pulsar_y_mirar() {
+  local cual="$1" anterior="${FOCO_TEXTO:-}" marca=""
+  tecla "$cual" 0.6
+  if ! foco_actual; then
+    TRAZA_TARJETA="$TRAZA_TARJETA ${cual#KEYCODE_DPAD_}→(sin foco);"
+    return 2
+  fi
+  if [ "$FOCO_TEXTO" = "$anterior" ]; then
+    sleep 1.5
+    if ! foco_actual; then
+      TRAZA_TARJETA="$TRAZA_TARJETA ${cual#KEYCODE_DPAD_}→(sin foco);"
+      return 2
+    fi
+    [ "$FOCO_TEXTO" = "$anterior" ] && marca="="
+  fi
+  TRAZA_TARJETA="$TRAZA_TARJETA ${cual#KEYCODE_DPAD_}→$(nombre_corto "$FOCO_TEXTO")$marca;"
+  [ -z "$marca" ]
+}
+
+# Lleva el foco a una tarjeta de la última fila por su texto: abajo del todo y luego a un lado y a otro.
 ir_a_tarjeta() {
-  local objetivo="$1" i fila dir anterior
+  local objetivo="$1" i fila dir r
+  TRAZA_TARJETA=""
   foco_actual || return 1
   tiene "$FOCO_ACTUAL" "$objetivo" && return 0
+  TRAZA_TARJETA="empieza en $(nombre_corto "$FOCO_TEXTO");"
   for i in $(seq 1 14); do
-    anterior="$FOCO_TEXTO"
-    tecla KEYCODE_DPAD_DOWN 0.6
-    foco_actual || return 1
-    [ "$FOCO_TEXTO" = "$anterior" ] && break
+    pulsar_y_mirar KEYCODE_DPAD_DOWN && r=0 || r=$?
+    [ "$r" = 2 ] && return 1
+    [ "$r" = 1 ] && break
   done
   # En la última fila: a la derecha hasta el final y vuelta a la izquierda. Si la tarjeta no está en esa fila
   # (con más tarjetas, la última fila puede quedarse con una sola), se sube una fila y se repite (hasta 3 filas).
@@ -73,15 +105,13 @@ ir_a_tarjeta() {
     for dir in KEYCODE_DPAD_RIGHT KEYCODE_DPAD_LEFT; do
       for i in $(seq 1 12); do
         tiene "$FOCO_ACTUAL" "$objetivo" && return 0
-        anterior="$FOCO_TEXTO"
-        tecla "$dir" 0.6
-        foco_actual || return 1
-        [ "$FOCO_TEXTO" = "$anterior" ] && break
+        pulsar_y_mirar "$dir" && r=0 || r=$?
+        [ "$r" = 2 ] && return 1
+        [ "$r" = 1 ] && break
       done
     done
     tiene "$FOCO_ACTUAL" "$objetivo" && return 0
-    tecla KEYCODE_DPAD_UP 0.6
-    foco_actual || return 1
+    pulsar_y_mirar KEYCODE_DPAD_UP > /dev/null || true
   done
   tiene "$FOCO_ACTUAL" "$objetivo"
 }

@@ -1571,7 +1571,7 @@ PY
 }
 
 prueba_4k() {
-  local etiqueta="$1" tam="$2" dens="$3" paisaje="$4" v c
+  local etiqueta="$1" tam="$2" dens="$3" paisaje="$4" v c intento llego
   nota "[$etiqueta] wm size $tam → $(adb shell wm size "$tam" 2>&1 | tr -d '\r' | head -n 3 | tr '\n' ' ')"
   adb shell wm density "$dens" > /dev/null 2>&1
   sleep 3
@@ -1603,7 +1603,21 @@ prueba_4k() {
   fi
   volver_a_principal || true
   # Tarjeta «Pantalla»: dice cuántos píxeles tiene la TV y deja cambiar el tamaño.
-  if ir_a_tarjeta "Pantalla"; then
+  # Si el mando no llega (el emulador a veces tarda en atender las teclas), se anota todo lo que pasó (AVISO, captura y las
+  # teclas pulsadas), se abre el launcher de nuevo y se repite una vez. Solo es un fallo si tampoco llega la segunda vez.
+  llego=0
+  for intento in 1 2; do
+    if ir_a_tarjeta "Pantalla"; then llego=1; break; fi
+    nota "AVISO [$etiqueta] el mando no llegó a la tarjeta «Pantalla» (intento $intento de 2): foco en «${FOCO_TEXTO:-sin foco}» ·$TRAZA_TARJETA"
+    captura "4k-$etiqueta-no-llega-$intento"
+    resumen_ui "$(ui)"
+    nota "[$etiqueta] ventana que recibe las teclas: $(adb shell dumpsys window 2> /dev/null | tr -d '\r' | grep -E 'mCurrentFocus|mFocusedApp' | head -n 2 | tr -s ' ' | tr '\n' ';') · arriba: $(cima)"
+    if [ "$intento" = 1 ]; then
+      reiniciar || true
+      sleep 4
+    fi
+  done
+  if [ "$llego" = 1 ]; then
     tecla KEYCODE_DPAD_CENTER 3
     captura_4k "4k-$etiqueta-panel-pantalla" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
     v=$(ui)
@@ -1618,7 +1632,7 @@ prueba_4k() {
     fi
     volver_a_principal || true
   else
-    fallo "[$etiqueta] no se llega a la tarjeta «Pantalla»: ${FOCO_TEXTO:-sin foco}"
+    fallo "[$etiqueta] no se llega a la tarjeta «Pantalla»: ${FOCO_TEXTO:-sin foco} ·$TRAZA_TARJETA"
   fi
   nota "[$etiqueta] memoria: $(adb shell dumpsys meminfo "$PKG" 2> /dev/null | tr -d '\r' | grep -E 'TOTAL PSS|Java Heap:|Native Heap:|Graphics:' | head -n 4 | tr -s ' ' | tr '\n' ';')"
 }
