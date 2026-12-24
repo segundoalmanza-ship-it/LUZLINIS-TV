@@ -402,11 +402,19 @@ internal fun PanelActivar(
 ) {
     val contexto = LocalContext.current
     var toques by remember { mutableIntStateOf(0) }
+    var nota by remember { mutableStateOf("") }
+    val ayuda = Ayudante.estado
     val porDefecto = remember(refresco, toques) { Activacion.esInicioPredeterminado(contexto) }
-    val servicio = remember(refresco, toques) { Activacion.servicioActivado(contexto) }
-    // Se probó a encender «Mantener inicio» y sigue apagado: casi seguro lo bloquea Android (ajustes restringidos).
-    val fallido = remember(refresco, toques) { Activacion.encendidoFallido(contexto) }
+    // Se vuelve a mirar al regresar de Ajustes o de la ventana de Android (refresco) y cuando cambia la instalación (ayuda.fase).
+    val instalado = remember(refresco, toques, ayuda.fase) { Ayudante.instalado(contexto) }
+    val servicio = remember(refresco, toques, ayuda.fase) { Activacion.servicioActivado(contexto) }
+    val puedeInstalar = remember(refresco, toques, ayuda.fase) { Actualizador.puedeInstalar(contexto) }
+    // Se probó a encender «Mantener inicio» y sigue apagado: puede que Android lo bloquee (ajustes restringidos).
+    val fallido = remember(refresco, toques, ayuda.fase) { Activacion.encendidoFallido(contexto) }
     val primero = remember { FocusRequester() }
+
+    // Al abrir el apartado se olvidan avisos viejos de la instalación del ayudante.
+    LaunchedEffect(Unit) { Ayudante.alAbrirPanel(contexto) }
     // Al volver de Accesibilidad con el servicio apagado, el foco pasa solo a la ayuda.
     LaunchedEffect(fallido) {
         if (fallido) {
@@ -415,26 +423,72 @@ internal fun PanelActivar(
         }
     }
 
+    // El siguiente paso, en un solo botón (así el foco no se pierde al cambiar de paso).
+    val paso = when {
+        servicio -> PasoActivar("Ver en Accesibilidad") { acciones.abrirAccesibilidad(); toques++ }
+        instalado -> PasoActivar("2 · Activar «Mantener inicio»") { acciones.abrirAccesibilidad(); toques++ }
+        ayuda.fase == FaseAyudante.INSTALANDO -> PasoActivar("Reintentar la instalación") { Ayudante.instalar(contexto, forzar = true) }
+        !puedeInstalar -> PasoActivar("1 · Dar permiso para instalar") {
+            nota = if (Actualizador.abrirPermiso(contexto)) {
+                "Busca «LUZLINIS» en la lista, pulsa OK para permitirlo y vuelve atrás."
+            } else {
+                "Esta TV no abre esa pantalla desde aquí. Ve a Ajustes, Preferencias del dispositivo, " +
+                    "Seguridad y restricciones, Orígenes desconocidos, y activa LUZLINIS."
+            }
+            toques++
+        }
+        else -> PasoActivar("1 · Instalar el ayudante") { Ayudante.instalar(contexto) }
+    }
+
     PanelBase(titulo = "Dejar LUZLINIS como inicio", alAtras = alCerrar) {
         // Dentro del panel: así el botón ya existe cuando se pide el foco.
         FocoInicial(primero)
         Estado("Android abre LUZLINIS al pulsar Inicio", porDefecto)
-        Spacer(Modifier.height(6.dp))
-        Estado("Servicio «Mantener inicio» (Accesibilidad)", servicio)
-        if (fallido) {
-            Spacer(Modifier.height(6.dp))
-            AvisoBloqueo()
+        Spacer(Modifier.height(4.dp))
+        Estado("Ayudante «Mantener inicio» instalado", instalado)
+        Spacer(Modifier.height(4.dp))
+        Estado("Ayudante encendido en Accesibilidad", servicio)
+        Spacer(Modifier.height(12.dp))
+
+        // Un solo hueco para el aviso del momento: así el panel no crece (no se puede desplazar) y todo cabe en pantalla.
+        when {
+            ayuda.fase == FaseAyudante.ERROR && ayuda.mensaje.isNotEmpty() -> AvisoAmbar(ayuda.mensaje)
+            ayuda.fase == FaseAyudante.INSTALANDO && !instalado ->
+                TextoActivar(
+                    "Instalando el ayudante… Cuando Android pregunte, elige «Instalar». " +
+                        "Si no sale ninguna ventana, pulsa «Reintentar la instalación».",
+                )
+            fallido -> {
+                AvisoAmbar("Sigue apagado. Si se apagó solo, es el bloqueo de Android")
+                Spacer(Modifier.height(4.dp))
+                TextoActivar("Pulsa «Se apaga solo: ver pasos».")
+            }
+            nota.isNotEmpty() && !puedeInstalar && !instalado -> TextoActivar(nota)
+            servicio ->
+                TextoActivar(
+                    "Listo: cuando la TV abra su inicio de fábrica, el ayudante vuelve a abrir LUZLINIS. " +
+                        "Solo vigila qué pantalla se abre: no lee ni guarda nada de lo que ves.",
+                )
+            instalado ->
+                TextoActivar(
+                    "Ayudante instalado. Ahora pulsa «2 · Activar «Mantener inicio»», entra en «Mantener LUZLINIS como inicio» " +
+                        "y pulsa OK en «Habilitar».",
+                )
+            !puedeInstalar ->
+                TextoActivar(
+                    "Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de fábrica, Android necesita " +
+                        "tu permiso (una sola vez) para que LUZLINIS instale el ayudante: pulsa «1 · Dar permiso para instalar».",
+                )
+            else ->
+                TextoActivar(
+                    "Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de fábrica, pulsa " +
+                        "«1 · Instalar el ayudante»: es una app diminuta que va dentro de LUZLINIS y Android te pedirá confirmar.",
+                )
         }
         Spacer(Modifier.height(14.dp))
-        BasicText(
-            text = "Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de fábrica al pulsar Inicio, activa también «Mantener inicio»: " +
-                "solo vigila qué pantalla se abre para volver a LUZLINIS; no lee ni guarda nada de lo que ves.",
-            style = TextStyle(color = LuzColors.TextSecondary, fontSize = 14.sp),
-        )
-        Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BotonLuz("Elegir LUZLINIS como inicio", { acciones.pedirRolInicio(); toques++ }, peticion = if (fallido) null else primero)
-            BotonLuz("Activar «Mantener inicio»", { acciones.abrirAccesibilidad() })
+            BotonLuz(paso.texto, paso.accion, peticion = if (fallido) null else primero)
+            BotonLuz("Elegir LUZLINIS como inicio", { acciones.pedirRolInicio(); toques++ })
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -442,16 +496,13 @@ internal fun PanelActivar(
             BotonLuz("Se apaga solo: ver pasos", alAyuda, compacto = true, peticion = if (fallido) primero else null)
             BotonLuz("Cerrar", alCerrar, compacto = true)
         }
-        Spacer(Modifier.height(12.dp))
-        BasicText(
-            text = "Si el interruptor de «Mantener inicio» se apaga solo, es el bloqueo de Android a las apps instaladas a mano («ajustes restringidos»): " +
-                "pulsa «Se apaga solo: ver pasos».",
-            style = TextStyle(color = LuzColors.TextSecondary, fontSize = 12.sp),
-        )
     }
 }
 
-/** Ayuda para cuando el interruptor de «Mantener inicio» se apaga solo: los «ajustes restringidos» de Android 13 o posterior. */
+/**
+ * Ayuda para cuando el interruptor de «Mantener inicio» se apaga solo: los «ajustes restringidos» de Android 13 o posterior.
+ * El ayudante se instala sin esa marca, así que normalmente no hace falta; esto es el plan B si la TV se la pone igualmente.
+ */
 @Composable
 internal fun PanelBloqueo(
     refresco: Int,
@@ -460,32 +511,40 @@ internal fun PanelBloqueo(
 ) {
     val contexto = LocalContext.current
     var toques by remember { mutableIntStateOf(0) }
+    val instalado = remember(refresco, toques) { Ayudante.instalado(contexto) }
     val servicio = remember(refresco, toques) { Activacion.servicioActivado(contexto) }
     val primero = remember { FocusRequester() }
 
     PanelBase(titulo = "Si el interruptor se apaga solo", alAtras = alCerrar) {
         FocoInicial(primero)
-        Estado("Servicio «Mantener inicio» (Accesibilidad)", servicio)
+        Estado("Ayudante «Mantener inicio» instalado", instalado)
+        Spacer(Modifier.height(4.dp))
+        Estado("Ayudante encendido en Accesibilidad", servicio)
         Spacer(Modifier.height(12.dp))
         BasicText(
-            text = "Android bloquea los interruptores de Accesibilidad de las apps que no vienen de la tienda («ajustes restringidos»). " +
-                "Se quita una sola vez:",
+            text = if (instalado) {
+                "Android bloquea a veces los interruptores de Accesibilidad de apps instaladas a mano («ajustes restringidos»). " +
+                    "Si el del ayudante se apaga solo, se quita una sola vez:"
+            } else {
+                "Primero hay que instalar el ayudante: vuelve atrás y pulsa «1 · Instalar el ayudante». Después, si su interruptor " +
+                    "de Accesibilidad se apaga solo (bloqueo de «ajustes restringidos» de Android), se quita una sola vez:"
+            },
             style = TextStyle(color = LuzColors.TextSecondary, fontSize = 14.sp),
         )
         Spacer(Modifier.height(8.dp))
         Paso("1", "Pulsa «1 · Accesibilidad», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». Saldrá un aviso: acéptalo.")
-        Paso("2", "Pulsa «2 · Ajustes de LUZLINIS» y, si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo.")
-        Paso("3", "Vuelve a pulsar «1 · Accesibilidad» y pulsa OK en «Habilitar»: ahora se queda encendido.")
+        Paso("2", "Si se apaga, pulsa «2 · Ajustes del ayudante» y, si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo.")
+        Paso("3", "Vuelve a pulsar «1 · Accesibilidad» y OK en «Habilitar»: ahora se queda encendido.")
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             BotonLuz("1 · Accesibilidad", { acciones.abrirAccesibilidad(); toques++ }, peticion = primero)
-            BotonLuz("2 · Ajustes de LUZLINIS", { acciones.abrirAjustesApp(); toques++ })
+            BotonLuz("2 · Ajustes del ayudante", { acciones.abrirAjustesAyudante(); toques++ })
             BotonLuz("Volver", alCerrar, compacto = true)
         }
         Spacer(Modifier.height(10.dp))
         BasicText(
             text = "Muchas TV no traen «Permitir ajustes restringidos». Entonces hay que darlo una sola vez por ADB (desde un ordenador o con una app de ADB): " +
-                "adb shell appops set com.luzlinis.tv ACCESS_RESTRICTED_SETTINGS allow",
+                "adb shell appops set com.luzlinis.tv.inicio ACCESS_RESTRICTED_SETTINGS allow",
             style = TextStyle(color = LuzColors.TextSecondary, fontSize = 12.sp),
         )
     }
@@ -507,22 +566,36 @@ private fun Paso(numero: String, texto: String) {
     }
 }
 
-/** Aviso naranja: se probó a encender «Mantener inicio» y sigue apagado. */
+/** Aviso naranja con un punto ámbar (algo no salió como se esperaba). */
 @Composable
-private fun AvisoBloqueo() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun AvisoAmbar(texto: String) {
+    Row(verticalAlignment = Alignment.Top) {
         Box(
             modifier = Modifier
+                .padding(top = 5.dp)
                 .size(12.dp)
                 .clip(RoundedCornerShape(50))
                 .background(Color(0xFFFFB020)),
         )
         Spacer(Modifier.width(10.dp))
         BasicText(
-            text = "Sigue apagado. Si se apagó solo, es el bloqueo de Android",
-            style = TextStyle(color = LuzColors.TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Medium),
+            text = texto,
+            modifier = Modifier.weight(1f),
+            style = TextStyle(color = LuzColors.TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium),
         )
     }
+}
+
+/** El botón del siguiente paso del apartado «Activar»: su texto y lo que hace. */
+private class PasoActivar(val texto: String, val accion: () -> Unit)
+
+/** El texto explicativo del apartado «Activar». */
+@Composable
+private fun TextoActivar(texto: String) {
+    BasicText(
+        text = texto,
+        style = TextStyle(color = LuzColors.TextSecondary, fontSize = 14.sp),
+    )
 }
 
 @Composable

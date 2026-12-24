@@ -9,7 +9,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.speech.RecognizerIntent
 import android.util.Log
 import android.view.KeyEvent
 import android.widget.Toast
@@ -50,9 +49,9 @@ class MainActivity : ComponentActivity() {
     private var resumeTick by mutableIntStateOf(0)
     private var inicioFijo by mutableStateOf(false)
     private var ventanaConFoco by mutableStateOf(true)
-    // Para el botón de Gemini: el último mando que pulsó una tecla y si, tras abrir el asistente, esta pantalla cedió el foco.
+    // Para el botón de Gemini: el último mando que pulsó una tecla y si, tras lanzar el asistente, esta pantalla cedió el foco.
     private var ultimoMando = -1
-    private var asistenteVisible = false
+    private val focoVentana = SeguimientoFoco()
 
     private var ciudad by mutableStateOf(Ciudades.predeterminada())
     private var tiempo by mutableStateOf<Tiempo?>(null)
@@ -87,7 +86,7 @@ class MainActivity : ComponentActivity() {
             actualizarTiempo = { lifecycleScope.launch { cargarTiempo(forzar = true) } },
             pedirRolInicio = { pedirRolInicio() },
             abrirAccesibilidad = { abrirAccesibilidad() },
-            abrirAjustesApp = { abrirAjustesDeLaApp() },
+            abrirAjustesAyudante = { abrirAjustesDelAyudante() },
             abrirInicioOriginal = { abrirInicioOriginal() },
             abrirTienda = { abrirTienda() },
             abrirDownloader = { abrirDownloader() },
@@ -203,8 +202,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Si llegamos aquí, el último intento de «Mantener inicio» funcionó.
-        Activacion.alReanudarLauncher(this)
         inicioFijo = Activacion.inicioFijo(this)
         permisoFotos = tienePermisoFotos()
         resumeTick++
@@ -214,12 +211,7 @@ class MainActivity : ComponentActivity() {
         super.onWindowFocusChanged(hasFocus)
         // Cuando un panel, otra app o el aviso del sistema están delante, el inicio no debe tocar el foco.
         ventanaConFoco = hasFocus
-        if (!hasFocus) asistenteVisible = true
-    }
-
-    override fun onPause() {
-        super.onPause()
-        asistenteVisible = true
+        focoVentana.cambio(hasFocus)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -333,51 +325,12 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Abre el asistente de voz de la TV (Gemini o el Asistente de Google). Se prueban varias formas, de la
-     * más a la menos directa. Si ninguna responde, o si responde pero no se ve nada, sale un aviso que dice
-     * qué hacer: el botón nunca se queda sin avisar.
+     * Abre el asistente de voz de la TV (Gemini o el Asistente de Google). Se prueban varias formas, de la más a la menos
+     * directa, y tras cada una se comprueba que de verdad se vio algo. Si ninguna funciona, sale un aviso en pantalla
+     * (ver [Asistente]): el botón nunca se queda sin avisar.
      */
     private fun abrirGemini() {
-        val pm = packageManager
-        val directo = pm.getLeanbackLaunchIntentForPackage(GEMINI) ?: pm.getLaunchIntentForPackage(GEMINI)
-        // El asistente de la TV necesita saber desde qué mando se pidió para oír el micrófono de ese mando.
-        val asistente = Intent(Intent.ACTION_ASSIST)
-        if (Build.VERSION.SDK_INT >= 24 && ultimoMando >= 0) asistente.putExtra(Intent.EXTRA_ASSIST_INPUT_DEVICE_ID, ultimoMando)
-        val candidatos = listOfNotNull(
-            directo?.let { "app Gemini" to it },
-            "asistente" to asistente,
-            "asistente de voz" to Intent("android.intent.action.VOICE_ASSIST"),
-            "búsqueda por voz" to Intent(RecognizerIntent.ACTION_WEB_SEARCH),
-            "órdenes de voz" to Intent(Intent.ACTION_VOICE_COMMAND),
-        )
-        asistenteVisible = false
-        for ((nombre, intento) in candidatos) {
-            try {
-                startActivity(intento.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                Log.i(TAG_GEMINI, "se abrió: $nombre (mando=$ultimoMando)")
-                avisarSiNoSeVe()
-                return
-            } catch (e: Exception) {
-                Log.i(TAG_GEMINI, "no se pudo abrir: $nombre (${e.javaClass.simpleName})")
-            }
-        }
-        Log.w(TAG_GEMINI, "ningún asistente respondió")
-        Toast.makeText(this, "Esta TV no abre el asistente desde aquí. Pulsa el botón del micrófono de tu mando y habla.", Toast.LENGTH_LONG).show()
-    }
-
-    /** Si tras lanzar el asistente esta pantalla sigue con el foco, no se ha visto nada: se da la pista del mando. */
-    private fun avisarSiNoSeVe() {
-        lifecycleScope.launch {
-            delay(2200)
-            if (!asistenteVisible) {
-                Log.w(TAG_GEMINI, "se lanzó el asistente pero no se ve nada")
-                Toast.makeText(
-                    this@MainActivity,
-                    "Si no oyes al asistente, pulsa el botón del micrófono de tu mando y habla.",
-                    Toast.LENGTH_LONG,
-                ).show()
-            }
-        }
+        lifecycleScope.launch { Asistente.abrir(this@MainActivity, focoVentana, ultimoMando) }
     }
 
     // Guarda qué mando se está usando: el asistente de la TV lo necesita para saber de qué micrófono oír.
@@ -399,6 +352,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun abrirAccesibilidad() {
+        // Sin el ayudante no hay nada que encender en Accesibilidad: primero se instala.
+        if (!Ayudante.instalado(this)) {
+            toast("Primero instala el ayudante: pulsa «1 · Instalar el ayudante» en «Activar»")
+            return
+        }
         if (Activacion.abrirAjustesAccesibilidad(this)) {
             Toast.makeText(
                 this,
@@ -410,15 +368,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun abrirAjustesDeLaApp() {
-        if (Activacion.abrirAjustesDeLaApp(this)) {
+    private fun abrirAjustesDelAyudante() {
+        if (Ayudante.abrirAjustes(this)) {
             Toast.makeText(
                 this,
                 "Si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo. Si tu TV no lo trae, mira la nota de abajo en la ayuda.",
                 Toast.LENGTH_LONG,
             ).show()
         } else {
-            toast("No se pudo abrir los ajustes de LUZLINIS")
+            toast("Primero instala el ayudante: pulsa «1 · Instalar el ayudante» en «Activar»")
         }
     }
 
@@ -533,8 +491,6 @@ class MainActivity : ComponentActivity() {
         const val KEY_FONDO = "fondo"
         const val KEY_OSCURECIDO = "oscurecido"
         const val KEY_CIUDAD = "ciudad"
-        const val GEMINI = "com.google.android.apps.bard"
-        const val TAG_GEMINI = "LuzGemini"
         const val EXTRA_HDMI_PRUEBA = "hdmi_prueba"
     }
 }

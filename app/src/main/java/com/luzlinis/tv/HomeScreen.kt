@@ -79,7 +79,7 @@ internal class HomeAcciones(
     val actualizarTiempo: () -> Unit,
     val pedirRolInicio: () -> Unit,
     val abrirAccesibilidad: () -> Unit,
-    val abrirAjustesApp: () -> Unit,
+    val abrirAjustesAyudante: () -> Unit,
     val abrirInicioOriginal: () -> Unit,
     val abrirTienda: () -> Unit,
     val abrirDownloader: () -> Unit,
@@ -95,7 +95,7 @@ internal class HomeAcciones(
     val quitarFoto: () -> Unit,
 )
 
-internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, BLOQUEO, MIS_APPS, MANDO, FONDO, GALERIA, PANTALLA, ACTUALIZAR }
+internal enum class Panel { NINGUNO, TIEMPO, ACTIVAR, BLOQUEO, MIS_APPS, MANDO, FONDO, GALERIA, SUIZA, PANTALLA, ACTUALIZAR }
 
 private const val HUECO = 14
 
@@ -587,7 +587,14 @@ internal fun HomeScreen(
                         acciones.pedirPermisoFotos()
                     }
                 },
+                alSuiza = { panel = Panel.SUIZA },
                 alCerrar = { panel = Panel.NINGUNO },
+            )
+            Panel.SUIZA -> PanelSuiza(
+                fondo = fondo,
+                oscurecido = oscurecido,
+                acciones = acciones,
+                alVolver = { panel = Panel.FONDO },
             )
             Panel.GALERIA -> PanelGaleria(
                 alElegir = { uri ->
@@ -606,6 +613,19 @@ internal fun HomeScreen(
                 alCerrar = { panel = Panel.NINGUNO },
             )
             Panel.NINGUNO -> Unit
+        }
+
+        // El botón de Gemini no consiguió abrir ningún asistente: se dice qué hacer y qué se probó.
+        val avisoAsistente = Asistente.aviso
+        if (avisoAsistente != null) {
+            PanelAsistente(
+                lineas = avisoAsistente.lineas,
+                alReintentar = {
+                    Asistente.cerrarAviso()
+                    acciones.abrirGemini()
+                },
+                alCerrar = { Asistente.cerrarAviso() },
+            )
         }
 
         val elegida = appElegida

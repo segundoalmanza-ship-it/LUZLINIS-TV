@@ -41,6 +41,25 @@
         </intent>
         <!-- Sección Gemini: si la app de Gemini está instalada, se abre directamente. -->
         <package android:name="com.google.android.apps.bard" />
+        <!-- Botón de Gemini: para poder decir (en el aviso) qué pantalla de la TV contesta a cada forma de llamar al asistente. -->
+        <package android:name="com.google.android.katniss" />
+        <intent>
+            <action android:name="android.intent.action.ASSIST" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VOICE_ASSIST" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEARCH_LONG_PRESS" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.WEB_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VOICE_COMMAND" />
+        </intent>
+        <!-- Apartado «Activar»: ver si el ayudante «Mantener inicio» (app aparte que lleva LUZLINIS) está instalado. -->
+        <package android:name="com.luzlinis.tv.inicio" />
         <!-- Entradas HDMI: para poder leer el nombre que la TV da a cada entrada (HDMI 1, HDMI 2…). -->
         <intent>
             <action android:name="android.media.tv.TvInputService" />
@@ -87,18 +106,10 @@
             android:name=".ResultadoInstalacion"
             android:exported="false" />
 
-        <!-- «Mantener inicio»: opcional, solo funciona si lo activas en Accesibilidad. -->
-        <service
-            android:name=".InicioFijoService"
-            android:exported="true"
-            android:label="@string/inicio_fijo_nombre"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_inicio" />
-        </service>
+        <!-- Recibe de Android el resultado de instalar el ayudante «Mantener inicio». Solo lo avisa el sistema.
+             (El servicio de Accesibilidad «Mantener inicio» ya no va aquí: vive en el ayudante, una app aparte.) -->
+        <receiver
+            android:name=".ResultadoAyudante"
+            android:exported="false" />
     </application>
 </manifest>

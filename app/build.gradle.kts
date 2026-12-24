@@ -8,6 +8,9 @@ plugins {
 // se puede instalar encima del anterior sin desinstalar.
 val runNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
+// Aquí se deja el APK del ayudante «Mantener inicio» antes de empaquetar LUZLINIS (ver más abajo).
+val carpetaAyudante = layout.buildDirectory.dir("generated/ayudante/assets")
+
 android {
     namespace = "com.luzlinis.tv"
     compileSdk = 35
@@ -66,6 +69,29 @@ android {
         checkReleaseBuilds = false
         abortOnError = false
     }
+
+    // El APK del ayudante «Mantener inicio» (módulo «:inicio») va dentro de LUZLINIS, en esta carpeta de «assets».
+    sourceSets.getByName("main").assets.srcDir(carpetaAyudante.get().asFile)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// El ayudante «Mantener inicio». Android bloquea el interruptor de Accesibilidad de las apps que se instalaron a mano
+// (con Downloader, un USB o un navegador), y en Android TV no hay ningún botón para quitar ese bloqueo. Por eso el
+// servicio vive en una app diminuta aparte, que LUZLINIS instala por su cuenta con el instalador de Android (ver
+// Ayudante.kt): así no queda bloqueada. Su APK se compila antes que LUZLINIS y se copia a los «assets».
+// ---------------------------------------------------------------------------------------------------------------
+val copiarAyudante = tasks.register<Copy>("copiarAyudante") {
+    dependsOn(":inicio:assembleRelease")
+    from(rootProject.file("inicio/build/outputs/apk/release")) {
+        include("*.apk")
+        rename { "LUZLINIS-Inicio.apk" }
+    }
+    into(carpetaAyudante)
+}
+
+// Los «assets» se juntan en las tareas «merge…Assets»: antes de eso tiene que estar copiado el APK del ayudante.
+tasks.configureEach {
+    if (name.startsWith("merge") && name.endsWith("Assets")) dependsOn(copiarAyudante)
 }
 
 dependencies {

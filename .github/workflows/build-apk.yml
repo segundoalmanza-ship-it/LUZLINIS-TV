@@ -90,6 +90,9 @@ jobs:
             keytool -printcert -jarfile LUZLINIS-TV.apk 2>&1 | grep -E 'Owner:|SHA256:|Signature algorithm' | head -n 4 || true
             echo "-- huella esperada (keystore del repositorio):"
             keytool -list -v -keystore app/luzlinis.keystore -storepass luzlinis 2>/dev/null | grep -E 'SHA256:' | head -n 1 || true
+            echo "-- dentro del APK: el ayudante «Mantener inicio» y las fotos de Suiza:"
+            unzip -l LUZLINIS-TV.apk | grep -E 'assets/LUZLINIS-Inicio\.apk' || echo "FALTA el ayudante (assets/LUZLINIS-Inicio.apk)"
+            echo "fotos de Suiza: $(unzip -l LUZLINIS-TV.apk | grep -cE 'assets/suiza/[a-z-]+\.jpg$') grandes y $(unzip -l LUZLINIS-TV.apk | grep -cE 'assets/suiza/mini/[a-z-]+\.jpg$') miniaturas"
           } > apk-info.txt 2>&1
           { echo '### Datos del APK'; echo '```'; cat apk-info.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           msg=$(head -c 5000 apk-info.txt)

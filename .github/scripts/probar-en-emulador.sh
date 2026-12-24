@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # Prueba en un emulador de Android TV. La ejecuta el workflow "Probar en emulador".
 # Instala el APK, lo abre y comprueba, manejándolo con un mando virtual (flechas, OK, Atrás, Menú, Inicio):
-# que arranca sin errores, el tiempo, las filas (Gemini, canales, apps), la reproducción de canales,
-# «Mis apps» (favoritas y menú de cada app), el apartado «Activar» y el servicio «Mantener inicio».
-# Prueba el apartado «Fondo» (colores, los 6 paisajes, oscurecer y la foto propia desde la galería de la TV).
+# que arranca sin errores, el tiempo, las filas (canales, apps), la reproducción de canales,
+# «Mis apps» (favoritas y menú de cada app), el botón de Gemini (qué intentos hace y el aviso en pantalla cuando
+# la TV no abre ningún asistente), el apartado «Activar» y el ayudante «Mantener inicio»: comprueba que viene
+# dentro del APK, que la app lo instala por su cuenta con el instalador de Android sin que quede bloqueado
+# («ajustes restringidos»), que el servicio se enciende y que, al pulsar Inicio con el inicio de fábrica, vuelve LUZLINIS.
+# Prueba el apartado «Fondo» (colores, los 6 paisajes, oscurecer y la foto propia desde la galería de la TV)
+# y las 16 fotos reales de Suiza (crédito de cada foto, elegir una de fondo, que se cargue y que se guarde al reiniciar).
 # Al final carga probar-mando.sh: mantener teclas pulsadas, el foco tras cambiar favoritas u ocultas,
 # la pantalla «Probar mando» y cientos de pulsaciones aleatorias con semilla fija; repite
 # lo principal con una pantalla 4K simulada; y por último prueba «Actualizar»: instala una versión vieja, la
@@ -130,7 +134,7 @@ arrancar_emulador() {
   adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
   adb install -r "$APK" > /dev/null 2>&1
   adb logcat -c
-  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I LuzCabecera:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
+  "$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I LuzCabecera:I LuzAyudante:I LuzSuiza:I AndroidRuntime:E >> "$OUT/registro.txt" 2>&1 &
   LOGPID=$!
   "$ADBREAL" logcat -v time '*:W' >> "$OUT/logcat-avisos.txt" 2>&1 &
   AVISOSPID=$!
@@ -442,7 +446,7 @@ DENS=${DENS:-213}
 nota "internet del emulador: $(adb shell ping -c 1 -W 3 api.open-meteo.com 2>&1 | tr -d '\r' | grep -E 'bytes from|unknown host|100% packet loss|Network is unreachable' | head -n 1)"
 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 adb logcat -c
-"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I LuzCabecera:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
+"$ADBREAL" logcat -v time -s LuzPlayer:I LuzInicio:I LuzMando:I LuzFotos:I LuzPantalla:I LuzHdmi:I LuzGemini:I LuzActualizar:I LuzCabecera:I LuzAyudante:I LuzSuiza:I AndroidRuntime:E > "$OUT/registro.txt" 2>&1 &
 LOGPID=$!
 # Todos los avisos y errores del móvil (el final de este registro se publica con los resultados).
 "$ADBREAL" logcat -v time '*:W' > "$OUT/logcat-avisos.txt" 2>&1 &
@@ -1067,6 +1071,148 @@ else
 fi
 adb shell rm -f /sdcard/Pictures/luz-prueba-1.jpg /sdcard/Pictures/luz-prueba-2.jpg /sdcard/Pictures/luz-prueba-3.jpg > /dev/null 2>&1
 
+nota "== Fondo: fotos reales de Suiza (Wikimedia Commons) =="
+# Espera hasta $3 segundos a que el registro de la app (desde la línea $2) tenga una línea con el texto $1.
+esperar_registro() {
+  local patron="$1" desde="$2" max="$3" i
+  for i in $(seq 1 "$max"); do
+    tail -n +"$((desde + 1))" "$OUT/registro.txt" | grep -q -- "$patron" && return 0
+    sleep 1
+  done
+  return 1
+}
+reiniciar
+if ir_a 1; then
+  tecla KEYCODE_DPAD_CENTER 3
+  v=$(ui)
+  captura fondo-suiza-0-fondo
+  if tiene "$v" 'Fotos de Suiza'; then bien "el panel «Fondo» ofrece el botón «Fotos de Suiza»"; else fallo "el panel «Fondo» no ofrece «Fotos de Suiza»: $(textos_de "$v" 240)"; fi
+  if ir_a_boton 'Fotos de Suiza'; then
+    bien "el mando llega al botón «Fotos de Suiza»"
+    marca=$(marca_registro)
+    tecla KEYCODE_DPAD_CENTER 4
+    v=$(ui)
+    echo "$v" > "$OUT/ui-fondo-suiza.txt"
+    captura fondo-suiza-1-panel
+    nota "panel de Suiza: $(textos_de "$v" 600)"
+    if tiene "$v" 'Wikimedia Commons' && tiene "$v" 'Volver' && tiene "$v" 'Oscurecer'; then
+      bien "se abre el panel «Fotos de Suiza» con el crédito de la foto, «Oscurecer» y «Volver»"
+    else
+      fallo "el panel «Fotos de Suiza» no se ve completo: $(textos_de "$v" 300)"
+    fi
+    # La licencia pide nombrar a quien hizo la foto y la licencia: la primera foto enfocada lo enseña.
+    if tiene "$v" 'Foto: Roy Egloff · CC BY-SA 4.0 · Wikimedia Commons'; then
+      bien "la primera foto enseña su crédito: autor, licencia y de dónde viene"
+    else
+      fallo "la primera foto no enseña su crédito completo: $(echo "$v" | grep -oE 'Foto: [^|]*' | head -n 1)"
+    fi
+    nc=$(echo "$v" | grep -c "^CLICABLE")
+    nota "elementos pulsables a la vista en el panel: $nc"
+    if tiene "$(foco_de "$v")" 'Cervino y lago'; then bien "el foco empieza en la primera foto"; else info "el foco empieza en: $(foco_de "$v")"; fi
+
+    # Se recorre la cuadrícula hasta la última foto: ABAJO por la columna de la izquierda (hay 8 filas) y un paso a la derecha.
+    llego=0
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+      tecla KEYCODE_DPAD_DOWN 1
+      v=$(ui)
+      if tiene "$v" 'Foto: Dmitry A. Mottl'; then llego=1; break; fi
+    done
+    if [ "$llego" = 1 ]; then
+      bien "ABAJO recorre las filas de la cuadrícula hasta la penúltima foto ($i pulsaciones)"
+    else
+      fallo "ABAJO no llegó al final de la cuadrícula tras 10 pulsaciones: $(echo "$v" | grep -oE 'Foto: [^|]*' | head -n 1) · foco: $(foco_de "$v")"
+    fi
+    captura fondo-suiza-3-final
+    tecla KEYCODE_DPAD_RIGHT 1
+    v=$(ui)
+    if tiene "$v" 'Foto: Hansueli Krapf · CC BY-SA 3.0 · Wikimedia Commons'; then
+      bien "DERECHA llega a la última foto («Sils Maria») y enseña su crédito"
+    else
+      fallo "no se llegó a la última foto: $(echo "$v" | grep -oE 'Foto: [^|]*' | head -n 1) · foco: $(foco_de "$v")"
+    fi
+
+    # OK la pone de fondo al momento y el panel sigue abierto.
+    marca=$(marca_registro)
+    tecla KEYCODE_DPAD_CENTER 1
+    if esperar_registro 'LuzSuiza.*foto cargada: sils' "$marca" 15; then
+      bien "al pulsar OK, la foto se carga para el fondo: $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzSuiza.*foto cargada: sils' | head -n 1 | sed 's/^.*LuzSuiza[^:]*: //')"
+    else
+      fallo "la foto elegida no llegó a cargarse (registro: $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzSuiza' | sed 's/^.*LuzSuiza[^:]*: //' | tr '\n' ';' | cut -c1-300))"
+    fi
+    sleep 3
+    captura fondo-suiza-4-elegida
+    v=$(ui)
+    if tiene "$v" '✓'; then bien "la foto elegida lleva la marca ✓ y el panel sigue abierto"; else fallo "la foto elegida no lleva la marca ✓: $(textos_de "$v" 240)"; fi
+    if grep -q 'LuzSuiza.*no se pudo' "$OUT/registro.txt"; then fallo "alguna foto de Suiza no se pudo leer: $(grep 'LuzSuiza.*no se pudo' "$OUT/registro.txt" | sed 's/^.*LuzSuiza[^:]*: //' | head -n 3 | tr '\n' ';')"; else bien "ninguna foto ni miniatura dio error de lectura"; fi
+    nota "memoria con una foto de Suiza de fondo: $(adb shell dumpsys meminfo "$PKG" 2> /dev/null | tr -d '\r' | grep -E 'TOTAL PSS|Java Heap:|Native Heap:|Graphics:' | head -n 4 | tr -s ' ' | tr '\n' ';')"
+
+    # «Oscurecer» también está en este panel.
+    if ir_a_boton 'Oscurecer'; then
+      v=$(ui)
+      if tiene "$v" 'Oscurecer: Normal'; then
+        tecla KEYCODE_DPAD_CENTER 2
+        v=$(ui)
+        if tiene "$v" 'Oscurecer: Fuerte'; then bien "«Oscurecer» funciona también dentro de «Fotos de Suiza»"; else fallo "«Oscurecer» no cambió dentro de «Fotos de Suiza»: $(echo "$v" | grep -oE 'Oscurecer: [A-Za-z]+' | head -n 1)"; fi
+        tecla KEYCODE_DPAD_CENTER 1
+        tecla KEYCODE_DPAD_CENTER 1
+      else
+        info "el oscurecido no empezaba en «Normal»: $(echo "$v" | grep -oE 'Oscurecer: [A-Za-z]+' | head -n 1)"
+      fi
+    else
+      fallo "no se llega al botón «Oscurecer» del panel de Suiza: $(foco_de "$(ui)")"
+    fi
+
+    # Volver lleva al panel «Fondo»; cerrarlo deja la foto de fondo y el rótulo «Fondo: Suiza».
+    if ir_a_boton 'Volver'; then
+      tecla KEYCODE_DPAD_CENTER 2
+      v=$(ui)
+      if tiene "$v" 'Fondo de pantalla'; then bien "«Volver» lleva al panel «Fondo»"; else fallo "«Volver» no lleva al panel «Fondo»: $(textos_de "$v" 200)"; fi
+      if tiene "$(foco_de "$v")" 'Fotos de Suiza'; then bien "con una foto de Suiza de fondo, el foco del panel «Fondo» empieza en «Fotos de Suiza»"; else info "foco del panel «Fondo» con una foto de Suiza: $(foco_de "$v")"; fi
+    else
+      fallo "no se llega al botón «Volver» del panel de Suiza"
+    fi
+    tecla KEYCODE_BACK 2
+    v=$(ui)
+    if tiene "$v" 'Fondo: Suiza'; then bien "la foto de Suiza queda de fondo («Fondo: Suiza»)"; else fallo "el rótulo del fondo no dice «Fondo: Suiza»: $(textos_de "$v" 160)"; fi
+    captura fondo-suiza-5-fondo
+
+    # Se recuerda al reiniciar y el panel se abre sobre la foto elegida.
+    reiniciar
+    sleep 3
+    v=$(ui)
+    if tiene "$v" 'Fondo: Suiza'; then bien "la foto de Suiza se conserva al reiniciar"; else fallo "la foto de Suiza no se conservó: $(textos_de "$v" 160)"; fi
+    if ir_a 1; then
+      tecla KEYCODE_DPAD_CENTER 3
+      if tiene "$(foco_de "$(ui)")" 'Fotos de Suiza'; then
+        tecla KEYCODE_DPAD_CENTER 4
+        v=$(ui)
+        if tiene "$v" 'Foto: Hansueli Krapf'; then bien "al reabrir «Fotos de Suiza», el foco está en la foto puesta de fondo"; else fallo "al reabrir «Fotos de Suiza» el foco no está en la foto puesta: $(echo "$v" | grep -oE 'Foto: [^|]*' | head -n 1)"; fi
+        tecla KEYCODE_BACK 2
+      else
+        info "al abrir «Fondo» el foco no empieza en «Fotos de Suiza»: $(foco_de "$(ui)")"
+      fi
+      # Se vuelve a un color (Atardecer) para que lo que sigue empiece como antes.
+      if ir_a_boton 'Atardecer'; then
+        tecla KEYCODE_DPAD_CENTER 2
+        tecla KEYCODE_BACK 2
+        v=$(ui)
+        if tiene "$v" 'Fondo: Atardecer'; then bien "elegir un color después de una foto de Suiza vuelve a poner el color"; else fallo "no se volvió al color Atardecer: $(textos_de "$v" 160)"; fi
+      else
+        fallo "no se llega al color «Atardecer»: $(foco_de "$(ui)")"
+      fi
+    else
+      fallo "no se llega con el mando al botón «Fondo» tras reiniciar"
+    fi
+    volver_a_principal || true
+  else
+    fallo "no se llega al botón «Fotos de Suiza»: $(foco_de "$(ui)")"
+    volver_a_principal || true
+  fi
+else
+  fallo "no se llega con el mando al botón «Fondo»"
+fi
+reiniciar
+
 nota "== Abrir una app desde una tarjeta =="
 reiniciar   # el foco empieza en la primera tarjeta («Live TV»)
 nota "foco antes de pulsar: $(foco_de "$(ui)")"
@@ -1155,6 +1301,19 @@ fi
 volver
 
 nota "== Gemini =="
+# El botón prueba varias formas de abrir el asistente de voz, una tras otra (cada una espera unos segundos a ver si algo se abre).
+# Termina con una de dos líneas en el registro: «se abrió: …» si alguna se vio, o «ningún asistente respondió» (y entonces sale un
+# aviso en pantalla que dice qué se probó). $1 = desde qué línea del registro, $2 = cuántos finales como mínimo, $3 = hasta cuántas
+# vueltas de 2 s esperar.
+esperar_gemini() {
+  local desde="$1" minimo="$2" max="$3" i n
+  for i in $(seq 1 "$max"); do
+    n=$(tail -n +"$((desde + 1))" "$OUT/registro.txt" | grep -cE 'LuzGemini.*(se abrió: |ningún asistente respondió)')
+    [ "${n:-0}" -ge "$minimo" ] && return 0
+    sleep 2
+  done
+  return 1
+}
 reiniciar
 f=$(foco_de "$(ui)")
 for _ in 1 2 3 4 5; do
@@ -1166,17 +1325,80 @@ if tiene "$f" 'Gemini'; then
   bien "el mando llega a la franja de Gemini"
   nota "el emulador resuelve: asistente=$(adb shell cmd package resolve-activity --brief -a android.intent.action.ASSIST 2>&1 | tr -d '\r' | tail -n 1) | búsqueda por voz=$(adb shell cmd package resolve-activity --brief -a android.speech.action.WEB_SEARCH 2>&1 | tr -d '\r' | tail -n 1)"
   marca=$(marca_registro)
-  tecla KEYCODE_DPAD_CENTER 4
-  nota "tras pulsar Gemini: $(cima)"
-  captura 15b-gemini
-  sleep 3
-  nota "registro de Gemini: $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //' | tr '\n' ';')"
-  if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzGemini.*\(se abrió\|ningún asistente\)'; then
-    bien "el botón de Gemini intentó abrir el asistente y dejó anotado qué pasó"
+  tecla KEYCODE_DPAD_CENTER 1
+  if esperar_gemini "$marca" 1 25; then
+    captura 15b-gemini
+    lg=$(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //')
+    nota "registro de Gemini: $(echo "$lg" | tr '\n' ';' | cut -c1-700)"
+    ni=$(echo "$lg" | grep -c '^intento: ')
+    if [ "${ni:-0}" -ge 1 ]; then bien "el botón de Gemini probó $ni forma(s) de abrir el asistente y anotó cada resultado"; else fallo "el botón de Gemini no anotó ningún intento"; fi
+    if echo "$lg" | grep -q '^se abrió: '; then
+      bien "el botón de Gemini consiguió abrir un asistente en este emulador: $(echo "$lg" | grep '^se abrió: ' | head -n 1)"
+      nota "pantalla delante: $(cima)"
+      volver
+    elif echo "$lg" | grep -q '^ningún asistente respondió'; then
+      bien "ningún asistente se abrió en este emulador (no trae Gemini): el botón lo anota"
+      v=$(ui)
+      echo "$v" > "$OUT/ui-15b-gemini-aviso.txt"
+      nota "lo que se ve en pantalla: $(textos_de "$v" 700)"
+      # Lo importante: el botón nunca se queda mudo; si nada se abre, la pantalla dice qué hacer y qué se probó.
+      if tiene "$v" 'Gemini · asistente de voz' && tiene "$v" 'micrófono de tu mando'; then
+        bien "como nada se abrió, sale un aviso en pantalla que manda al botón del micrófono del mando"
+      else
+        fallo "nada se abrió y no salió el aviso en pantalla: $(textos_de "$v" 300)"
+      fi
+      if tiene "$v" 'Lo que probé'; then bien "el aviso cuenta qué se probó"; else fallo "el aviso no cuenta qué se probó"; fi
+      if echo "$v" | grep '^TEXTOS' | grep -qE 'no existe en esta TV|no se vio nada|la TV no lo permite|falló|se abrió y se cerró'; then
+        bien "el aviso dice qué pasó con cada intento"
+      else
+        fallo "el aviso no dice qué pasó con cada intento: $(textos_de "$v" 400)"
+      fi
+      if tiene "$v" 'Probar otra vez' && tiene "$v" 'Cerrar'; then bien "el aviso ofrece «Probar otra vez» y «Cerrar»"; else fallo "faltan botones en el aviso: $(textos_de "$v" 300)"; fi
+      ff=$(foco_de "$v")
+      if tiene "$ff" 'Probar otra vez'; then bien "el foco empieza en «Probar otra vez»"; else fallo "el foco no empieza en «Probar otra vez»: ${ff:-ninguno}"; fi
+
+      # «Probar otra vez» vuelve a lanzar todos los intentos y, si nada se ve, vuelve a salir el aviso.
+      marca2=$(marca_registro)
+      tecla KEYCODE_DPAD_CENTER 1
+      if esperar_gemini "$marca2" 1 25; then
+        v=$(ui)
+        if tiene "$v" 'Gemini · asistente de voz'; then bien "«Probar otra vez» vuelve a probar y el aviso sale otra vez"; else info "tras «Probar otra vez» no hay aviso: $(textos_de "$v" 300)"; fi
+        # «Cerrar» quita el aviso y deja el launcher como estaba.
+        if ir_a_boton 'Cerrar'; then
+          tecla KEYCODE_DPAD_CENTER 2
+          v=$(ui)
+          if tiene "$v" 'Lo que probé'; then fallo "«Cerrar» no quitó el aviso"; else bien "«Cerrar» quita el aviso"; fi
+        else
+          fallo "no se llega al botón «Cerrar» del aviso"
+        fi
+      else
+        fallo "«Probar otra vez» no terminó de probar en 50 s"
+      fi
+    fi
+    if [ "${ni:-0}" -ge 1 ] && ! echo "$lg" | grep -q '^se abrió: '; then
+      # Atrás cierra el aviso (se vuelve a abrir y se cierra con Atrás).
+      v=$(ui)
+      if ! tiene "$v" 'Lo que probé'; then
+        if ir_a_boton 'Gemini'; then
+          marca3=$(marca_registro)
+          tecla KEYCODE_DPAD_CENTER 1
+          if esperar_gemini "$marca3" 1 25; then
+            v=$(ui)
+            if tiene "$v" 'Lo que probé'; then
+              tecla KEYCODE_BACK 2
+              v=$(ui)
+              if tiene "$v" 'Lo que probé'; then fallo "Atrás no cierra el aviso de Gemini"; else bien "Atrás cierra el aviso de Gemini"; fi
+            else
+              info "en el tercer intento no salió el aviso: $(textos_de "$v" 300)"
+            fi
+          fi
+        fi
+      fi
+    fi
   else
-    fallo "el botón de Gemini no dejó ningún intento anotado"
+    captura 15b-gemini-sin-fin
+    fallo "el botón de Gemini no terminó en 50 s (ni se abrió nada ni salió el aviso): $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //' | tr '\n' ';' | cut -c1-400)"
   fi
-  info "en un emulador sin Gemini se abre el asistente de Android si existe, o sale un aviso"
   volver
   if en_launcher; then bien "el launcher sigue vivo tras pulsar Gemini"; else fallo "el launcher no está tras pulsar Gemini: $(cima)"; fi
 else
@@ -1364,9 +1586,26 @@ tecla KEYCODE_BACK 2
 if en_launcher; then bien "al soltar OK no se abrió la app y Atrás cierra el menú"; else fallo "tras la pulsación larga no se está en el launcher: $(cima)"; fi
 volver
 
-# Ayudas para los apartados del interruptor de «Mantener inicio» y los «ajustes restringidos» de Android 13 o posterior.
-modo_bloqueo() { adb shell appops get "$PKG" ACCESS_RESTRICTED_SETTINGS 2>&1 | tr -d '\r' | head -n 1; }
+# ---------------------------------------------------------------- El ayudante «Mantener inicio»
+# Android 13 y posteriores bloquean el interruptor de Accesibilidad de las apps instaladas a mano (con Downloader, un USB...):
+# son los «ajustes restringidos», y en Android TV no hay ningún botón para quitarlos. Por eso el servicio ya no va dentro de
+# LUZLINIS sino en una app diminuta aparte (el «ayudante», módulo «inicio»), que LUZLINIS lleva dentro (assets/LUZLINIS-Inicio.apk)
+# y instala con el instalador de Android sin decirle que viene de un archivo suelto. Aquí se prueba todo ese camino.
+AYU=com.luzlinis.tv.inicio
+AYUSERV="$AYU/$AYU.InicioFijoService"
+AYUDANTE_APK="$OUT/ayudante-extraido.apk"
+modo_bloqueo_de() { adb shell appops get "$1" ACCESS_RESTRICTED_SETTINGS 2>&1 | tr -d '\r' | head -n 1; }
 servicios_activos() { adb shell settings get secure enabled_accessibility_services 2>&1 | tr -d '\r'; }
+ayudante_instalado() { adb shell pm list packages "$AYU" 2>&1 | tr -d '\r' | grep -qx "package:$AYU"; }
+apagar_servicio() {
+  adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
+  adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
+}
+# Deja la TV sin ayudante (y sin servicio encendido), como la que acaba de instalar LUZLINIS.
+quitar_ayudante() {
+  apagar_servicio
+  adb shell pm uninstall "$AYU" > /dev/null 2>&1
+}
 # Vuelve con Atrás (hasta 4 veces) a LUZLINIS sin cerrarle nada más: si el launcher ya está delante, no pulsa nada.
 atras_hasta_launcher() {
   local i
@@ -1379,260 +1618,510 @@ atras_hasta_launcher() {
 # ¿Hay en este emulador una pantalla que responda a esa petición? (si no, no se puede pedir que el botón la abra)
 hay_pantalla() { adb shell cmd package resolve-activity --brief "$@" 2>&1 | tr -d '\r' | tail -n 1 | grep -q '/'; }
 
+# Del último volcado ($OUT/ui.xml): el botón para confirmar del instalador de Android (Instalar, Actualizar…).
+# Escribe «x y enfocado paquete etiqueta» del mejor candidato, o nada si no hay.
+boton_instalador() {
+  python3 -I - "$OUT/ui.xml" "$PKG" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+sys.stdout.reconfigure(encoding='utf-8')
+try:
+    raiz = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    sys.exit(0)
+padres = {hijo: padre for padre in raiz.iter() for hijo in padre}
+propio = sys.argv[2]
+orden = ['install anyway', 'install without scanning', 'instalar de todos modos', 'instalar sin analizar',
+         'install', 'update', 'instalar', 'actualizar', 'next', 'siguiente']
+
+def enfocado(n):
+    while n is not None:
+        if n.get('focused') == 'true':
+            return True
+        n = padres.get(n)
+    return False
+
+mejor = None
+for n in raiz.iter('node'):
+    if n.get('package') == propio:
+        continue
+    t = (n.get('text') or n.get('content-desc') or '').strip()
+    k = t.lower()
+    if k not in orden:
+        continue
+    m = re.findall(r'\d+', n.get('bounds') or '')
+    if len(m) != 4:
+        continue
+    x0, y0, x1, y1 = map(int, m)
+    cand = (orden.index(k), (x0 + x1) // 2, (y0 + y1) // 2, 'si' if enfocado(n) else 'no', n.get('package') or '?', t)
+    if mejor is None or cand[0] < mejor[0]:
+        mejor = cand
+if mejor:
+    print(*mejor[1:])
+PY
+}
+
+# Mientras no se cumpla la comprobación $1 (el nombre de una función), pulsa durante $2 segundos como máximo el botón de
+# confirmar del instalador de Android (Instalar, Actualizar…), como lo haría una persona. $3 es el nombre de la captura.
+# Deja en $PULSOS cuántas veces pulsó. Devuelve 0 si se cumplió la comprobación.
+pulsar_instalador() {
+  local listo="$1" max="$2" captura_nombre="${3:-instalador}" inicio ultimo=0 ultimo_boton="" alterna=0
+  local b bx by bfoco bpaq betiq ahora metodo
+  PULSOS=0
+  inicio=$(date +%s)
+  while [ $(($(date +%s) - inicio)) -lt "$max" ]; do
+    "$listo" && return 0
+    ui > /dev/null
+    b=$(boton_instalador)
+    if [ -n "$b" ]; then
+      read -r bx by bfoco bpaq betiq <<< "$b"
+      ahora=$(date +%s)
+      if [ $((ahora - ultimo)) -ge 8 ]; then
+        if [ "$betiq" = "$ultimo_boton" ]; then alterna=$((1 - alterna)); else alterna=0; fi
+        [ "$PULSOS" -eq 0 ] && captura "$captura_nombre"
+        if [ "$bfoco" = si ] && [ "$alterna" = 0 ]; then
+          adb shell input keyevent KEYCODE_DPAD_CENTER
+          metodo="OK del mando (tenía el foco)"
+        else
+          adb shell input tap "$bx" "$by"
+          metodo="un toque en pantalla"
+        fi
+        PULSOS=$((PULSOS + 1))
+        ultimo=$ahora
+        ultimo_boton="$betiq"
+        nota "   instalador de Android ($bpaq): pulsado «$betiq» con $metodo"
+      fi
+    fi
+    sleep 3
+  done
+  "$listo"
+}
+
+nota "== El ayudante «Mantener inicio» viene dentro del APK =="
+SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}
+BT=$(ls -d "$SDK"/build-tools/* 2> /dev/null | sort -V | tail -n 1)
+r=$(python3 -I - "$APK" "$AYUDANTE_APK" <<'PY'
+import sys, zipfile
+try:
+    datos = zipfile.ZipFile(sys.argv[1]).read('assets/LUZLINIS-Inicio.apk')
+except Exception as e:
+    print('NO-ESTA', type(e).__name__)
+    sys.exit(0)
+open(sys.argv[2], 'wb').write(datos)
+print('OK', len(datos))
+PY
+)
+case "$r" in
+  OK*) bien "el APK de LUZLINIS lleva dentro el ayudante («assets/LUZLINIS-Inicio.apk», ${r#OK } bytes)" ;;
+  *) fallo "el APK de LUZLINIS no lleva dentro el ayudante («assets/LUZLINIS-Inicio.apk»): $r" ;;
+esac
+if [ -s "$AYUDANTE_APK" ] && [ -n "$BT" ]; then
+  datos=$("$BT/aapt2" dump badging "$AYUDANTE_APK" 2>&1 | grep -E '^package:' | head -n 1)
+  nota "el ayudante por dentro: $datos"
+  if echo "$datos" | grep -q "name='$AYU'"; then bien "el ayudante es el paquete $AYU"; else fallo "el ayudante no es el paquete $AYU: $datos"; fi
+  if echo "$datos" | grep -q "versionCode='1'"; then
+    bien "el ayudante es la versión 1, la que espera LUZLINIS"
+  else
+    fallo "el número de versión del ayudante no es el que espera LUZLINIS (Ayudante.VERSION): $datos"
+  fi
+  fa=$("$BT/apksigner" verify --print-certs "$APK" 2>&1 | grep -m1 'certificate SHA-256 digest')
+  fb=$("$BT/apksigner" verify --print-certs "$AYUDANTE_APK" 2>&1 | grep -m1 'certificate SHA-256 digest')
+  nota "firma de LUZLINIS: ${fa:-?} · firma del ayudante: ${fb:-?}"
+  if [ -n "$fa" ] && [ "$fa" = "$fb" ]; then
+    bien "LUZLINIS y el ayudante llevan la misma firma (solo LUZLINIS puede pedirle la pausa)"
+  else
+    fallo "LUZLINIS y el ayudante no llevan la misma firma"
+  fi
+  if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$AYUDANTE_APK" 2>&1 | grep -q 'BIND_ACCESSIBILITY_SERVICE'; then
+    bien "el ayudante declara el servicio de Accesibilidad"
+  else
+    fallo "el ayudante no declara el servicio de Accesibilidad"
+  fi
+else
+  info "no se pudo mirar el ayudante por dentro (herramientas de compilación: ${BT:-no hay})"
+fi
+
 nota "== Apartado «Activar» =="
-nota "ajustes restringidos de la app tal como la dejó la instalación por adb: $(modo_bloqueo)"
+quitar_ayudante
+nota "permiso «instalar apps desconocidas» de LUZLINIS al empezar: $(adb shell appops get "$PKG" REQUEST_INSTALL_PACKAGES 2>&1 | tr -d '\r' | head -n 1)"
 reiniciar
 if ir_a 4; then
   tecla KEYCODE_DPAD_CENTER 3
   captura 16-activar
   v=$(ui)
   echo "$v" > "$OUT/ui-16-activar.txt"
-  nota "panel Activar: $(textos_de "$v" 420)"
-  tiene "$v" 'Dejar LUZLINIS como inicio' && bien "se abre el apartado «Activar»" || fallo "no se abre el apartado «Activar»"
-  tiene "$v" 'Elegir LUZLINIS como inicio' && tiene "$v" 'Mantener inicio' && bien "ofrece elegir el inicio y activar «Mantener inicio»" || fallo "faltan los botones de «Activar»"
-  tiene "$v" 'Abrir el inicio original' && bien "ofrece abrir el inicio original" || fallo "falta «Abrir el inicio original»"
-  tiene "$v" 'ajustes restringidos' && bien "explica el bloqueo de ajustes restringidos" || fallo "no explica el bloqueo de ajustes restringidos"
-  tiene "$v" 'Se apaga solo' && bien "ofrece la ayuda «Se apaga solo: ver pasos»" || fallo "falta la ayuda «Se apaga solo: ver pasos»"
-  if tiene "$v" 'Sigue apagado'; then info "el apartado ya traía el aviso «Sigue apagado» (una prueba anterior abrió Accesibilidad desde la app)"; else bien "sin haber probado el interruptor, el apartado no avisa de ningún bloqueo"; fi
-  tiene "$v" 'No · Servicio' && bien "indica que el servicio todavía no está activado" || info "estado del servicio: $(textos_de "$v" 200)"
-  tecla KEYCODE_DPAD_CENTER 4
-  nota "tras «Elegir LUZLINIS como inicio»: $(cima)"
-  captura 17-elegir-inicio
-  info "en la TV real Android enseña su propio aviso para elegir el inicio"
+  nota "panel Activar: $(textos_de "$v" 560)"
+  if tiene "$v" 'Dejar LUZLINIS como inicio'; then bien "se abre el apartado «Activar»"; else fallo "no se abre el apartado «Activar»"; fi
+  if tiene "$v" 'Elegir LUZLINIS como inicio'; then bien "ofrece «Elegir LUZLINIS como inicio»"; else fallo "falta «Elegir LUZLINIS como inicio»"; fi
+  if tiene "$v" 'No · Ayudante «Mantener inicio» instalado' && tiene "$v" 'No · Ayudante encendido en Accesibilidad'; then
+    bien "sin instalar nada, dice que el ayudante ni está instalado ni encendido"
+  else
+    fallo "el apartado no dice que falta instalar el ayudante: $(textos_de "$v" 300)"
+  fi
+  if tiene "$v" 'Dar permiso para instalar'; then
+    bien "sin el permiso de Android «Instalar apps desconocidas», el primer paso es «1 · Dar permiso para instalar»"
+  elif tiene "$v" 'Instalar el ayudante'; then
+    bien "el primer paso es «1 · Instalar el ayudante»"
+  else
+    fallo "no se ve el primer paso (dar permiso o instalar el ayudante): $(textos_de "$v" 300)"
+  fi
+  if tiene "$v" 'Abrir el inicio original'; then bien "ofrece abrir el inicio original"; else fallo "falta «Abrir el inicio original»"; fi
+  if tiene "$v" 'Se apaga solo'; then bien "ofrece la ayuda «Se apaga solo: ver pasos»"; else fallo "falta la ayuda «Se apaga solo: ver pasos»"; fi
+  if tiene "$v" 'Sigue apagado'; then fallo "el apartado avisa de un bloqueo sin haber probado nada"; else bien "sin haber probado nada, el apartado no avisa de ningún bloqueo"; fi
+  f=$(foco_de "$v")
+  if tiene "$f" '1 ·'; then bien "el foco empieza en el primer paso"; else fallo "el foco no empieza en el primer paso: ${f:-ninguno}"; fi
+  if ir_a_boton 'Elegir LUZLINIS como inicio'; then
+    tecla KEYCODE_DPAD_CENTER 4
+    nota "tras «Elegir LUZLINIS como inicio»: $(cima)"
+    captura 17-elegir-inicio
+    info "en la TV real Android enseña su propio aviso para elegir el inicio"
+  else
+    fallo "no se llega al botón «Elegir LUZLINIS como inicio»"
+  fi
   volver
 else
   fallo "no se llega con el mando al botón «Activar»"
 fi
 volver
 
-nota "== Interruptor bloqueado por Android (ajustes restringidos) =="
-reiniciar
-# Para empezar limpio: si el servicio llega a conectarse, la app olvida cualquier aviso de «sigue apagado».
-adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
-adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
-adb shell settings put secure accessibility_enabled 1
-sleep 5
-nota "con los ajustes permitidos el servicio se conecta: $(servicios_activos)"
-adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
-adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
-sleep 2
-
-# El síntoma de la TV: se enciende el servicio y Android lo apaga solo.
-adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS deny > /dev/null 2>&1
-nota "ajustes restringidos puestos en «deny», como una app instalada a mano en la TV: $(modo_bloqueo)"
-adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
-adb shell settings put secure accessibility_enabled 1
-sleep 5
-act=$(servicios_activos)
-nota "con el bloqueo, 5 s después, Accesibilidad tiene: $act"
-if echo "$act" | grep -q 'InicioFijoService'; then
-  info "en este emulador Android no apagó el servicio al escribirlo por adb (la TV real sí lo hace desde su pantalla); se comprueba lo demás igualmente"
+# Lo que hace Android con una app que se instala desde un archivo, como con Downloader: la compara con la instalación desde la
+# propia LUZLINIS. Es el mismo archivo (el ayudante) por los dos caminos. Esta parte solo informa: no tumba la prueba.
+nota "== Instalar desde un archivo, como con Downloader: ¿Android marca la app como restringida? =="
+if [ -s "$AYUDANTE_APK" ]; then
+  adb shell rm -f /sdcard/Download/ayudante-prueba.apk > /dev/null 2>&1
+  adb push "$AYUDANTE_APK" /sdcard/Download/ayudante-prueba.apk > /dev/null 2>&1
+  adb shell am start -W -a android.intent.action.VIEW -d file:///sdcard/Download/ayudante-prueba.apk -t application/vnd.android.package-archive > "$OUT/instalar-desde-archivo.txt" 2>&1
+  nota "abrir el archivo con el instalador de Android: $(tr -d '\r' < "$OUT/instalar-desde-archivo.txt" | grep -E 'Status|Error|Warning|Exception' | head -n 3 | tr '\n' ' ')"
+  sleep 3
+  nota "ventana del instalador: $(cima)"
+  pulsar_instalador ayudante_instalado 70 16b-instalador-desde-archivo
+  if ayudante_instalado; then
+    modo_a=$(modo_bloqueo_de "$AYU")
+    nota "instalado desde un archivo (pulsaciones en el instalador: $PULSOS); ajustes restringidos del ayudante: $modo_a"
+    nota "origen de la instalación según Android: $(adb shell dumpsys package "$AYU" 2>&1 | tr -d '\r' | grep -iE 'installerPackageName|installInitiatingPackageName|installOriginatingPackageName|packageSource' | sed 's/^ *//' | tr '\n' ';' | cut -c1-400)"
+    if echo "$modo_a" | grep -qi 'deny'; then
+      bien "REPRODUCIDO: una app instalada desde un archivo (como con Downloader) queda con los ajustes restringidos bloqueados («$modo_a»), el bloqueo que apaga el interruptor en la TV"
+    else
+      info "en este emulador, instalar desde un archivo no deja la app bloqueada («$modo_a»): aquí no se reproduce el bloqueo de la TV"
+    fi
+  else
+    info "no se pudo instalar el ayudante desde un archivo con el instalador de Android (pulsaciones en el instalador: $PULSOS): $(cima) · $(textos_de "$(ui)" 260)"
+  fi
+  quitar_ayudante
+  adb shell rm -f /sdcard/Download/ayudante-prueba.apk > /dev/null 2>&1
+  for otra in com.google.android.packageinstaller com.android.packageinstaller; do adb shell am force-stop "$otra" > /dev/null 2>&1; done
 else
-  bien "reproducido: con el bloqueo, Android apaga solo el servicio (el mismo síntoma que en la TV)"
+  info "sin el archivo del ayudante no se puede hacer esta comparación"
 fi
-adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
-adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
-sleep 2
 reiniciar
 
+nota "== Instalar el ayudante desde el apartado «Activar» =="
+quitar_ayudante
+reiniciar
 if ir_a 4; then
   tecla KEYCODE_DPAD_CENTER 3
   v=$(ui)
-  captura 16b-activar-antes-de-probar
-  nota "panel Activar antes de probar el interruptor: $(textos_de "$v" 300)"
-  if tiene "$v" 'Sigue apagado'; then fallo "el apartado avisa de un bloqueo sin haber probado el interruptor"; else bien "antes de probar el interruptor no hay ningún aviso"; fi
-  f=$(foco_de "$v")
-  if tiene "$f" 'Elegir LUZLINIS'; then bien "sin aviso, el foco empieza en «Elegir LUZLINIS como inicio»"; else info "foco inicial sin aviso: $f"; fi
-
-  # Se prueba a encender el servicio desde el botón del apartado: Android lo deja apagado (bloqueo).
-  if ir_a_boton 'Activar «Mantener inicio»'; then
-    tecla KEYCODE_DPAD_CENTER 4
-    nota "tras «Activar «Mantener inicio»»: $(cima)"
-    captura 16c-accesibilidad
-    if hay_pantalla -a android.settings.ACCESSIBILITY_SETTINGS; then
-      if en_launcher; then fallo "«Activar «Mantener inicio»» no abrió los ajustes de Accesibilidad"; else bien "«Activar «Mantener inicio»» abre los ajustes de Accesibilidad"; fi
+  if tiene "$v" 'Dar permiso para instalar'; then
+    f=$(foco_de "$v")
+    if tiene "$f" 'Dar permiso para instalar'; then bien "el foco empieza en «1 · Dar permiso para instalar»"; else fallo "el foco no empieza en «1 · Dar permiso para instalar»: ${f:-ninguno}"; fi
+    if hay_pantalla -a android.settings.MANAGE_UNKNOWN_APP_SOURCES -d "package:$PKG"; then
+      info "este emulador tiene la pantalla de Ajustes para ese permiso"
     else
-      info "este emulador no tiene pantalla de Accesibilidad que responda; en la TV real sí"
+      info "este emulador no tiene la pantalla de Ajustes para ese permiso: el botón tiene que avisar de dónde buscarlo"
     fi
-    if atras_hasta_launcher; then
-      sleep 3
-      v=$(ui)
-      captura 16d-activar-tras-probar
-      nota "panel Activar tras volver de Accesibilidad con el servicio apagado: $(textos_de "$v" 320)"
-      if tiene "$v" 'Sigue apagado'; then
-        bien "al volver de Accesibilidad con el servicio apagado, el apartado avisa: sigue apagado, puede ser el bloqueo de Android"
-      else
-        fallo "al volver de Accesibilidad con el servicio apagado no sale el aviso: $(textos_de "$v" 300)"
-      fi
-      f=$(foco_de "$v")
-      if tiene "$f" 'Se apaga solo'; then bien "el foco pasó solo a «Se apaga solo: ver pasos»"; else info "tras el aviso el foco está en: $f"; fi
+    tecla KEYCODE_DPAD_CENTER 4
+    nota "tras «1 · Dar permiso para instalar»: $(cima)"
+    captura 16c-dar-permiso
+    nota "lo que se ve ahora: $(textos_de "$(ui)" 420)"
+    # Se da el permiso como lo haría la persona en Ajustes y se vuelve a la app.
+    adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow 2>&1 | tr -d '\r' | head -n 2
+    nota "permiso «instalar apps desconocidas» tras darlo: $(adb shell appops get "$PKG" REQUEST_INSTALL_PACKAGES 2>&1 | tr -d '\r' | head -n 1)"
+    atras_hasta_launcher || info "no se volvió con Atrás al launcher: $(cima)"
+    reiniciar
+    if ir_a 4; then tecla KEYCODE_DPAD_CENTER 3; fi
+    v=$(ui)
+    if tiene "$v" 'Instalar el ayudante'; then
+      bien "con el permiso dado, el primer paso pasa a «1 · Instalar el ayudante»"
     else
-      fallo "no se pudo volver al launcher desde Accesibilidad: $(cima)"
-      reiniciar
+      fallo "con el permiso dado, el primer paso no es «1 · Instalar el ayudante»: $(textos_de "$v" 360)"
     fi
   else
-    fallo "no se llega al botón «Activar «Mantener inicio»»"
+    info "el emulador ya dejaba instalar apps a LUZLINIS: $(adb shell appops get "$PKG" REQUEST_INSTALL_PACKAGES 2>&1 | tr -d '\r' | head -n 1)"
   fi
 
-  if ir_a_boton 'Se apaga solo'; then
+  marca=$(marca_registro)
+  f=$(foco_de "$(ui)")
+  if tiene "$f" 'Instalar el ayudante'; then bien "el foco está en «1 · Instalar el ayudante»"; else info "el foco no está en «1 · Instalar el ayudante»: ${f:-ninguno}"; fi
+  ir_a_boton 'Instalar el ayudante' > /dev/null
+  tecla KEYCODE_DPAD_CENTER 3
+  captura 16d-instalando
+  nota "primer plano tras «1 · Instalar el ayudante»: $(cima)"
+  # Android enseña su ventana para confirmar: se pulsa «Instalar» como lo haría la persona.
+  pulsar_instalador ayudante_instalado 150 16d-instalador-de-android
+  nota "tras el instalador: primer plano $(cima)"
+  tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzAyudante' | sed 's/^.*LuzAyudante[^:]*: //' | cut -c1-240 | while IFS= read -r l; do nota "   LuzAyudante: $l"; done
+  if ayudante_instalado; then
+    bien "el ayudante se instaló desde la propia app (pulsaciones en el instalador de Android: $PULSOS)"
+    modo_b=$(modo_bloqueo_de "$AYU")
+    nota "ajustes restringidos del ayudante instalado desde la app: $modo_b"
+    nota "ajustes restringidos de LUZLINIS (instalada con adb): $(modo_bloqueo_de "$PKG")"
+    nota "origen de la instalación según Android: $(adb shell dumpsys package "$AYU" 2>&1 | tr -d '\r' | grep -iE 'installerPackageName|installInitiatingPackageName|installOriginatingPackageName|packageSource' | sed 's/^ *//' | tr '\n' ';' | cut -c1-400)"
+    if echo "$modo_b" | grep -qi 'deny'; then
+      fallo "el ayudante instalado desde la app quedó con los ajustes restringidos bloqueados («$modo_b»): en la TV no se podría encender"
+    else
+      bien "el ayudante instalado desde la app NO queda con los ajustes restringidos bloqueados («$modo_b»)"
+    fi
+    if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzAyudante.*ayudante instalado'; then
+      bien "LUZLINIS recibió de Android el aviso de que el ayudante quedó instalado"
+    else
+      fallo "LUZLINIS no recibió el aviso de que el ayudante quedó instalado"
+    fi
+    # De vuelta en LUZLINIS, el apartado tiene que haberse enterado de que ya está instalado.
+    atras_hasta_launcher || info "no se volvió con Atrás al launcher: $(cima)"
+    sleep 2
+    v=$(ui)
+    if tiene "$v" 'Dejar LUZLINIS como inicio'; then
+      info "al volver del instalador, el apartado «Activar» seguía abierto"
+    else
+      info "al volver del instalador el apartado estaba cerrado; se abre otra vez"
+      reiniciar
+      if ir_a 4; then tecla KEYCODE_DPAD_CENTER 3; fi
+      v=$(ui)
+    fi
+    captura 16e-ayudante-instalado
+    nota "panel Activar con el ayudante instalado: $(textos_de "$v" 560)"
+    if tiene "$v" 'Sí · Ayudante «Mantener inicio» instalado'; then bien "el apartado ve el ayudante instalado"; else fallo "el apartado no ve el ayudante instalado: $(textos_de "$v" 300)"; fi
+    if tiene "$v" '2 · Activar'; then bien "el siguiente paso es «2 · Activar «Mantener inicio»»"; else fallo "el siguiente paso no es «2 · Activar «Mantener inicio»»: $(textos_de "$v" 300)"; fi
+    if tiene "$v" 'No · Ayudante encendido en Accesibilidad'; then bien "y dice que todavía falta encenderlo en Accesibilidad"; else info "estado de Accesibilidad: $(textos_de "$v" 300)"; fi
+  else
+    fallo "el ayudante no llegó a instalarse desde la app (pulsaciones en el instalador de Android: $PULSOS)"
+    captura 16d-instalador-final
+    nota "pantalla ahora: $(textos_de "$(ui)" 400)"
+  fi
+else
+  fallo "no se llega con el mando al botón «Activar» (para instalar el ayudante)"
+fi
+volver
+
+nota "== Encender «Mantener inicio» desde Accesibilidad (el servicio sigue apagado) =="
+if ayudante_instalado; then
+  apagar_servicio
+  reiniciar
+  if ir_a 4; then
     tecla KEYCODE_DPAD_CENTER 3
     v=$(ui)
-    captura 16e-ayuda-bloqueo
-    echo "$v" > "$OUT/ui-16e-ayuda-bloqueo.txt"
-    nota "ayuda del bloqueo: $(textos_de "$v" 700)"
-    if tiene "$v" 'Si el interruptor se apaga solo' && tiene "$v" '1 · Accesibilidad' && tiene "$v" '2 · Ajustes de LUZLINIS' && tiene "$v" 'ajustes restringidos'; then
-      bien "se abre la ayuda con los pasos y los dos botones"
-    else
-      fallo "la ayuda del bloqueo no se ve completa: $(textos_de "$v" 300)"
-    fi
+    captura 16f-activar-con-ayudante
+    nota "panel Activar antes de probar el interruptor: $(textos_de "$v" 360)"
+    if tiene "$v" 'Sigue apagado'; then fallo "el apartado avisa de un bloqueo sin haber probado el interruptor"; else bien "antes de probar el interruptor no hay ningún aviso"; fi
     f=$(foco_de "$v")
-    if tiene "$f" '1 · Accesibilidad'; then bien "en la ayuda el foco empieza en «1 · Accesibilidad»"; else info "foco inicial de la ayuda: $f"; fi
+    if tiene "$f" '2 · Activar'; then bien "con el ayudante instalado, el foco empieza en «2 · Activar «Mantener inicio»»"; else info "foco inicial con el ayudante instalado: ${f:-ninguno}"; fi
 
-    # Paso 1: la pantalla de Accesibilidad de la TV, desde la ayuda.
-    if ir_a_boton '1 · Accesibilidad'; then
+    # El botón abre los ajustes de Accesibilidad de la TV (ahí se enciende «Mantener LUZLINIS como inicio»).
+    if ir_a_boton '2 · Activar'; then
       tecla KEYCODE_DPAD_CENTER 4
-      nota "tras «1 · Accesibilidad»: $(cima)"
+      nota "tras «2 · Activar «Mantener inicio»»: $(cima)"
+      captura 16g-accesibilidad
+      nota "pantalla de Accesibilidad de este emulador: $(textos_de "$(ui)" 420)"
       if hay_pantalla -a android.settings.ACCESSIBILITY_SETTINGS; then
-        if en_launcher; then fallo "«1 · Accesibilidad» no abrió los ajustes de Accesibilidad"; else bien "«1 · Accesibilidad» abre los ajustes de Accesibilidad"; fi
+        if en_launcher; then fallo "«2 · Activar «Mantener inicio»» no abrió los ajustes de Accesibilidad"; else bien "«2 · Activar «Mantener inicio»» abre los ajustes de Accesibilidad"; fi
+      else
+        info "este emulador no tiene pantalla de Accesibilidad que responda; en la TV real sí"
       fi
       if atras_hasta_launcher; then
-        sleep 2
+        sleep 3
         v=$(ui)
-        if tiene "$v" 'Si el interruptor se apaga solo'; then bien "al volver de Accesibilidad la ayuda sigue abierta"; else info "al volver, la pantalla muestra: $(textos_de "$v" 200)"; fi
+        captura 16h-activar-tras-accesibilidad
+        nota "panel Activar tras volver de Accesibilidad con el servicio apagado: $(textos_de "$v" 360)"
+        if tiene "$v" 'Sigue apagado'; then
+          bien "al volver de Accesibilidad con el servicio apagado, el apartado avisa: sigue apagado, puede ser el bloqueo de Android"
+        else
+          fallo "al volver de Accesibilidad con el servicio apagado no sale el aviso: $(textos_de "$v" 300)"
+        fi
+        f=$(foco_de "$v")
+        if tiene "$f" 'Se apaga solo'; then bien "el foco pasó solo a «Se apaga solo: ver pasos»"; else info "tras el aviso el foco está en: ${f:-ninguno}"; fi
       else
         fallo "no se pudo volver al launcher desde Accesibilidad: $(cima)"
         reiniciar
       fi
     else
-      fallo "no se llega al botón «1 · Accesibilidad»"
+      fallo "no se llega al botón «2 · Activar «Mantener inicio»»"
     fi
 
-    # Paso 2: la información de la app. Tras probar el interruptor una vez, Android pasa el bloqueo a «ignore»;
-    # en los móviles entonces sale «Permitir ajustes restringidos». Se recorre la lista entera para saber si la de la TV lo trae.
-    adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS ignore > /dev/null 2>&1
-    nota "ajustes restringidos tras probar el interruptor («ignore»): $(modo_bloqueo)"
-    if en_launcher && ir_a_boton '2 · Ajustes de LUZLINIS'; then
-      tecla KEYCODE_DPAD_CENTER 4
-      nota "tras «2 · Ajustes de LUZLINIS»: $(cima)"
-      captura 16f-info-app
-      if hay_pantalla -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$PKG"; then
-        if en_launcher; then fallo "«2 · Ajustes de LUZLINIS» no abrió la información de la app"; else bien "«2 · Ajustes de LUZLINIS» abre la información de la app"; fi
-      else
-        info "este emulador no tiene pantalla de información de la app que responda; en la TV real sí"
-      fi
-      : > "$OUT/info-app-textos.txt"
-      encontrada=0
-      for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
-        v=$(ui)
-        echo "$v" | grep '^TEXTOS' | cut -c8- | tr '|' '\n' | sed 's/^ *//;s/ *$//' >> "$OUT/info-app-textos.txt"
-        if tiene "$v" 'estringid' || tiene "$v" 'estricted'; then encontrada=1; captura 16g-info-app-restringidos; break; fi
-        tecla KEYCODE_DPAD_DOWN 1
-      done
-      captura 16h-info-app-final
-      nota "la información de la app de este emulador muestra: $(awk 'NF && !visto[$0]++' "$OUT/info-app-textos.txt" | tr '\n' '|' | cut -c1-800)"
-      if [ "$encontrada" = 1 ]; then
-        bien "la información de la app de este emulador ofrece «Permitir ajustes restringidos»"
-      else
-        info "la información de la app de este emulador NO trae «Permitir ajustes restringidos» (coincide con el código de Android TV): en la TV hará falta ADB"
-      fi
-      atras_hasta_launcher || { fallo "no se pudo volver al launcher desde la información de la app: $(cima)"; reiniciar; }
-    else
-      fallo "no se llega al botón «2 · Ajustes de LUZLINIS»"
-    fi
-
-    # Atrás en la ayuda vuelve al apartado «Activar».
-    if en_launcher; then
-      tecla KEYCODE_BACK 2
+    if ir_a_boton 'Se apaga solo'; then
+      tecla KEYCODE_DPAD_CENTER 3
       v=$(ui)
-      if tiene "$v" 'Dejar LUZLINIS como inicio'; then bien "Atrás en la ayuda vuelve al apartado «Activar»"; else info "tras Atrás en la ayuda: $(textos_de "$v" 200)"; fi
+      captura 16i-ayuda-bloqueo
+      echo "$v" > "$OUT/ui-16i-ayuda-bloqueo.txt"
+      nota "ayuda del bloqueo: $(textos_de "$v" 700)"
+      if tiene "$v" 'Si el interruptor se apaga solo' && tiene "$v" '1 · Accesibilidad' && tiene "$v" '2 · Ajustes del ayudante' && tiene "$v" 'ajustes restringidos'; then
+        bien "se abre la ayuda con los pasos y los dos botones"
+      else
+        fallo "la ayuda del bloqueo no se ve completa: $(textos_de "$v" 300)"
+      fi
+      if tiene "$v" 'Sí · Ayudante «Mantener inicio» instalado'; then bien "la ayuda ve el ayudante instalado"; else fallo "la ayuda no ve el ayudante instalado: $(textos_de "$v" 300)"; fi
+      f=$(foco_de "$v")
+      if tiene "$f" '1 · Accesibilidad'; then bien "en la ayuda el foco empieza en «1 · Accesibilidad»"; else info "foco inicial de la ayuda: ${f:-ninguno}"; fi
+
+      # Paso 1: la pantalla de Accesibilidad de la TV, desde la ayuda.
+      if ir_a_boton '1 · Accesibilidad'; then
+        tecla KEYCODE_DPAD_CENTER 4
+        nota "tras «1 · Accesibilidad»: $(cima)"
+        if hay_pantalla -a android.settings.ACCESSIBILITY_SETTINGS; then
+          if en_launcher; then fallo "«1 · Accesibilidad» no abrió los ajustes de Accesibilidad"; else bien "«1 · Accesibilidad» abre los ajustes de Accesibilidad"; fi
+        fi
+        if atras_hasta_launcher; then
+          sleep 2
+          v=$(ui)
+          if tiene "$v" 'Si el interruptor se apaga solo'; then bien "al volver de Accesibilidad la ayuda sigue abierta"; else info "al volver, la pantalla muestra: $(textos_de "$v" 200)"; fi
+        else
+          fallo "no se pudo volver al launcher desde Accesibilidad: $(cima)"
+          reiniciar
+        fi
+      else
+        fallo "no se llega al botón «1 · Accesibilidad»"
+      fi
+
+      # Paso 2: la información de la app del ayudante. En algunas TV trae «Permitir ajustes restringidos»; se recorre la lista
+      # entera para saber si la de este emulador lo trae (solo informa).
+      if en_launcher && ir_a_boton '2 · Ajustes del ayudante'; then
+        tecla KEYCODE_DPAD_CENTER 4
+        nota "tras «2 · Ajustes del ayudante»: $(cima)"
+        captura 16j-info-ayudante
+        if hay_pantalla -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$AYU"; then
+          if en_launcher; then fallo "«2 · Ajustes del ayudante» no abrió la información de la app"; else bien "«2 · Ajustes del ayudante» abre la información del ayudante"; fi
+        else
+          info "este emulador no tiene pantalla de información de la app que responda; en la TV real sí"
+        fi
+        : > "$OUT/info-app-textos.txt"
+        encontrada=0
+        for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
+          v=$(ui)
+          echo "$v" | grep '^TEXTOS' | cut -c8- | tr '|' '\n' | sed 's/^ *//;s/ *$//' >> "$OUT/info-app-textos.txt"
+          if tiene "$v" 'estringid' || tiene "$v" 'estricted'; then encontrada=1; captura 16k-info-ayudante-restringidos; break; fi
+          tecla KEYCODE_DPAD_DOWN 1
+        done
+        captura 16l-info-ayudante-final
+        nota "la información de la app de este emulador muestra: $(awk 'NF && !visto[$0]++' "$OUT/info-app-textos.txt" | tr '\n' '|' | cut -c1-800)"
+        if [ "$encontrada" = 1 ]; then
+          bien "la información de la app de este emulador ofrece «Permitir ajustes restringidos»"
+        else
+          info "la información de la app de este emulador NO trae «Permitir ajustes restringidos» (en la TV, si tampoco, el ayudante instalado desde LUZLINIS no lo necesita)"
+        fi
+        atras_hasta_launcher || { fallo "no se pudo volver al launcher desde la información de la app: $(cima)"; reiniciar; }
+      else
+        fallo "no se llega al botón «2 · Ajustes del ayudante»"
+      fi
+
+      # Atrás en la ayuda vuelve al apartado «Activar».
+      if en_launcher; then
+        tecla KEYCODE_BACK 2
+        v=$(ui)
+        if tiene "$v" 'Dejar LUZLINIS como inicio'; then bien "Atrás en la ayuda vuelve al apartado «Activar»"; else info "tras Atrás en la ayuda: $(textos_de "$v" 200)"; fi
+      fi
+    else
+      fallo "no se llega al botón «Se apaga solo: ver pasos»"
     fi
   else
-    fallo "no se llega al botón «Se apaga solo: ver pasos»"
+    fallo "no se llega con el mando al botón «Activar» (con el ayudante instalado)"
   fi
 else
-  fallo "no se llega con el mando al botón «Activar» (con el bloqueo)"
+  info "el ayudante no se instaló: se salta esta parte"
 fi
 reiniciar
 
-# Con los ajustes restringidos permitidos, el servicio se queda encendido, se conecta y el apartado ya no avisa de nada.
-adb shell appops set "$PKG" ACCESS_RESTRICTED_SETTINGS allow > /dev/null 2>&1
-nota "ajustes restringidos tras permitirlos: $(modo_bloqueo)"
-adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
-adb shell settings put secure accessibility_enabled 1
-sleep 5
-act=$(servicios_activos)
-nota "con los ajustes permitidos, 5 s después, Accesibilidad tiene: $act"
-if echo "$act" | grep -q 'InicioFijoService'; then bien "con los ajustes restringidos permitidos el servicio se queda encendido"; else fallo "aun permitidos los ajustes restringidos el servicio se apagó: $act"; fi
-if ir_a 4; then
-  tecla KEYCODE_DPAD_CENTER 3
-  v=$(ui)
-  captura 16i-activar-permitido
-  nota "panel Activar con los ajustes permitidos y el servicio encendido: $(textos_de "$v" 460)"
-  if tiene "$v" 'Sí · Servicio' && ! tiene "$v" 'Sigue apagado'; then
-    bien "el apartado «Activar» ve el servicio encendido y ya no avisa de bloqueo"
+nota "== «Mantener inicio»: el inicio de fábrica devuelve a LUZLINIS (con el ayudante) =="
+if ayudante_instalado; then
+  reiniciar
+  apagar_servicio
+  sleep 2
+  nota "el botón Inicio abre (sin el servicio): $(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1 | tr -d '\r' | tail -n 1)"
+  adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1
+  sleep 3
+  tecla KEYCODE_HOME 4
+  base=$(cima)
+  nota "tras pulsar Inicio sin el servicio: $base"
+  if echo "$base" | grep -q "$PKG"; then info "esta TV ya abre LUZLINIS con el botón Inicio, sin el servicio"; fi
+
+  marca=$(marca_registro)
+  adb shell settings put secure enabled_accessibility_services "$AYUSERV"
+  adb shell settings put secure accessibility_enabled 1
+  sleep 5
+  act=$(servicios_activos)
+  nota "con el ayudante encendido, 5 s después, Accesibilidad tiene: $act"
+  if echo "$act" | grep -q "$AYU"; then bien "el servicio del ayudante se queda encendido"; else fallo "Android apagó el servicio del ayudante: $act"; fi
+  nota "servicio en Accesibilidad: $(adb shell dumpsys accessibility | tr -d '\r' | grep -iE 'InicioFijo' | head -n 2 | tr -s ' ' | tr '\n' ';')"
+  if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzInicio.*ayudante conectado'; then
+    bien "el servicio del ayudante se conectó (Android lo enlazó al encenderlo)"
   else
-    fallo "el apartado «Activar» no refleja el servicio encendido: $(textos_de "$v" 300)"
+    fallo "el servicio del ayudante no llegó a conectarse"
   fi
-else
-  fallo "no se llega con el mando al botón «Activar» (con los ajustes permitidos)"
-fi
-adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
-adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
-reiniciar
 
-nota "== «Mantener inicio»: el inicio de fábrica devuelve a LUZLINIS =="
-reiniciar
-adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
-adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
-nota "el botón Inicio abre (sin el servicio): $(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1 | tr -d '\r' | tail -n 1)"
-adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1
-sleep 3
-tecla KEYCODE_HOME 4
-base=$(cima)
-nota "tras pulsar Inicio sin el servicio: $base"
-if echo "$base" | grep -q "$PKG"; then info "esta TV ya abre LUZLINIS con el botón Inicio, sin el servicio"; fi
-adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.InicioFijoService"
-adb shell settings put secure accessibility_enabled 1
-sleep 5
-nota "servicio en Accesibilidad: $(adb shell dumpsys accessibility | tr -d '\r' | grep -iE 'InicioFijo' | head -n 2 | tr -s ' ' | tr '\n' ';')"
-adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1
-sleep 3
-nota "antes de pulsar Inicio: $(cima)"
-tecla KEYCODE_HOME 6
-c=$(cima)
-nota "tras pulsar Inicio con el servicio: $c"
-captura 18-inicio-fijo
-if echo "$c" | grep -q "$PKG/.MainActivity"; then
-  bien "con el servicio activado, Inicio acaba en LUZLINIS"
-else
-  fallo "con el servicio activado, Inicio no devolvió a LUZLINIS: $c"
-  nota "registro del servicio: $(grep -E 'LuzInicio' "$OUT/registro.txt" | tail -n 4 | tr '\n' ';')"
-fi
-sleep 2
-v=$(ui)
-if tiene "$v" 'Inicio fijo'; then bien "la barra de arriba pasa a «Inicio fijo ✓»"; else info "la barra de arriba todavía dice: $(echo "$v" | grep '^TEXTOS' | grep -oE 'Activar|Inicio fijo[^|]*' | head -n 1)"; fi
-
-nota "-- «Abrir el inicio original» deja el servicio en pausa --"
-if ir_a 4; then
-  tecla KEYCODE_DPAD_CENTER 3
-  v=$(ui)
-  tiene "$v" 'Sí · Servicio' && bien "el apartado «Activar» ve el servicio activado" || fallo "el apartado «Activar» no ve el servicio activado: $(textos_de "$v" 240)"
-  tecla KEYCODE_DPAD_DOWN 1
-  f=$(foco_de "$(ui)")
-  if tiene "$f" 'Abrir el inicio original'; then
-    tecla KEYCODE_DPAD_CENTER 5
-    c=$(cima)
-    nota "tras «Abrir el inicio original»: $c"
-    captura 19-inicio-original
-    if echo "$c" | grep -q "$PKG"; then fallo "«Abrir el inicio original» no dejó el inicio de fábrica en pantalla"; else bien "el inicio de fábrica se queda en pantalla durante la pausa"; fi
+  # Aquí no se vuelca la interfaz (uiautomator desconecta un momento los demás servicios de Accesibilidad mientras vuelca).
+  adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1
+  sleep 3
+  nota "antes de pulsar Inicio: $(cima)"
+  tecla KEYCODE_HOME 6
+  c=$(cima)
+  nota "tras pulsar Inicio con el servicio: $c"
+  captura 18-inicio-fijo
+  if echo "$c" | grep -q "$PKG/.MainActivity"; then
+    bien "con el ayudante encendido, Inicio acaba en LUZLINIS (lo abre un servicio de OTRA app, el ayudante)"
   else
-    fallo "no se llega al botón «Abrir el inicio original»: $f"
+    fallo "con el ayudante encendido, Inicio no devolvió a LUZLINIS: $c"
   fi
+  nota "registro del ayudante: $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzInicio' | sed 's/^.*LuzInicio[^:]*: //' | cut -c1-120 | tail -n 5 | tr '\n' ';')"
+  if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzInicio.*se abre LUZLINIS'; then
+    bien "el ayudante anotó que detectó el inicio de fábrica y abrió LUZLINIS"
+  else
+    fallo "el ayudante no anotó haber abierto LUZLINIS"
+  fi
+  sleep 2
+  v=$(ui)
+  if tiene "$v" 'Inicio fijo'; then bien "la barra de arriba pasa a «Inicio fijo ✓»"; else info "la barra de arriba todavía dice: $(echo "$v" | grep '^TEXTOS' | grep -oE 'Activar|Inicio fijo[^|]*' | head -n 1)"; fi
+
+  nota "-- el apartado «Activar» ve el ayudante encendido --"
+  if ir_a 4; then
+    tecla KEYCODE_DPAD_CENTER 3
+    v=$(ui)
+    captura 18b-activar-encendido
+    nota "panel Activar con el ayudante encendido: $(textos_de "$v" 560)"
+    if tiene "$v" 'Sí · Ayudante encendido en Accesibilidad'; then bien "el apartado «Activar» ve el ayudante encendido"; else fallo "el apartado «Activar» no ve el ayudante encendido: $(textos_de "$v" 300)"; fi
+    if tiene "$v" 'Sigue apagado'; then fallo "con el servicio encendido, el apartado sigue avisando de un bloqueo"; else bien "con el servicio encendido, el apartado ya no avisa de ningún bloqueo"; fi
+    if tiene "$v" 'Listo: cuando la TV abra su inicio de fábrica'; then bien "el apartado explica que ya está todo listo"; else info "texto del apartado: $(textos_de "$v" 300)"; fi
+
+    nota "-- «Abrir el inicio original» deja al ayudante en pausa --"
+    if ir_a_boton 'Abrir el inicio original'; then
+      marca=$(marca_registro)
+      tecla KEYCODE_DPAD_CENTER 6
+      c=$(cima)
+      nota "tras «Abrir el inicio original»: $c"
+      captura 19-inicio-original
+      if echo "$c" | grep -q "$PKG"; then fallo "«Abrir el inicio original» no dejó el inicio de fábrica en pantalla (¿el ayudante lo volvió a cerrar?)"; else bien "el inicio de fábrica se queda en pantalla durante la pausa"; fi
+      lp=$(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -E 'LuzAyudante.*pausa|LuzInicio.*pausa' | sed 's/^.*\(LuzAyudante\|LuzInicio\)[^:]*: //' | tr '\n' ';')
+      nota "registro de la pausa: ${lp:-ninguno}"
+      if echo "$lp" | grep -q 'aceptada'; then bien "el ayudante aceptó la pausa que le pidió LUZLINIS"; else fallo "el ayudante no aceptó la pausa que le pidió LUZLINIS: ${lp:-ninguna línea}"; fi
+    else
+      fallo "no se llega al botón «Abrir el inicio original»"
+    fi
+  else
+    fallo "no se llega con el mando al botón «Activar» (con el ayudante encendido)"
+  fi
+
+  # Seguridad: solo LUZLINIS (misma firma) puede pedirle la pausa al ayudante; cualquier otra app recibe un «no».
+  marca=$(marca_registro)
+  res=$(adb shell content call --uri content://com.luzlinis.tv.inicio.estado --method pausar --extra minutos:i:30 2>&1 | tr -d '\r' | head -n 3 | tr '\n' ' ')
+  nota "otra app (el shell de adb) le pide una pausa al ayudante: $res"
+  if echo "$res" | grep -q 'ok=true'; then
+    fallo "el ayudante aceptó una pausa pedida por una app con otra firma"
+  else
+    bien "el ayudante rechaza la pausa pedida por una app con otra firma"
+  fi
+  sleep 1
+  if tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep -q 'LuzInicio.*pausa rechazada'; then bien "el ayudante anotó que rechazó la pausa"; else info "el ayudante no anotó el rechazo (el aviso W puede no llegar al registro)"; fi
 else
-  fallo "no se llega con el mando al botón «Activar» (con el servicio activado)"
+  info "el ayudante no se instaló: se salta esta parte"
 fi
-adb shell settings delete secure enabled_accessibility_services > /dev/null 2>&1
-adb shell settings put secure accessibility_enabled 0 > /dev/null 2>&1
+quitar_ayudante
+adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES default > /dev/null 2>&1
 reiniciar
 
 nota "== Botón Ajustes =="
@@ -1772,8 +2261,68 @@ prueba_4k() {
   nota "[$etiqueta] memoria: $(adb shell dumpsys meminfo "$PKG" 2> /dev/null | tr -d '\r' | grep -E 'TOTAL PSS|Java Heap:|Native Heap:|Graphics:' | head -n 4 | tr -s ' ' | tr '\n' ';')"
 }
 
+# Una foto de Suiza con la pantalla 4K: el archivo es de 3840x2160 y la TV la tiene que cargar entera (sin reducirla), sin que
+# la app se quede sin memoria. Después deja el fondo en el color de siempre (Atardecer).
+prueba_4k_suiza() {
+  local etiqueta="$1" tam="$2" dens="$3" marca4 lcs anchoR v
+  nota "[$etiqueta] wm size $tam → $(adb shell wm size "$tam" 2>&1 | tr -d '\r' | head -n 3 | tr '\n' ' ')"
+  adb shell wm density "$dens" > /dev/null 2>&1
+  sleep 3
+  reiniciar || true
+  sleep 8
+  if ir_a 1; then
+    tecla KEYCODE_DPAD_CENTER 4
+    if ir_a_boton 'Fotos de Suiza'; then
+      marca4=$(marca_registro)
+      tecla KEYCODE_DPAD_CENTER 4
+      tecla KEYCODE_DPAD_CENTER 1
+      esperar_registro 'LuzSuiza.*foto cargada' "$marca4" 25 || true
+      sleep 4
+      captura_4k "4k-$etiqueta-suiza" | while IFS= read -r l; do nota "[$etiqueta] $l"; done
+      lcs=$(tail -n +"$((marca4 + 1))" "$OUT/registro.txt" | grep 'LuzSuiza.*foto cargada' | tail -n 1 | sed 's/^.*LuzSuiza[^:]*: //')
+      anchoR=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -n 1 | cut -dx -f1)
+      nota "[$etiqueta] foto de Suiza de fondo: ${lcs:-sin línea en el registro} (la pantalla tiene ${anchoR:-?} píxeles de ancho)"
+      if [ "${anchoR:-1920}" = 3840 ]; then
+        if echo "$lcs" | grep -q ' 3840x2160$'; then
+          bien "[$etiqueta] con la pantalla 4K la foto de Suiza se carga entera, a 3840x2160"
+        else
+          fallo "[$etiqueta] con la pantalla 4K la foto de Suiza no se cargó a 3840x2160: ${lcs:-sin línea}"
+        fi
+      else
+        info "[$etiqueta] el emulador no aplicó «wm size $tam» (sigue con ${anchoR:-?} píxeles): la foto se cargó así: ${lcs:-sin línea}"
+        [ -n "$lcs" ] || fallo "[$etiqueta] no se cargó la foto de Suiza"
+      fi
+      nota "[$etiqueta] memoria con la foto de Suiza: $(adb shell dumpsys meminfo "$PKG" 2> /dev/null | tr -d '\r' | grep -E 'TOTAL PSS|Java Heap:|Native Heap:|Graphics:' | head -n 4 | tr -s ' ' | tr '\n' ';')"
+      if grep -q 'AndroidRuntime' "$OUT/registro.txt" && tail -n +"$((marca4 + 1))" "$OUT/registro.txt" | grep -q 'AndroidRuntime'; then
+        fallo "[$etiqueta] la app falló al cargar la foto de Suiza: $(tail -n +"$((marca4 + 1))" "$OUT/registro.txt" | grep 'AndroidRuntime' | head -n 3 | cut -c1-200 | tr '\n' ';')"
+      else
+        bien "[$etiqueta] la app no falló al cargar la foto de Suiza a pantalla completa"
+      fi
+      # Se deja el fondo como estaba: en el panel de Suiza «Volver» y en «Fondo» el color Atardecer.
+      if ir_a_boton 'Volver'; then
+        tecla KEYCODE_DPAD_CENTER 2
+        if ir_a_boton 'Atardecer'; then
+          tecla KEYCODE_DPAD_CENTER 2
+        else
+          fallo "[$etiqueta] no se llega al color «Atardecer» para dejar el fondo como estaba"
+        fi
+      else
+        fallo "[$etiqueta] no se llega a «Volver» en el panel de Suiza"
+      fi
+    else
+      fallo "[$etiqueta] no se llega al botón «Fotos de Suiza»"
+    fi
+  else
+    fallo "[$etiqueta] no se llega con el mando al botón «Fondo»"
+  fi
+  volver_a_principal || true
+  v=$(ui)
+  tiene "$v" 'Fondo: Atardecer' && bien "[$etiqueta] el fondo vuelve a ser el color Atardecer" || info "[$etiqueta] el fondo no volvió a Atardecer: $(textos_de "$v" 160)"
+}
+
 prueba_4k a 3840x2160 "$DENS_AJUSTADA" Montañas
 prueba_4k b 3840x2160 "$DENS" Aurora
+prueba_4k_suiza c 3840x2160 "$DENS_AJUSTADA"
 adb shell wm size reset > /dev/null 2>&1
 adb shell wm density reset > /dev/null 2>&1
 sleep 3
@@ -1888,47 +2437,6 @@ abrir_actualizar() {
   tecla KEYCODE_DPAD_CENTER 3
 }
 
-# Del último volcado ($OUT/ui.xml): el botón para confirmar del instalador de Android (Instalar, Actualizar…).
-# Escribe «x y enfocado paquete etiqueta» del mejor candidato, o nada si no hay.
-boton_instalador() {
-  python3 -I - "$OUT/ui.xml" "$PKG" <<'PY'
-import re, sys, xml.etree.ElementTree as ET
-sys.stdout.reconfigure(encoding='utf-8')
-try:
-    raiz = ET.parse(sys.argv[1]).getroot()
-except Exception:
-    sys.exit(0)
-padres = {hijo: padre for padre in raiz.iter() for hijo in padre}
-propio = sys.argv[2]
-orden = ['install anyway', 'install without scanning', 'instalar de todos modos', 'instalar sin analizar',
-         'install', 'update', 'instalar', 'actualizar', 'next', 'siguiente']
-
-def enfocado(n):
-    while n is not None:
-        if n.get('focused') == 'true':
-            return True
-        n = padres.get(n)
-    return False
-
-mejor = None
-for n in raiz.iter('node'):
-    if n.get('package') == propio:
-        continue
-    t = (n.get('text') or n.get('content-desc') or '').strip()
-    k = t.lower()
-    if k not in orden:
-        continue
-    m = re.findall(r'\d+', n.get('bounds') or '')
-    if len(m) != 4:
-        continue
-    x0, y0, x1, y1 = map(int, m)
-    cand = (orden.index(k), (x0 + x1) // 2, (y0 + y1) // 2, 'si' if enfocado(n) else 'no', n.get('package') or '?', t)
-    if mejor is None or cand[0] < mejor[0]:
-        mejor = cand
-if mejor:
-    print(*mejor[1:])
-PY
-}
 
 if [ ! -f "$VIEJA" ] || [ ! -f "$NUEVA" ]; then
   fallo "faltan las versiones vieja y nueva del APK para probar «Actualizar» (¿falló su compilación en el workflow?): $(ls LUZLINIS-TV*.apk 2>&1 | tr '\n' ' ')"

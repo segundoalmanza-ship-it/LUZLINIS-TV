@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LUZLINIS</string>
-
-    <!-- Servicio de accesibilidad opcional «Mantener inicio». Este texto lo muestra Android al activarlo. -->
-    <string name="inicio_fijo_nombre">Mantener LUZLINIS como inicio</string>
-    <string name="inicio_fijo_descripcion">Cuando pulsas Inicio y la TV abre su pantalla de inicio de fábrica, abre LUZLINIS en su lugar. Solo vigila qué pantalla se abre: no lee, no guarda y no envía nada de lo que ves en la TV.</string>
 </resources>

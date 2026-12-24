@@ -71,6 +71,7 @@ internal fun PanelFondo(
     oscurecido: Int,
     acciones: HomeAcciones,
     alElegirFoto: () -> Unit,
+    alSuiza: () -> Unit,
     alCerrar: () -> Unit,
 ) {
     val pantalla = LocalPantalla.current
@@ -78,10 +79,12 @@ internal fun PanelFondo(
     val peticionColores = remember { List(LuzBackgrounds.size) { FocusRequester() } }
     val peticionPaisajes = remember { List(paisajes.size) { FocusRequester() } }
     val peticionFoto = remember { FocusRequester() }
+    val peticionSuiza = remember { FocusRequester() }
     var rotulo by remember { mutableStateOf(fondo.nombreLargo) }
 
     val inicial = when {
         fondo.tipo == TipoFondo.FOTO && fotoGuardada -> peticionFoto
+        fondo.tipo == TipoFondo.SUIZA -> peticionSuiza
         fondo.tipo == TipoFondo.PAISAJE -> peticionPaisajes[fondo.indice.coerceIn(0, paisajes.size - 1)]
         else -> peticionColores[(if (fondo.tipo == TipoFondo.COLOR) fondo.indice else 0).coerceIn(0, LuzBackgrounds.size - 1)]
     }
@@ -104,7 +107,7 @@ internal fun PanelFondo(
         FocoInicial(inicial, clave = inicial)
 
         Etiqueta("Colores")
-        Spacer(Modifier.height(5.dp))
+        Spacer(Modifier.height(3.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (i in LuzBackgrounds.indices) {
                 val este = FondoElegido(TipoFondo.COLOR, i)
@@ -122,9 +125,23 @@ internal fun PanelFondo(
             }
         }
 
-        Spacer(Modifier.height(10.dp))
-        Etiqueta("Paisajes")
-        Spacer(Modifier.height(5.dp))
+        Spacer(Modifier.height(6.dp))
+        // A la derecha de «Paisajes»: las fotos reales de Suiza que vienen con la app (panel aparte).
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Etiqueta("Paisajes")
+            BotonLuz(
+                "Fotos de Suiza ›",
+                alSuiza,
+                peticion = peticionSuiza,
+                compacto = true,
+                marcado = fondo.tipo == TipoFondo.SUIZA,
+            )
+        }
+        Spacer(Modifier.height(3.dp))
         for (fila in 0 until 2) {
             if (fila > 0) Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -147,9 +164,9 @@ internal fun PanelFondo(
             }
         }
 
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(6.dp))
         Etiqueta("Tu foto")
-        Spacer(Modifier.height(5.dp))
+        Spacer(Modifier.height(3.dp))
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -173,7 +190,7 @@ internal fun PanelFondo(
             }
         }
 
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(6.dp))
         BasicText(
             text = rotulo,
             maxLines = 1,

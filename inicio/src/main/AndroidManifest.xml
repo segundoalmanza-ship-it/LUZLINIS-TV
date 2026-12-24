@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <!-- Android 11+: sin esto el servicio no «ve» cuáles son los inicios de fábrica de la TV ni si LUZLINIS está instalado. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <package android:name="com.luzlinis.tv" />
+    </queries>
+
+    <!-- Sin pantalla propia: no aparece en la lista de apps. Solo lleva el servicio «Mantener inicio» y una puerta para que
+         LUZLINIS le pida una pausa (para poder abrir el inicio de fábrica un rato). No pide ningún permiso. -->
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true">
+
+        <service
+            android:name=".InicioFijoService"
+            android:exported="true"
+            android:label="@string/inicio_fijo_nombre"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_inicio" />
+        </service>
+
+        <!-- Solo contesta si quien llama está firmado con la misma clave que este ayudante (es decir, LUZLINIS). -->
+        <provider
+            android:name=".PausaProvider"
+            android:authorities="com.luzlinis.tv.inicio.estado"
+            android:exported="true" />
+    </application>
+</manifest>

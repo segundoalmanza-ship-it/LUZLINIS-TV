@@ -10,6 +10,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -19,12 +20,16 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-/** Qué clase de fondo hay puesto: un color, un paisaje dibujado por la app o la foto de la persona. */
-internal enum class TipoFondo { COLOR, PAISAJE, FOTO }
+/** Qué clase de fondo hay puesto: un color, un paisaje dibujado por la app, una foto real de Suiza o la foto de la persona. */
+internal enum class TipoFondo { COLOR, PAISAJE, FOTO, SUIZA }
 
 @Immutable
 internal data class FondoElegido(val tipo: TipoFondo, val indice: Int = 0) {
@@ -34,6 +39,7 @@ internal data class FondoElegido(val tipo: TipoFondo, val indice: Int = 0) {
         get() = when (tipo) {
             TipoFondo.COLOR -> "color:$indice"
             TipoFondo.PAISAJE -> "paisaje:$indice"
+            TipoFondo.SUIZA -> "suiza:$indice"
             TipoFondo.FOTO -> "foto"
         }
 
@@ -42,6 +48,7 @@ internal data class FondoElegido(val tipo: TipoFondo, val indice: Int = 0) {
         get() = when (tipo) {
             TipoFondo.COLOR -> LuzBackgrounds.getOrElse(indice) { LuzBackgrounds[0] }.name
             TipoFondo.PAISAJE -> Paisaje.deIndice(indice).corto
+            TipoFondo.SUIZA -> "Suiza"
             TipoFondo.FOTO -> "Mi foto"
         }
 
@@ -50,6 +57,7 @@ internal data class FondoElegido(val tipo: TipoFondo, val indice: Int = 0) {
         get() = when (tipo) {
             TipoFondo.COLOR -> LuzBackgrounds.getOrElse(indice) { LuzBackgrounds[0] }.name
             TipoFondo.PAISAJE -> Paisaje.deIndice(indice).etiqueta
+            TipoFondo.SUIZA -> Suiza.deIndice(indice).etiqueta
             TipoFondo.FOTO -> "Tu foto"
         }
 
@@ -64,6 +72,7 @@ internal data class FondoElegido(val tipo: TipoFondo, val indice: Int = 0) {
             return when (trozos[0]) {
                 "color" -> if (i in LuzBackgrounds.indices) FondoElegido(TipoFondo.COLOR, i) else null
                 "paisaje" -> if (i in Paisaje.values().indices) FondoElegido(TipoFondo.PAISAJE, i) else null
+                "suiza" -> if (i in Suiza.fotos.indices) FondoElegido(TipoFondo.SUIZA, i) else null
                 else -> null
             }
         }
@@ -88,6 +97,19 @@ internal fun FondoPantalla(fondo: FondoElegido, foto: ImageBitmap?, oscurecido: 
             val ancho = minOf(pantalla.anchoPx, tope).coerceAtLeast(2)
             val alto = (ancho.toLong() * pantalla.altoPx / pantalla.anchoPx.coerceAtLeast(1)).toInt().coerceAtLeast(2)
             val imagen by rememberImagenPaisaje(Paisaje.deIndice(fondo.indice), ancho, alto, cachear = false)
+            ImagenDeFondo(imagen, ligero)
+            Velo(oscurecido)
+        } else if (fondo.tipo == TipoFondo.SUIZA) {
+            // Mientras se lee la foto (un instante) se ve el degradado de siempre; al cambiar de foto, la nueva aparece sobre la anterior.
+            Box(modifier = Modifier.fillMaxSize().degradadoSuave(LuzBackgrounds[0].colors))
+            val contexto = LocalContext.current
+            val tope = if (ligero) 1920 else 3840
+            val ancho = minOf(pantalla.anchoPx, tope).coerceAtLeast(2)
+            val imagen by produceState<ImageBitmap?>(null, fondo.indice, ancho) {
+                value = withContext(Dispatchers.IO) {
+                    Suiza.cargar(contexto, Suiza.deIndice(fondo.indice), ancho)?.asImageBitmap()
+                }
+            }
             ImagenDeFondo(imagen, ligero)
             Velo(oscurecido)
         } else if (fondo.tipo == TipoFondo.FOTO && foto != null) {
