@@ -2,8 +2,9 @@
 # Prueba en un emulador de Android TV. La ejecuta el workflow "Probar en emulador".
 # Instala el APK, lo abre y comprueba, manejándolo con un mando virtual (flechas, OK, Atrás, Menú, Inicio):
 # que arranca sin errores, el tiempo, las filas (canales, apps), la reproducción de canales,
-# «Mis apps» (favoritas y menú de cada app), el botón de Gemini (qué intentos hace y el aviso en pantalla cuando
-# la TV no abre ningún asistente), el apartado «Activar» y el ayudante «Mantener inicio»: comprueba que viene
+# «Mis apps» (favoritas y menú de cada app), el botón de Gemini (qué intentos hace y, desactivando a propósito la app de
+# Google de la TV, el aviso en pantalla que sale cuando ningún asistente se abre), el apartado «Activar» y el ayudante
+# «Mantener inicio»: comprueba que viene
 # dentro del APK, que la app lo instala por su cuenta con el instalador de Android sin que quede bloqueado
 # («ajustes restringidos»), que el servicio se enciende y que, al pulsar Inicio con el inicio de fábrica, vuelve LUZLINIS.
 # Prueba el apartado «Fondo» (colores, los 6 paisajes, oscurecer y la foto propia desde la galería de la TV)
@@ -1403,6 +1404,146 @@ if tiene "$f" 'Gemini'; then
   if en_launcher; then bien "el launcher sigue vivo tras pulsar Gemini"; else fallo "el launcher no está tras pulsar Gemini: $(cima)"; fi
 else
   fallo "no se llega con el mando a la franja de Gemini: $f"
+fi
+
+nota "== Gemini sin ningún asistente (el aviso en pantalla) =="
+# En el emulador sí hay un asistente y se abre, así que el aviso que sale cuando NINGUNO responde no se llega a ver en la sección anterior.
+# Es lo que verá quien tenga una TV que no deja llamar al asistente desde una app. Aquí se provoca a propósito: se desactiva la app de
+# Google de la TV (la que contesta al asistente) y, si otra app de asistente contestara a alguna de las órdenes que prueba el botón,
+# esa también. Al terminar se vuelve a activar todo.
+apagadas=""
+apagar_asistentes() {
+  local accion salida lista comp pkg
+  if adb shell pm disable-user --user 0 com.google.android.katniss > /dev/null 2>&1; then apagadas="com.google.android.katniss"; fi
+  sleep 2
+  for accion in android.intent.action.ASSIST android.intent.action.VOICE_ASSIST android.intent.action.SEARCH_LONG_PRESS android.speech.action.WEB_SEARCH android.intent.action.VOICE_COMMAND; do
+    salida=$(adb shell cmd package query-activities --brief -a "$accion" 2>&1 | tr -d '\r')
+    lista=$(echo "$salida" | grep -oE '[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+' | sort -u | tr '\n' ' ')
+    nota "   $accion → ${lista:-nadie}"
+    for comp in $lista; do
+      pkg="${comp%%/*}"
+      case "$pkg" in
+        *katniss* | *quicksearchbox* | *apps.bard* | *googleassistant* | *voicesearch* | *tvsearch*)
+          if adb shell pm disable-user --user 0 "$pkg" > /dev/null 2>&1; then
+            apagadas="$apagadas $pkg"
+            nota "   también se desactiva $pkg, que contestaba a $accion"
+          fi
+          ;;
+        *) nota "   $pkg contesta a $accion y no se toca" ;;
+      esac
+    done
+  done
+}
+# El aviso de «ningún asistente respondió»: qué dice, qué botones tiene, cómo responde el mando y cómo se cierra.
+comprobar_aviso_gemini() {
+  local v ff n m2 m3
+  v=$(ui)
+  echo "$v" > "$OUT/ui-15c-gemini-aviso.txt"
+  captura 15c-gemini-aviso
+  nota "lo que se ve en pantalla: $(textos_de "$v" 900)"
+  if tiene "$v" 'Gemini · asistente de voz' && tiene "$v" 'micrófono de tu mando'; then
+    bien "como nada se abrió, sale un aviso en pantalla que manda al botón del micrófono del mando"
+  else
+    fallo "nada se abrió y no salió el aviso en pantalla: $(textos_de "$v" 300)"
+  fi
+  if tiene "$v" 'Lo que probé'; then bien "el aviso cuenta qué se probó"; else fallo "el aviso no cuenta qué se probó"; fi
+  n=$(echo "$v" | grep '^TEXTOS' | tr '|' '\n' | grep -c '^ *· ')
+  if [ "${n:-0}" -ge 4 ]; then bien "el aviso lista un intento por línea ($n líneas)"; else fallo "el aviso lista pocos intentos ($n líneas): $(textos_de "$v" 600)"; fi
+  if echo "$v" | grep '^TEXTOS' | grep -qE 'no existe en esta TV|no se vio nada|la TV no lo permite|falló|se abrió y se cerró'; then
+    bien "el aviso dice qué pasó con cada intento"
+  else
+    fallo "el aviso no dice qué pasó con cada intento: $(textos_de "$v" 400)"
+  fi
+  if tiene "$v" 'Probar otra vez' && tiene "$v" 'Cerrar'; then bien "el aviso ofrece «Probar otra vez» y «Cerrar»"; else fallo "faltan botones en el aviso: $(textos_de "$v" 300)"; fi
+  ff=$(foco_de "$v")
+  if tiene "$ff" 'Probar otra vez'; then bien "el foco empieza en «Probar otra vez»"; else fallo "el foco no empieza en «Probar otra vez»: ${ff:-ninguno}"; fi
+
+  # «Probar otra vez» lo vuelve a probar todo y, como sigue sin haber asistente, vuelve a salir el aviso.
+  m2=$(marca_registro)
+  tecla KEYCODE_DPAD_CENTER 1
+  if esperar_gemini "$m2" 1 45; then
+    v=$(ui)
+    if tiene "$v" 'Gemini · asistente de voz'; then bien "«Probar otra vez» vuelve a probar y el aviso sale otra vez"; else fallo "tras «Probar otra vez» no volvió a salir el aviso: $(textos_de "$v" 300)"; fi
+    # «Cerrar» quita el aviso y el mando sigue respondiendo (el foco vuelve a algo del launcher).
+    if ir_a_boton 'Cerrar'; then
+      tecla KEYCODE_DPAD_CENTER 3
+      v=$(ui)
+      if tiene "$v" 'Lo que probé'; then fallo "«Cerrar» no quitó el aviso"; else bien "«Cerrar» quita el aviso"; fi
+      ff=$(foco_de "$v")
+      if [ -n "$ff" ]; then bien "al cerrar el aviso el foco vuelve a algo del launcher: $(echo "$ff" | cut -c1-90)"; else fallo "al cerrar el aviso no queda nada con el foco: el mando no respondería"; fi
+    else
+      fallo "no se llega al botón «Cerrar» del aviso"
+    fi
+  else
+    fallo "«Probar otra vez» no terminó de probar en 90 s: $(tail -n +"$((m2 + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //' | tr '\n' ';' | cut -c1-300)"
+  fi
+
+  # Atrás también cierra el aviso, y no saca de la pantalla de inicio.
+  if ir_a_boton 'Gemini'; then
+    m3=$(marca_registro)
+    tecla KEYCODE_DPAD_CENTER 1
+    if esperar_gemini "$m3" 1 45; then
+      v=$(ui)
+      if tiene "$v" 'Lo que probé'; then
+        tecla KEYCODE_BACK 3
+        v=$(ui)
+        if tiene "$v" 'Lo que probé'; then fallo "Atrás no cierra el aviso de Gemini"; else bien "Atrás cierra el aviso de Gemini"; fi
+        if en_launcher; then bien "tras cerrar el aviso con Atrás se sigue en el launcher"; else fallo "Atrás sacó del launcher: $(cima)"; fi
+      else
+        fallo "la tercera vez no salió el aviso de Gemini: $(textos_de "$v" 300)"
+      fi
+    else
+      fallo "la tercera vez el botón de Gemini no terminó en 90 s"
+    fi
+  else
+    fallo "no se vuelve a llegar con el mando a la franja de Gemini"
+  fi
+}
+apagar_asistentes
+if adb shell pm list packages -d 2> /dev/null | tr -d '\r' | grep -q 'com.google.android.katniss'; then
+  bien "la app de Google de la TV queda desactivada: ningún asistente podrá abrirse"
+else
+  info "no se pudo desactivar la app de Google de la TV: no se puede provocar el fallo de Gemini en este emulador"
+fi
+reiniciar
+f=$(foco_de "$(ui)")
+for _ in 1 2 3 4 5; do
+  tiene "$f" 'Gemini' && break
+  tecla KEYCODE_DPAD_UP 1
+  f=$(foco_de "$(ui)")
+done
+if tiene "$f" 'Gemini'; then
+  marca=$(marca_registro)
+  tecla KEYCODE_DPAD_CENTER 1
+  if esperar_gemini "$marca" 1 45; then
+    lg=$(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //')
+    nota "registro de Gemini sin asistente: $(echo "$lg" | tr '\n' ';' | cut -c1-900)"
+    ni=$(echo "$lg" | grep -c '^intento: ')
+    if echo "$lg" | grep -q '^ningún asistente respondió'; then
+      bien "sin asistente el botón de Gemini probó $ni forma(s) y acabó diciendo que ningún asistente respondió"
+      comprobar_aviso_gemini
+    elif echo "$lg" | grep -q '^se abrió: '; then
+      captura 15c-gemini-algo-se-abrio
+      info "con los asistentes desactivados algo se abrió igualmente ($(echo "$lg" | grep '^se abrió: ' | head -n 1)); no se pudo ver el aviso: $(cima)"
+    else
+      fallo "el registro de Gemini no termina ni con «se abrió» ni con «ningún asistente respondió»: $(echo "$lg" | tr '\n' ';' | cut -c1-300)"
+    fi
+  else
+    captura 15c-gemini-sin-asistente-sin-fin
+    fallo "sin asistente, el botón de Gemini no terminó en 90 s (ni se abrió nada ni salió el aviso): $(tail -n +"$((marca + 1))" "$OUT/registro.txt" | grep 'LuzGemini' | sed 's/^.*LuzGemini[^:]*: //' | tr '\n' ';' | cut -c1-400)"
+  fi
+  volver
+  if en_launcher; then bien "el launcher sigue vivo tras pulsar Gemini sin asistente"; else fallo "el launcher no está tras pulsar Gemini sin asistente: $(cima)"; fi
+else
+  fallo "no se llega con el mando a la franja de Gemini (sin asistente): $f"
+fi
+# Se vuelve a activar todo lo que se desactivó.
+for p in $apagadas; do adb shell pm enable "$p" > /dev/null 2>&1; done
+sleep 2
+if adb shell pm list packages -d 2> /dev/null | tr -d '\r' | grep -q 'com.google.android.katniss'; then
+  fallo "la app de Google de la TV no se pudo volver a activar"
+else
+  bien "la app de Google de la TV vuelve a estar activa"
 fi
 
 nota "== Entradas HDMI =="
