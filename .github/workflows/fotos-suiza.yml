@@ -1,0 +1,64 @@
+name: Bajar fotos de Suiza
+
+# Baja de Wikimedia Commons las fotos libres de Suiza que la app usa como fondos de pantalla (la lista está en
+# .github/fotos-suiza.json) y las deja en la rama temporal claude/fotos-suiza-listas, con el autor y la licencia de cada una.
+# Se hace aquí porque el servidor de GitHub llega a Wikimedia. Las fotos se recortan a 16:9 y se reducen después.
+#
+# Se lanza al subir cambios a la rama claude/fotos-suiza o a mano (pestaña Actions → "Bajar fotos de Suiza" → Run workflow).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "claude/fotos-suiza"
+    paths:
+      - ".github/workflows/fotos-suiza.yml"
+      - ".github/scripts/fotos-suiza.py"
+      - ".github/fotos-suiza.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos-suiza
+  cancel-in-progress: true
+
+jobs:
+  bajar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Preparar Python con Pillow
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet pillow
+
+      - name: Bajar las fotos
+        run: /tmp/venv/bin/python .github/scripts/fotos-suiza.py descargadas
+
+      - name: Publicar las fotos en la rama temporal claude/fotos-suiza-listas
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f descargadas/listado.json ] || { echo "No hay nada que publicar"; exit 0; }
+          rm -rf /tmp/listas && mkdir -p /tmp/listas
+          cp descargadas/* /tmp/listas/
+          cd /tmp/listas
+          git init -q -b claude/fotos-suiza-listas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Fotos de Suiza bajadas de Wikimedia Commons (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/claude/fotos-suiza-listas
+
+      - name: Guardar las fotos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fotos-suiza
+          path: descargadas/
+          if-no-files-found: ignore

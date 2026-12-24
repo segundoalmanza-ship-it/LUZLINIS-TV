@@ -1,0 +1,113 @@
+{
+ "comentario": "Fotos de Suiza de Wikimedia Commons que se bajan para usarlas de fondo de pantalla. El programa .github/scripts/fotos-suiza.py comprueba la licencia de cada una al bajarla.",
+ "fotos": [
+  {
+   "id": "matterhorn-grindjisee",
+   "archivo": "CH.VS.Zermatt Sunnegga Grindjisee Matterhorn 9034 16x9-R 16K.jpg"
+  },
+  {
+   "id": "matterhorn-zermatt",
+   "archivo": "CH.VS.Zermatt 2021-10-17 Matterhorn 8726.jpg"
+  },
+  {
+   "id": "arpitetta",
+   "archivo": "Lac d'Arpitetta, Besso et Glacier de Moming.jpg"
+  },
+  {
+   "id": "bietschhorn",
+   "archivo": "Hameau et Bietschhorn, Weritzstafel, Valais.jpg"
+  },
+  {
+   "id": "crosets",
+   "archivo": "Chapelle des Crosets et dents du Midi.jpg"
+  },
+  {
+   "id": "chillon-dents-du-midi",
+   "archivo": "001 Chateau de Chillon and Dents du Midi Photo by Giles Laurent.jpg"
+  },
+  {
+   "id": "schilthorn",
+   "archivo": "Schilthorn with Bernese Alps, 2012 August.jpg"
+  },
+  {
+   "id": "lucerna",
+   "archivo": "CH.LU.Luzern Kapellbrücke 01 16x9-R 16384x9216.jpg"
+  },
+  {
+   "id": "siebenbrunnen",
+   "archivo": "CH.BE.Lenk-im-Simmental 2022-06-30 Siebenbrunnen-Falls 8900 16x9-R 8K.jpg"
+  },
+  {
+   "id": "leman-desde-chillon",
+   "archivo": "Lake Geneva from Chillon Castle.jpg"
+  },
+  {
+   "id": "aescher",
+   "archivo": "Aescher-Wildkirchli 20210528 01.jpg"
+  },
+  {
+   "id": "gornergrat",
+   "archivo": "Gornergrat in Wallis, Switzerland, 2012 August.jpg"
+  },
+  {
+   "id": "grammont",
+   "archivo": "Sommet du Grammont.jpg"
+  },
+  {
+   "id": "taney",
+   "archivo": "Lac de Taney depuis Taney.jpg"
+  },
+  {
+   "id": "veysonnaz",
+   "archivo": "Veysonnaz depuis Nendaz - 2023.jpg"
+  },
+  {
+   "id": "morteratsch",
+   "archivo": "Gletsjerpad naar de Morteratschgletsjer 12-09-2019. (d.j.b) 16.jpg"
+  },
+  {
+   "id": "valere-sion",
+   "archivo": "Valère castle in Sion, Switzerland, Photo by Giles Laurent.jpg"
+  },
+  {
+   "id": "lucomagno",
+   "archivo": "Lukmanierpass, Passo del Lucomagno. 20-09-2022. (actm.) 04.jpg"
+  },
+  {
+   "id": "pilatus",
+   "archivo": "Esel-Pilatus Kulm.jpg"
+  },
+  {
+   "id": "gimmelwald",
+   "archivo": "Gimmelwald-Grütschalp 29.07.2009 16-04-06.JPG"
+  },
+  {
+   "id": "gornergrat-panorama",
+   "archivo": "Panorama vom Gornergrat-Zermatt.jpg"
+  },
+  {
+   "id": "breil",
+   "archivo": "Breil-Brigels, Lag da Breil- Flem. 23-09-2022. (d.j.b) 04.jpg"
+  },
+  {
+   "id": "sils-maria",
+   "archivo": "2011-08-01 10-31-42 Switzerland Segl-Maria.jpg"
+  },
+  {
+   "id": "matterhorn-atardecer",
+   "archivo": "Matterhorn sunset 2016 (Unsplash).jpg"
+  },
+  {
+   "id": "matterhorn-invierno",
+   "archivo": "Matterhorn, March 2019 (01).jpg"
+  },
+  {
+   "id": "cresta-signal",
+   "archivo": "Aux aurores sur la Cresta Signal.jpg"
+  },
+  {
+   "id": "valere-haut-de-cry",
+   "archivo": "Château de Valère et Haut de Cry - juillet 2022.jpg"
+  }
+ ]
+}
