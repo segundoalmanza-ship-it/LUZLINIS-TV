@@ -123,3 +123,24 @@ OK    al quitar la foto vuelve el fondo Atardecer
 tras pulsar «Buscar en archivos»: topResumedActivity=ActivityRecord{323c840 u0 com.luzlinis.tv/.MainActivity t18}
 INFO  «Buscar en archivos» no abrió ningún explorador (esta TV de prueba puede no tenerlo)
 == Fondo: fotos reales de Suiza (Wikimedia Commons) ==
+OK    el panel «Fondo» ofrece el botón «Fotos de Suiza»
+OK    el mando llega al botón «Fotos de Suiza»
+panel de Suiza: TEXTOS Fotos de Suiza | Cervino y lago Grindjisee (Zermatt) | Foto: Roy Egloff · CC BY-SA 4.0 · Wikimedia Commons | Lucerna: puente de la Capilla | Castillo de Chillon y Dents du Midi | Lago d'Arpitetta (Valais) | Cervino en invierno | Posada Äscher (Appenzell) | Cervino y lago Grindjisee (Zermatt) | Oscurecer: Normal | Volver
+OK    se abre el panel «Fotos de Suiza» con el crédito de la foto, «Oscurecer» y «Volver»
+OK    la primera foto enseña su crédito: autor, licencia y de dónde viene
+elementos pulsables a la vista en el panel: 8
+OK    el foco empieza en la primera foto
+OK    ABAJO recorre las filas de la cuadrícula hasta la penúltima foto (7 pulsaciones)
+OK    DERECHA llega a la última foto («Sils Maria») y enseña su crédito
+OK    al pulsar OK, la foto se carga para el fondo: foto cargada: sils 1920x1080
+OK    la foto elegida lleva la marca ✓ y el panel sigue abierto
+OK    ninguna foto ni miniatura dio error de lectura
+memoria con una foto de Suiza de fondo:  Java Heap: 7776 22724; Native Heap: 46696 47584; Graphics: 0 0; TOTAL PSS: 71485 TOTAL RSS: 166344 TOTAL SWAP PSS: 433;
+OK    «Oscurecer» funciona también dentro de «Fotos de Suiza»
+OK    «Volver» lleva al panel «Fondo»
+OK    con una foto de Suiza de fondo, el foco del panel «Fondo» empieza en «Fotos de Suiza»
+OK    la foto de Suiza queda de fondo («Fondo: Suiza»)
+OK    la foto de Suiza se conserva al reiniciar
+OK    al reabrir «Fotos de Suiza», el foco está en la foto puesta de fondo
+OK    elegir un color después de una foto de Suiza vuelve a poner el color
+== Abrir una app desde una tarjeta ==
