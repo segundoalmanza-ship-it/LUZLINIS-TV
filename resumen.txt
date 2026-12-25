@@ -459,3 +459,43 @@ OK    [Pequeño] ningún texto de la barra de arriba se corta
 OK    [Pequeño] con el mando se llega al botón «Actualizar»
 OK    el tamaño vuelve a «Normal» y la pantalla principal se ve
 == Actualizar desde la propia app ==
+-- A) con la versión más nueva instalada, «Actualizar» tiene que decir que ya está al día --
+instalada la versión «nueva» (número de versión enorme): Success · versionName=0.3.2000000000
+OK    con la versión más nueva instalada, «Actualizar» dice que ya está al día
+el panel dice: TEXTOS Actualizar LUZLINIS | Ya tienes la última versión (0.3.2000000000) | Cuando se publique una versión nueva, entra otra vez en este apartado: la busca al abrirse. LUZLINIS no mira por su cuenta: solo busca cuando abres este apartado. | Buscar otra vez | Cerrar | Solo se descarga de GitHub (segundoalmanza-ship-it/LUZLINIS-TV) y nada se instala sin que lo confirmes en Android.
+OK    el panel lleva su título
+OK    «Buscar otra vez» vuelve a comprobar (2 comprobaciones en el registro de la app)
+   12-25 06:05:13.304 I/LuzActualizar(30679): comprobando: instalada=0.3.2000000000 (2000000000)
+   12-25 06:05:13.711 I/LuzActualizar(30679): redirección 0 -> release-assets.githubusercontent.com
+   12-25 06:05:13.840 I/LuzActualizar(30679): descargado: 1383427 bytes
+   12-25 06:05:14.132 I/LuzActualizar(30679): publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+   12-25 06:05:18.936 I/LuzActualizar(30679): comprobando: instalada=0.3.2000000000 (2000000000)
+   12-25 06:05:18.954 I/LuzActualizar(30679): redirección 0 -> release-assets.githubusercontent.com
+   12-25 06:05:19.087 I/LuzActualizar(30679): descargado: 1383427 bytes
+   12-25 06:05:19.425 I/LuzActualizar(30679): publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+-- B) con una versión vieja instalada: encuentra la publicada y se instala encima desde la propia app --
+instalada la versión «vieja» (número de versión 1): Success · versionName=0.3.1
+OK    con la versión vieja instalada, «Actualizar» encuentra una versión más nueva en GitHub
+el panel dice: TEXTOS Actualizar LUZLINIS | Hay una versión nueva: 0.3.41 (tienes la 0.3.1) | Se instala encima de esta: no hace falta desinstalar ni bajarla con Downloader, y se conservan tus ajustes, favoritas y fondos. Android te pedirá que confirmes. Al terminar, pulsa «Abrir» o entra otra vez en LUZLINIS. | Primero Android necesita tu permiso para que LUZLINIS instale apps (se da una sola vez): | 1 | Pulsa «1 · Dar permiso», busca «LUZLINIS» y activa «Permitir de esta fuente». | 2 | Vuelve atrás y pulsa «2 · Instalar ahora». | 1 · Dar permiso | 2 · Instalar ahora | Cerrar | Solo se desc
+el panel anuncia la versión 0.3.41; en el emulador está la 0.3.1
+OK    dice cuál es la versión instalada (0.3.1)
+OK    sin el permiso de Android para instalar apps, el apartado enseña «1 · Dar permiso»
+permiso «instalar apps desconocidas» ahora: No operations.
+INFO  este emulador tiene la pantalla de Ajustes para ese permiso
+OK    el foco empieza en «1 · Dar permiso»
+tras pulsar «1 · Dar permiso»: topResumedActivity=ActivityRecord{b6804bd u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t75}
+lo que se ve ahora: TEXTOS Install unknown apps | Your device and personal data are more vulnerable to attack by apps from unknown sources. You agree that you are solely responsible for any damage to your device or loss of data that may result from using these apps. | LUZLINIS | Not allowed
+permiso «instalar apps desconocidas» tras darlo: REQUEST_INSTALL_PACKAGES: allow
+OK    al volver, el panel ya sabe que hay permiso y enseña «Instalar ahora»
+OK    el foco está en «Instalar ahora»
+primer plano tras «Instalar ahora»: topResumedActivity=ActivityRecord{4e734a9 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t76}
+   instalador de Android (com.google.android.packageinstaller): pulsado «Update» con un toque en pantalla
+tras el instalador: primer plano topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5} · TEXTOS Hulu | Only Murders in London | Season 6 • Mystery dramedy • New episodes on Tues. | The true crime podcasters travel across the pond to solve another murder amid eccentric suspects | Google Play Movies & TV is becoming Shop A faster and more streamlined way to buy and rent or access purc
+   12-25 06:06:27.898 I/LuzActualizar(31282): sesión de instalación 914068485 (1383427 bytes)
+   12-25 06:06:27.949 I/LuzActualizar(31282): Android responde: estado=-1 sesion=914068485 detalle=-
+   12-25 06:06:27.962 I/LuzActualizar(31282): se abrió la ventana de confirmación de Android
+   12-25 06:06:36.504 I/LuzActualizar(31903): Android responde: estado=0 sesion=914068485 detalle=INSTALL_SUCCEEDED: Session installed
+OK    la app se actualizó desde sí misma, sin desinstalar: de 0.3.1 a 0.3.41 (la que anunciaba el panel)
+OK    la app actualizada arranca y se queda delante
+la app actualizada dice (registro): 22 líneas de «Actualizar» en total
+== Estado final ==
