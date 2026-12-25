@@ -373,3 +373,16 @@ OK    al quitar una app de favoritas el foco se queda en esa app (Play Store)
 tras ocultar «Play Games» el foco está en: Play Store
 OK    al ocultar una app el foco pasa a la que ocupa su sitio (Play Store)
 == «Probar mando» y la tecla Menú ==
+OK    la tecla Menú, estando en un botón de arriba, abre «Mis apps»
+OK    Atrás cierra «Mis apps»
+OK    el mando llega a la tarjeta «Probar mando»
+OK    se abre «Probar el mando»
+botones marcados: 10 de 10 (falta «Atrás», que se prueba ahora) · Última tecla: DPAD_CENTER (código 23) · repetida 1 veces 
+OK    «Probar el mando» marca los 10 botones que se han pulsado
+OK    el primer Atrás se anota y avisa de que hay que pulsarlo otra vez
+OK    el segundo Atrás cierra «Probar el mando»
+== Recorrido sin trampas: de arriba abajo y vuelta (con la fila de entradas HDMI) ==
+abajo del todo: 🔄 / Actualizar
+OK    con ABAJO se llega al final de la pantalla (6 pulsaciones)
+OK    con ARRIBA se vuelve a la barra de arriba (5 pulsaciones)
+== Cientos de pulsaciones aleatorias (con la fila de entradas HDMI) ==
