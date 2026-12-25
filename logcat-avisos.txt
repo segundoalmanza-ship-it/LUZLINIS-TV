@@ -1,0 +1,800 @@
+12-25 05:16:12.141 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.media' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.142 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877432/cgroup.freeze
+12-25 05:16:12.142 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.142 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877432/cgroup.freeze
+12-25 05:16:12.142 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.145 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app10"
+12-25 05:16:12.160 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.162 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.163 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:12.193 W/Looper  (  464): Slow dispatch took 104ms android.fg h=android.os.Handler c=<recycled PooledLambda@b895dda> m=0
+12-25 05:16:12.193 W/Looper  (  464): Slow delivery took 224ms android.fg h=android.os.Handler c=<recycled PooledLambda@4b1920b> m=0
+12-25 05:16:12.198 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:12.210 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:12.215 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:12.218 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10136/cgroup.freeze
+12-25 05:16:12.219 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.224 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10136/cgroup.freeze
+12-25 05:16:12.224 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.252 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:12.255 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877433/cgroup.freeze
+12-25 05:16:12.255 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.256 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877433/cgroup.freeze
+12-25 05:16:12.256 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.268 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app11"
+12-25 05:16:12.300 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:12.318 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.319 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.320 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:12.331 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.android.i18n' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.331 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.android.virt' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.331 E/Finsky  ( 5348): [2] albs failed GRPC call!
+12-25 05:16:12.331 E/Finsky  ( 5348): java.lang.UnsupportedOperationException: Unauth not supported in gRPC BrowseService.
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at aavl.s(PG:21)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at pko.c(PG:276)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at hvm.b(PG:191)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at hvm.a(PG:69)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at atuf.cH(PG:15)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at apoe.eJ(PG:29)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at apoe.eA(PG:12)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at apoe.eB(PG:5)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at pkn.b(PG:76)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at pkn.a(PG:56)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at msu.b(PG:25)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at aung.x(PG:6)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at auuf.run(PG:109)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at ao.run(PG:128)
+12-25 05:16:12.331 E/Finsky  ( 5348): 	at java.lang.Thread.run(Thread.java:1012)
+12-25 05:16:12.338 E/Finsky  ( 5348): [64] ItemStore: getItems RPC failed for item com.luzlinis.prueba.app40
+12-25 05:16:12.339 W/Searchables(  464): No web search activity found
+12-25 05:16:12.364 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.375 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.377 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app12"
+12-25 05:16:12.382 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:12.406 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app13"
+12-25 05:16:12.417 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:12.421 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.appsearch' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.426 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.configinfrastructure' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.433 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app13
+12-25 05:16:12.445 W/Looper  (  464): Drained
+12-25 05:16:12.467 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:12.467 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:12.469 W/Searchables(  464): No web search activity found
+12-25 05:16:12.472 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app13
+12-25 05:16:12.480 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10137/cgroup.freeze
+12-25 05:16:12.480 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.482 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10137/cgroup.freeze
+12-25 05:16:12.482 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.492 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app14
+12-25 05:16:12.500 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.android.apex.cts.shim' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.501 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.resolv' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.502 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.sdkext' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.503 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.art' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.525 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.uwb' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.537 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:12.538 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:12.540 W/Searchables(  464): No web search activity found
+12-25 05:16:12.545 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app14
+12-25 05:16:12.548 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app14"
+12-25 05:16:12.557 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877434/cgroup.freeze
+12-25 05:16:12.557 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.558 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877434/cgroup.freeze
+12-25 05:16:12.558 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.582 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.582 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.583 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:12.607 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app15
+12-25 05:16:12.647 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.runtime' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.650 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app15
+12-25 05:16:12.659 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:12.661 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:12.671 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:12.675 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.adservices' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.681 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.scheduling' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.685 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:12.686 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:12.695 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.mediaprovider' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.696 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.permission' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.696 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10138/cgroup.freeze
+12-25 05:16:12.701 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.neuralnetworks' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.702 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.tethering' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.703 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.btservices' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.704 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.709 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.adbd' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.710 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.rkpd' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.710 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10138/cgroup.freeze
+12-25 05:16:12.710 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.716 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.wifi' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.716 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.conscrypt' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.722 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:12.733 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app11' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.733 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app12' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.734 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app13' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.734 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app14' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.734 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app15' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.735 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app16' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.742 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877435/cgroup.freeze
+12-25 05:16:12.742 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.743 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877435/cgroup.freeze
+12-25 05:16:12.743 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.757 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app15"
+12-25 05:16:12.770 W/Searchables(  464): No web search activity found
+12-25 05:16:12.775 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:12.786 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:12.796 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.vndk.v34' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.798 E/Finsky  ( 5348): [2] [Counters] attempted to use a non-positive increment for: 9200
+12-25 05:16:12.822 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app16
+12-25 05:16:12.826 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.google.android.gms.supervision
+12-25 05:16:12.830 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:12.834 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:12.837 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.vndk.v34' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.847 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:12.848 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:12.854 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10139/cgroup.freeze
+12-25 05:16:12.854 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.856 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10139/cgroup.freeze
+12-25 05:16:12.856 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.866 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.devicelock' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:12.868 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app16
+12-25 05:16:12.884 W/Searchables(  464): No web search activity found
+12-25 05:16:12.902 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.902 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:12.912 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:12.920 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:12.952 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:12.960 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877436/cgroup.freeze
+12-25 05:16:12.960 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:12.961 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877436/cgroup.freeze
+12-25 05:16:12.962 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:12.965 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.gallery3d
+12-25 05:16:12.969 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:13.005 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.005 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.android.apex.cts.shim' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.007 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.007 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:13.016 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:13.017 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:13.028 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10140/cgroup.freeze
+12-25 05:16:13.028 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.035 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10140/cgroup.freeze
+12-25 05:16:13.035 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.041 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app16"
+12-25 05:16:13.061 W/Looper  (  464): Slow delivery took 220ms android.fg h=android.os.Handler c=<recycled PooledLambda@8aee12e> m=0
+12-25 05:16:13.075 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app17
+12-25 05:16:13.085 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app17
+12-25 05:16:13.091 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:13.096 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app18
+12-25 05:16:13.104 W/Searchables(  464): No web search activity found
+12-25 05:16:13.130 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877437/cgroup.freeze
+12-25 05:16:13.130 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.132 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877437/cgroup.freeze
+12-25 05:16:13.132 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.133 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app17"
+12-25 05:16:13.155 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app18
+12-25 05:16:13.159 W/Looper  (  464): Drained
+12-25 05:16:13.159 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.160 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.161 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:13.205 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:13.208 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:13.208 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:13.219 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10141/cgroup.freeze
+12-25 05:16:13.219 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.221 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10141/cgroup.freeze
+12-25 05:16:13.221 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.289 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:13.291 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:13.306 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:13.307 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:13.320 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app19
+12-25 05:16:13.324 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.android.virt' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.330 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877438/cgroup.freeze
+12-25 05:16:13.330 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.330 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877438/cgroup.freeze
+12-25 05:16:13.334 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.336 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10142/cgroup.freeze
+12-25 05:16:13.336 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.337 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10142/cgroup.freeze
+12-25 05:16:13.337 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.345 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app18"
+12-25 05:16:13.356 W/system_server(  464): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCorePano.apk' with 1 weak references
+12-25 05:16:13.372 W/Searchables(  464): No web search activity found
+12-25 05:16:13.376 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.android.i18n' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.404 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:13.420 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.google.android.runtime' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.422 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877439/cgroup.freeze
+12-25 05:16:13.422 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.422 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877439/cgroup.freeze
+12-25 05:16:13.422 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.440 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:13.451 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:13.451 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:13.452 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:13.484 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.485 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.485 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:13.515 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app12' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.515 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app13' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.515 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app14' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.515 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app15' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.522 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app20' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.522 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app21' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.525 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:13.528 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:13.540 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.541 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.541 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:13.563 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10143/cgroup.freeze
+12-25 05:16:13.563 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.564 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10143/cgroup.freeze
+12-25 05:16:13.564 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.565 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app16' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.565 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app17' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.565 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app18' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.565 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app19' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.571 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app09' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.578 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app10' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.579 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app11' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.580 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877440/cgroup.freeze
+12-25 05:16:13.580 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.580 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877440/cgroup.freeze
+12-25 05:16:13.581 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.583 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app12' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.591 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app13' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.630 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:13.630 W/Looper  (  464): Slow dispatch took 130ms android.fg h=android.os.Handler c=<recycled PooledLambda@1d06df1> m=0
+12-25 05:16:13.631 W/Looper  (  464): Slow delivery took 311ms android.fg h=android.os.Handler c=<recycled PooledLambda@a46dd6> m=0
+12-25 05:16:13.632 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app14' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.633 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app15' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.634 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app16' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.635 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app17' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.637 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app18' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.638 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app19' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.638 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app20' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.650 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:13.658 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:13.659 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:13.661 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.662 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.662 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:13.668 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app21' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.676 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10144/cgroup.freeze
+12-25 05:16:13.676 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.677 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10144/cgroup.freeze
+12-25 05:16:13.677 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.760 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app19
+12-25 05:16:13.769 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app20
+12-25 05:16:13.776 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:13.799 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:13.808 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:13.809 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app20
+12-25 05:16:13.815 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877441/cgroup.freeze
+12-25 05:16:13.815 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.817 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877441/cgroup.freeze
+12-25 05:16:13.817 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.822 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:13.822 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app21
+12-25 05:16:13.825 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.google.android.gms.supervision
+12-25 05:16:13.836 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app21
+12-25 05:16:13.838 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:13.841 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app19"
+12-25 05:16:13.849 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app20"
+12-25 05:16:13.854 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10145/cgroup.freeze
+12-25 05:16:13.854 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.856 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10145/cgroup.freeze
+12-25 05:16:13.857 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.883 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.885 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:13.887 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:13.888 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app22' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:13.891 W/Looper  (  464): Drained
+12-25 05:16:13.905 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app21"
+12-25 05:16:13.905 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app22
+12-25 05:16:13.910 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app22
+12-25 05:16:13.912 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app23
+12-25 05:16:13.941 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.gallery3d
+12-25 05:16:13.949 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877442/cgroup.freeze
+12-25 05:16:13.949 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:13.950 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877442/cgroup.freeze
+12-25 05:16:13.950 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:13.952 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app23
+12-25 05:16:13.997 W/System  ( 3611): A resource failed to call CursorWrapperInner.close. 
+12-25 05:16:14.006 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:14.007 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:14.041 W/Looper  (  464): Slow delivery took 224ms main h=android.os.Handler c=com.android.server.tv.TvRemoteProviderWatcher$2@9d48c6b m=0
+12-25 05:16:14.074 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:14.077 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:14.084 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.108 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app23' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:14.115 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10146/cgroup.freeze
+12-25 05:16:14.116 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.119 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.119 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:14.130 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app22"
+12-25 05:16:14.132 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.133 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10146/cgroup.freeze
+12-25 05:16:14.133 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.135 W/Searchables(  464): No web search activity found
+12-25 05:16:14.169 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:14.178 W/Looper  (  464): Drained
+12-25 05:16:14.192 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:14.192 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:14.199 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app23"
+12-25 05:16:14.245 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app24
+12-25 05:16:14.251 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:14.251 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877443/cgroup.freeze
+12-25 05:16:14.251 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.254 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877443/cgroup.freeze
+12-25 05:16:14.254 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.257 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app24
+12-25 05:16:14.266 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:14.284 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.285 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.285 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:14.289 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app24' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:14.336 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.339 W/Searchables(  464): No web search activity found
+12-25 05:16:14.344 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app24"
+12-25 05:16:14.344 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:14.346 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:14.355 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10147/cgroup.freeze
+12-25 05:16:14.356 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.358 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10147/cgroup.freeze
+12-25 05:16:14.358 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.371 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:14.389 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app25' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:14.390 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.392 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.393 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:14.426 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.427 W/Searchables(  464): No web search activity found
+12-25 05:16:14.431 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.432 W/Searchables(  464): No web search activity found
+12-25 05:16:14.435 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.436 W/Searchables(  464): No web search activity found
+12-25 05:16:14.445 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app25
+12-25 05:16:14.463 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877444/cgroup.freeze
+12-25 05:16:14.463 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.475 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877444/cgroup.freeze
+12-25 05:16:14.475 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.500 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app25
+12-25 05:16:14.520 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.531 W/Searchables(  464): No web search activity found
+12-25 05:16:14.543 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.544 W/Searchables(  464): No web search activity found
+12-25 05:16:14.556 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:14.557 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:14.561 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app25"
+12-25 05:16:14.563 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:14.564 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:14.568 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10148/cgroup.freeze
+12-25 05:16:14.568 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.569 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10148/cgroup.freeze
+12-25 05:16:14.569 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.582 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:14.606 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.606 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.608 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:14.612 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app26
+12-25 05:16:14.623 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app26' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:14.635 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app26
+12-25 05:16:14.696 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:14.709 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877445/cgroup.freeze
+12-25 05:16:14.709 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.711 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877445/cgroup.freeze
+12-25 05:16:14.711 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.719 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:14.724 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:14.727 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:14.733 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10149/cgroup.freeze
+12-25 05:16:14.733 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.733 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10149/cgroup.freeze
+12-25 05:16:14.733 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.746 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:14.748 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app27
+12-25 05:16:14.752 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:14.772 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app27
+12-25 05:16:14.795 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.795 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:14.795 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:14.796 W/Searchables(  464): No web search activity found
+12-25 05:16:14.807 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app26"
+12-25 05:16:14.810 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app27' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:14.838 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:14.846 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877446/cgroup.freeze
+12-25 05:16:14.847 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.849 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877446/cgroup.freeze
+12-25 05:16:14.849 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.851 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:14.863 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.google.android.gms.supervision
+12-25 05:16:14.873 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:14.877 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10150/cgroup.freeze
+12-25 05:16:14.877 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.879 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10150/cgroup.freeze
+12-25 05:16:14.880 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.891 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app27"
+12-25 05:16:14.919 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.gallery3d
+12-25 05:16:14.953 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app28
+12-25 05:16:14.962 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877447/cgroup.freeze
+12-25 05:16:14.964 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:14.970 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877447/cgroup.freeze
+12-25 05:16:14.970 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:14.999 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:15.031 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:15.032 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.034 W/Searchables(  464): No web search activity found
+12-25 05:16:15.040 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.041 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:15.050 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:15.053 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app28' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:15.053 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:15.055 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:15.057 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10151/cgroup.freeze
+12-25 05:16:15.058 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.059 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10151/cgroup.freeze
+12-25 05:16:15.059 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.079 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:15.131 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app28
+12-25 05:16:15.136 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:15.137 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:15.140 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877448/cgroup.freeze
+12-25 05:16:15.140 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.141 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877448/cgroup.freeze
+12-25 05:16:15.142 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.146 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:15.157 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app29
+12-25 05:16:15.191 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10152/cgroup.freeze
+12-25 05:16:15.192 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.192 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app29
+12-25 05:16:15.193 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10152/cgroup.freeze
+12-25 05:16:15.193 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.199 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.199 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.199 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:15.205 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app29' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:15.221 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:15.232 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app28"
+12-25 05:16:15.260 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app29"
+12-25 05:16:15.289 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:15.296 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:15.307 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877449/cgroup.freeze
+12-25 05:16:15.307 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.307 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877449/cgroup.freeze
+12-25 05:16:15.307 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.320 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.325 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.325 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:15.327 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app30' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:15.330 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:15.347 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:15.353 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app30"
+12-25 05:16:15.356 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10153/cgroup.freeze
+12-25 05:16:15.356 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.358 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10153/cgroup.freeze
+12-25 05:16:15.358 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.378 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:15.382 W/Looper  (  464): Slow delivery took 215ms android.fg h=android.os.Handler c=<recycled PooledLambda@f94ddf8> m=0
+12-25 05:16:15.390 W/Searchables(  464): No web search activity found
+12-25 05:16:15.414 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.414 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:15.419 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877450/cgroup.freeze
+12-25 05:16:15.419 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.422 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877450/cgroup.freeze
+12-25 05:16:15.422 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.423 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.425 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app31' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:15.466 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:15.467 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:15.478 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:15.486 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:15.490 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:15.491 W/Searchables(  464): No web search activity found
+12-25 05:16:15.501 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10154/cgroup.freeze
+12-25 05:16:15.501 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.502 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10154/cgroup.freeze
+12-25 05:16:15.502 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.530 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:15.545 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877451/cgroup.freeze
+12-25 05:16:15.545 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.552 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877451/cgroup.freeze
+12-25 05:16:15.552 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.554 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app31"
+12-25 05:16:15.564 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:15.567 W/Searchables(  464): No web search activity found
+12-25 05:16:15.584 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:15.593 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.593 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.594 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:15.599 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:15.608 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app32' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:15.610 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app30
+12-25 05:16:15.615 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:15.619 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10155/cgroup.freeze
+12-25 05:16:15.619 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.620 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10155/cgroup.freeze
+12-25 05:16:15.620 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.629 W/Looper  (  464): Drained
+12-25 05:16:15.688 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app30
+12-25 05:16:15.729 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app31
+12-25 05:16:15.734 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877452/cgroup.freeze
+12-25 05:16:15.734 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.735 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app31
+12-25 05:16:15.736 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877452/cgroup.freeze
+12-25 05:16:15.736 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.738 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app32
+12-25 05:16:15.741 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app32
+12-25 05:16:15.746 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:15.751 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:15.771 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app33
+12-25 05:16:15.778 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:15.788 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.google.android.gms.supervision
+12-25 05:16:15.792 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app33
+12-25 05:16:15.800 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.801 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:15.801 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:15.804 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app33' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:15.809 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.gallery3d
+12-25 05:16:15.858 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:15.859 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:15.903 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app32"
+12-25 05:16:15.913 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:15.916 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:15.917 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:15.917 E/AtomicFile(  464): Failed to rename /data/system/cachequota.xml.new to /data/system/cachequota.xml
+12-25 05:16:15.929 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:15.932 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10156/cgroup.freeze
+12-25 05:16:15.932 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.932 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10156/cgroup.freeze
+12-25 05:16:15.932 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.950 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app34
+12-25 05:16:15.952 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app33"
+12-25 05:16:15.954 W/Searchables(  464): No web search activity found
+12-25 05:16:15.968 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app34
+12-25 05:16:15.974 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877453/cgroup.freeze
+12-25 05:16:15.974 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:15.975 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877453/cgroup.freeze
+12-25 05:16:15.975 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:15.990 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.011 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:16.016 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:16.017 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:16.042 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.047 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.047 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:16.061 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app34' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.093 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10157/cgroup.freeze
+12-25 05:16:16.093 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.094 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10157/cgroup.freeze
+12-25 05:16:16.094 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.103 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app35
+12-25 05:16:16.111 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app35
+12-25 05:16:16.131 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app34"
+12-25 05:16:16.132 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.165 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877454/cgroup.freeze
+12-25 05:16:16.165 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.166 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877454/cgroup.freeze
+12-25 05:16:16.166 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.178 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.178 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.178 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:16.181 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app35' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.208 W/Looper  (  464): Slow dispatch took 106ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@59f1dba m=0
+12-25 05:16:16.211 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:16.223 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:16.224 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:16.231 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:16.259 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10158/cgroup.freeze
+12-25 05:16:16.259 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.259 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10158/cgroup.freeze
+12-25 05:16:16.260 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.279 W/Searchables(  464): No web search activity found
+12-25 05:16:16.283 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app36
+12-25 05:16:16.291 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app35"
+12-25 05:16:16.334 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:16.335 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:16.340 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:16.344 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877455/cgroup.freeze
+12-25 05:16:16.344 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.347 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877455/cgroup.freeze
+12-25 05:16:16.347 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.354 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10159/cgroup.freeze
+12-25 05:16:16.354 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.355 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10159/cgroup.freeze
+12-25 05:16:16.355 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.365 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app36
+12-25 05:16:16.372 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.374 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app37
+12-25 05:16:16.434 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877456/cgroup.freeze
+12-25 05:16:16.434 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.437 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877456/cgroup.freeze
+12-25 05:16:16.438 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.455 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.455 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.456 E/Finsky  ( 5348): [64] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:16.464 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app36' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.489 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app37
+12-25 05:16:16.503 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:16.514 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:16.515 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:16.517 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10160/cgroup.freeze
+12-25 05:16:16.518 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.520 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10160/cgroup.freeze
+12-25 05:16:16.520 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.532 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app38
+12-25 05:16:16.538 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:16.558 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.567 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877457/cgroup.freeze
+12-25 05:16:16.567 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.567 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877457/cgroup.freeze
+12-25 05:16:16.567 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.578 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app36"
+12-25 05:16:16.597 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app38
+12-25 05:16:16.600 W/Searchables(  464): No web search activity found
+12-25 05:16:16.610 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:16.618 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.632 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.634 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.634 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:16.648 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app37' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.662 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:16.663 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:16.678 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.685 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.685 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:16.685 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app37"
+12-25 05:16:16.687 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app38' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.710 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app38"
+12-25 05:16:16.723 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10161/cgroup.freeze
+12-25 05:16:16.723 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.724 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10161/cgroup.freeze
+12-25 05:16:16.724 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.736 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app39
+12-25 05:16:16.782 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:16.792 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.google.android.gms.supervision
+12-25 05:16:16.795 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.797 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877458/cgroup.freeze
+12-25 05:16:16.797 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.798 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_4294877458/cgroup.freeze
+12-25 05:16:16.798 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.843 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:16.844 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:16.851 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/12': Device or resource busy
+12-25 05:16:16.854 W/incfs   (  147): IncFs_Unmount: umount(force) failed, detaching '/proc/self/fd/13': Device or resource busy
+12-25 05:16:16.858 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.858 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.858 E/Finsky  ( 5348): [61] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:16.863 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app39' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.873 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10162/cgroup.freeze
+12-25 05:16:16.873 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:16.878 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10162/cgroup.freeze
+12-25 05:16:16.879 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:16.897 W/Role    ( 5391): Cannot get ApplicationInfo for default holder: com.android.gallery3d
+12-25 05:16:16.902 W/Searchables(  464): No web search activity found
+12-25 05:16:16.945 W/MediaProvider( 1159): WorkProfileOwnerApps cache is empty
+12-25 05:16:16.959 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app39
+12-25 05:16:16.968 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app40
+12-25 05:16:16.977 W/WifiService(  464): Couldn't get PackageInfo for package:com.luzlinis.prueba.app40
+12-25 05:16:16.982 E/Finsky  ( 5348): [62] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.987 W/Finsky  ( 5348): [2] STU: Failed to get storage stats for package 'com.luzlinis.prueba.app40' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-25 05:16:16.987 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4752
+12-25 05:16:16.988 E/Finsky  ( 5348): [59] [Counters] attempted to use a non-positive increment for: 4753
+12-25 05:16:17.001 W/ActivityTaskManager(  464): Force removing ActivityRecord{bbc8143 u0 com.luzlinis.tv/.MainActivity t7 f}}: app died, no saved state
+12-25 05:16:17.001 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.002 W/Searchables(  464): No web search activity found
+12-25 05:16:17.023 W/InputManager-JNI(  464): Input channel object '22d2378 com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 05:16:17.114 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app39"
+12-25 05:16:17.141 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10082/cgroup.freeze
+12-25 05:16:17.141 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:17.142 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10082/cgroup.freeze
+12-25 05:16:17.142 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:17.183 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.184 W/Searchables(  464): No web search activity found
+12-25 05:16:17.203 E/OpenGLRenderer( 4863): Unable to match the desired swap behavior.
+12-25 05:16:17.221 W/ContentProviderHelper(  464): Slow operation: 59ms so far, now at getContentProviderImpl: after updateOomAdj
+12-25 05:16:17.222 W/ContentProviderHelper(  464): Slow operation: 60ms so far, now at getContentProviderImpl: done!
+12-25 05:16:17.227 E/ActivityThread( 4863): Failed to find provider info for tvlauncher.mic
+12-25 05:16:17.299 W/OpenGLRenderer( 1286): Unknown dataspace 0
+12-25 05:16:17.300 W/SQLiteLog( 3611): (28) double-quoted string literal: "com.luzlinis.prueba.app40"
+12-25 05:16:17.302 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.304 W/Searchables(  464): No web search activity found
+12-25 05:16:17.333 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.335 W/Searchables(  464): No web search activity found
+12-25 05:16:17.343 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.344 W/Searchables(  464): No web search activity found
+12-25 05:16:17.356 W/Glide   ( 4863): Load failed for [null] with dimensions [0x0]
+12-25 05:16:17.356 W/Glide   ( 4863): class cwj: Received null model
+12-25 05:16:17.363 W/WindowManager(  464): App com.google.android.tvrecommendations has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+12-25 05:16:17.385 E/ActivityManager(  464): Unable to freeze binder for 4972: -11
+12-25 05:16:17.403 W/Glide   ( 4863): Load failed for [null] with dimensions [0x0]
+12-25 05:16:17.403 W/Glide   ( 4863): class cwj: Received null model
+12-25 05:16:17.413 W/WindowManager(  464): App com.google.android.tvrecommendations has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+12-25 05:16:17.415 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.417 W/ServiceManagerCppClient(  387): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10081 pid=0
+12-25 05:16:17.417 W/ServiceManagerCppClient(  387): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10081 pid=0
+12-25 05:16:17.417 W/ServiceManagerCppClient(  387): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10081 pid=0
+12-25 05:16:17.421 E/ActivityManager(  464): Unable to freeze binder for 5169: -11
+12-25 05:16:17.450 W/Searchables(  464): No web search activity found
+12-25 05:16:17.487 W/View    ( 4863): requestLayout() improperly called by android.widget.FrameLayout{95aa96e V.E...... ......ID 0,0-1920,1080 #7f0b008a app:id/background_image_container} during layout: running second layout pass
+12-25 05:16:17.491 W/View    ( 4863): requestLayout() improperly called by android.widget.FrameLayout{793c09c V.E...... ......ID 640,0-1920,720 #7f0b0320 app:id/old_image} during layout: running second layout pass
+12-25 05:16:17.491 W/View    ( 4863): requestLayout() improperly called by android.widget.FrameLayout{44dd80f I.E...... ......ID 640,0-1920,720 #7f0b0111 app:id/current_image} during layout: running second layout pass
+12-25 05:16:17.491 E/Clearcut-EventLogger( 4863): Unexpected log parameter home_selected_row_position
+12-25 05:16:17.491 W/HomeController( 4863): onResume: List view global layout completed.
+12-25 05:16:17.537 W/OpenGLRenderer( 1286): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-25 05:16:17.537 W/OpenGLRenderer( 1286): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 05:16:17.586 E/OpenGLRenderer( 1286): Unable to match the desired swap behavior.
+12-25 05:16:17.590 W/ActivityTaskManager(  464): callingPackage for (uid=2000, pid=6869) has no WPC
+12-25 05:16:17.593 E/CellBroadcastUtils(  464): getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 05:16:17.595 E/Clearcut-EventLogger( 4863): Unexpected log parameter shown_channel_count
+12-25 05:16:17.603 E/Clearcut-EventLogger( 4863): Unexpected log parameter notification_indicator_total
+12-25 05:16:17.636 E/CellBroadcastUtils(  464): getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 05:16:17.794 W/com.luzlinis.tv( 6876): Unexpected CPU variant for x86: x86.
+12-25 05:16:17.794 W/com.luzlinis.tv( 6876): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:16:17.799 W/ssioncontroller( 6877): Unexpected CPU variant for x86: x86.
+12-25 05:16:17.799 W/ssioncontroller( 6877): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:16:17.799 E/com.luzlinis.tv( 6876): Not starting debugger since process cannot load the jdwp agent.
+12-25 05:16:17.803 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.810 E/ssioncontroller( 6877): Not starting debugger since process cannot load the jdwp agent.
+12-25 05:16:17.826 W/Searchables(  464): No web search activity found
+12-25 05:16:17.928 W/ServiceManagerCppClient(  464): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10081 pid=0
+12-25 05:16:17.928 W/ServiceManagerCppClient(  464): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10081 pid=0
+12-25 05:16:17.928 W/ServiceManagerCppClient(  464): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10081 pid=0
+12-25 05:16:17.967 W/Role    ( 6877): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:17.987 W/Role    ( 6877): Cannot get ApplicationInfo for default holder: com.android.messaging
+12-25 05:16:17.991 W/TextServicesManagerService(  464): no available spell checker services found
+12-25 05:16:17.993 E/OpenGLRenderer( 4863): Unable to match the desired swap behavior.
+12-25 05:16:18.008 W/Searchables(  464): No web search activity found
+12-25 05:16:18.022 W/Role    ( 6877): Cannot get ApplicationInfo for default holder: com.google.android.gms.supervision
+12-25 05:16:18.033 W/Role    ( 6877): Cannot get ApplicationInfo for default holder: com.android.gallery3d
+12-25 05:16:18.136 E/Clearcut-EventLogger( 4863): Unexpected log parameter tray_notification_count
+12-25 05:16:18.178 W/WindowManager(  464): Exception thrown during dispatchAppVisibility Window{22d2378 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity EXITING}
+12-25 05:16:18.178 W/WindowManager(  464): android.os.DeadObjectException
+12-25 05:16:18.178 W/WindowManager(  464): 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 05:16:18.178 W/WindowManager(  464): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 05:16:18.178 W/WindowManager(  464): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-25 05:16:18.178 W/WindowManager(  464): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-25 05:16:18.178 W/WindowManager(  464): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-25 05:16:18.178 W/WindowManager(  464): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-25 05:16:18.178 W/WindowManager(  464): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-25 05:16:18.186 W/ActivityManager(  464): setHasOverlayUi called on unknown pid: 4885
+12-25 05:16:18.233 W/View    ( 4863): requestLayout() improperly called by android.widget.FrameLayout{95aa96e V.E...... ......I. 0,0-1920,1080 #7f0b008a app:id/background_image_container} during layout: running second layout pass
+12-25 05:16:18.233 W/View    ( 4863): requestLayout() improperly called by android.widget.FrameLayout{793c09c V.E...... ......I. 640,0-1920,720 #7f0b0320 app:id/old_image} during layout: running second layout pass
+12-25 05:16:18.233 W/View    ( 4863): requestLayout() improperly called by android.widget.FrameLayout{44dd80f I.E...... ......ID 640,0-1920,720 #7f0b0111 app:id/current_image} during layout: running second layout pass
+12-25 05:16:18.501 E/BpTransactionCompletedListener(  387): Failed to transact (-32)
+12-25 05:16:19.810 W/FileUtils(  464): Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-25 05:16:21.620 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:22.132 W/ProcessStats(  464): Tracking association SourceState{dd21f8b com.google.android.tvlauncher/10078 BTop #11462} whose proc state 2 is better than process ProcessState{5d6a707 com.google.android.gms.persistent/10085 pkg=com.google.android.gms} proc state 4 (7368 skipped)
+12-25 05:16:22.461 W/WindowManager(  464): App com.google.android.tvrecommendations has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+12-25 05:16:22.463 W/WindowOnBackDispatcher( 1286): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c8b0754
+12-25 05:16:22.464 W/InputManager-JNI(  464): Input channel object '65031a2 TvHeadsUpManager (client)' was disposed without first being removed with the input manager!
+12-25 05:16:22.475 W/WindowManager(  464): App com.google.android.tvrecommendations has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+12-25 05:16:22.626 E/OpenGLRenderer( 1286): Unable to match the desired swap behavior.
+12-25 05:16:23.824 W/UsageStatsService(  464): Unexpected activity event reported! (com.luzlinis.tv/com.luzlinis.tv.MainActivity event : 23 instanceId : 104538159)
+12-25 05:16:23.911 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10082/cgroup.freeze
+12-25 05:16:23.911 W/libprocessgroup(  464): Failed to apply Frozen process profile: No such file or directory
+12-25 05:16:23.912 E/libprocessgroup(  464): No such cgroup attribute: /sys/fs/cgroup/uid_10082/cgroup.freeze
+12-25 05:16:23.912 W/libprocessgroup(  464): Failed to apply Unfrozen process profile: No such file or directory
+12-25 05:16:24.111 W/ActivityTaskManager(  464): callingPackage for (uid=2000, pid=6952) has no WPC
+12-25 05:16:24.113 E/CellBroadcastUtils(  464): getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 05:16:24.179 W/com.luzlinis.tv( 6955): Unexpected CPU variant for x86: x86.
+12-25 05:16:24.179 W/com.luzlinis.tv( 6955): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:16:24.185 E/com.luzlinis.tv( 6955): Not starting debugger since process cannot load the jdwp agent.
+12-25 05:16:24.389 W/OpenGLRenderer( 6955): Unknown dataspace 0
+12-25 05:16:24.493 W/WindowOnBackDispatcher( 6955): OnBackInvokedCallback is not enabled for the application.
+12-25 05:16:24.493 W/WindowOnBackDispatcher( 6955): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 05:16:24.689 W/OpenGLRenderer( 6955): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-25 05:16:24.690 W/OpenGLRenderer( 6955): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 05:16:24.782 E/OpenGLRenderer( 6955): Unable to match the desired swap behavior.
+12-25 05:16:27.327 E/TaskPersister(  464): File error accessing recents directory (directory doesn't exist?).
+12-25 05:16:27.469 W/WindowOnBackDispatcher( 1286): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@bdff8b5
+12-25 05:16:27.469 W/InputManager-JNI(  464): Input channel object '29d8926 TvHeadsUpManager (client)' was disposed without first being removed with the input manager!

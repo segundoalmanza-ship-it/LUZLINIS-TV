@@ -1,1 +1,71 @@
 == Dispositivo ==
+Android 14 (API 34), AOSP TV on x86, Physical size: 1920x1080, Physical density: 320
+internet del emulador: 1 packets transmitted, 0 received, 100% packet loss, time 0ms
+== Instalación ==
+Performing Streamed Install
+Success
+OK    APK instalado
+== Se ofrece como pantalla de inicio y como app de TV ==
+OK    figura entre las pantallas de inicio
+OK    figura entre las apps de TV
+== Arranque en frío ==
+Status: ok
+LaunchState: COLD
+TotalTime: 2956
+WaitTime: 3130
+OK    la actividad arranca
+primer plano: topResumedActivity=ActivityRecord{2022a66 u0 com.luzlinis.tv/.MainActivity t6}
+OK    LUZLINIS está en primer plano
+NODOS 75
+PULSABLES 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Play Games | Pla
+FOCO 'Live TV' android.view.View [94,864][335,1000]
+OK    se ve el título LUZLINIS
+OK    se ve el botón Ajustes
+OK    fondo por defecto: Atardecer
+OK    se ve el botón Mis apps
+OK    se ve el botón Activar
+OK    se ve la franja de Gemini
+OK    se ve la fila «Canales en directo»
+OK    se ve la fila «Aplicaciones»
+OK    se ven 4 canales en directo
+OK    hay 22 elementos pulsables
+OK    foco inicial en la primera app
+== El tiempo ==
+OK    la barra de arriba muestra la temperatura
+panel del tiempo: TEXTOS El tiempo | 🌙 | 2° | Despejado  ·  Madrid | Sensación 0° | Humedad 83% | Viento 2 km/h | Hoy | ☀️ | 14° / 1° | Mañana | 🌤️ | 15° / 0° | Dom | ☁️ | 14° / 1° | Lun | ☁️ | 12° / 4° | Mar | ☁️ | 10° / 1° | Cambiar ciudad | Actualizar | Cerrar | Datos del tiempo: Open-Meteo.com (licencia 
+OK    el panel del tiempo cita a Open-Meteo
+OK    el panel del tiempo tiene «Cambiar ciudad»
+OK    el panel enseña el tiempo de ahora y la previsión
+OK    el foco empieza en «Cambiar ciudad»
+OK    se abre la lista de ciudades
+ciudad elegida con el mando: Barcelona
+OK    cambiar de ciudad actualiza la barra de arriba (Barcelona)
+== Pantalla de inicio con muchas aplicaciones (40 apps de relleno) ==
+apps de relleno instaladas: 40 de 40 · en la TV: 40
+OK    se instalaron 40 apps de relleno
+NODOS 78
+PULSABLES 🌙 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Play Games |
+FOCO 'Live TV' android.view.View [94,864][335,1000]
+textos de la pantalla: TEXTOS LUZLINIS | v0.3.33 | 🌙 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 5:14 AM | Fri, Dec 25 | 🎙️ | Gemini | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | OK ▸ | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | 
+OK    con muchas apps se ve el título LUZLINIS
+OK    la barra de arriba enseña la versión instalada (v0.3.33)
+botón «Actualizar» de la barra: izquierda 1462, arriba 45, derecha 1624, abajo 141 (pantalla 1920x1080)
+OK    el botón «Actualizar» está arriba del todo, a la vista aunque haya muchas apps
+OK    el botón «Actualizar» cabe entero en la pantalla
+OK    con muchas apps se ve «Fondo:»
+OK    con muchas apps se ve «Mis apps»
+OK    con muchas apps se ve «Ajustes»
+OK    ningún texto de la barra de arriba se corta
+INFO  con 40 apps de relleno la tarjeta «Actualizar» de abajo NO se ve en la primera pantalla (así estaba en tu TV): por eso ahora hay también un botón arriba
+OK    con el mando se llega al botón «Actualizar» de la barra de arriba
+OK    OK en «Actualizar» abre el panel «Actualizar LUZLINIS»
+OK    Atrás cierra el panel y el foco vuelve al botón «Actualizar»
+tras 10 pulsaciones de ABAJO el foco acabó en: FOCO '🔄 / Actualizar' android.view.View [94,882][335,1018]
+OK    bajando por la cuadrícula con muchas apps el foco no se pierde nunca
+OK    ABAJO recorre toda la cuadrícula (10 pulsaciones) hasta las tarjetas del final
+OK    al final de la cuadrícula se llega a la tarjeta «Actualizar»
+OK    la tarjeta «Actualizar» de abajo también abre el panel
+OK    ARRIBA vuelve a la barra de arriba desde el final (10 pulsaciones)
+apps de relleno que quedan en la TV: 0
+AVISO el launcher no quedó delante (intento 1): topResumedActivity=ActivityRecord{863904b u0 com.google.android.tvlauncher/.dialog.ShowDialogsActivity t5}
+== Mando: botón Fondo (abre el panel de fondos), tarjetas, bajar, Atrás ==
