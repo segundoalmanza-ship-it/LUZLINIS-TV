@@ -342,3 +342,34 @@ tras moverlo:  FOCO 'Play Games' android.view.View [343,730][584,866]
 tras Inicio:   FOCO 'Live TV' android.view.View [94,864][335,1000]
 OK    pulsar Inicio devuelve el foco a la primera tarjeta
 == Botón Inicio del mando (depende de la TV) ==
+set-home-activity: Success
+quién tiene el rol de inicio: com.luzlinis.tv 
+la intención HOME apunta a: com.google.android.tvlauncher/.MainActivity
+tras pulsar Inicio desde Ajustes: topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5}
+INFO  el botón Inicio abre otro launcher (en muchas TV el de fábrica no se puede sustituir sin ADB)
+«input keyevent» en este Android:  keyevent [--longpress|--doubletap] <key code number or name> ... (Default: keyboard) 
+mantener teclas pulsadas: con --longpress (pulsación larga con una repetición)
+== Mantener OK pulsado como lo hace una persona ==
+foco antes de mantener OK: Live TV
+OK    mantener OK 2,5 s abre el menú de la app y el menú sigue abierto (no se activó ninguna opción al soltar)
+teclas sobrantes que el menú descartó: 0 · aperturas por pulsación larga: 1
+OK    al cerrar el menú no hay ninguna app favorita nueva ni se abrió otra app
+OK    mantener OK sobre «Fondo» abre el panel de fondos
+fondo antes: Fondo: Atardecer · después de mantener OK y cerrar: Fondo: Atardecer
+OK    al soltar OK no se eligió ningún fondo del panel y Atrás lo cierra
+OK    mantener DOWN 2,5 s: el foco sigue en pantalla (🎮 / Probar mando)
+OK    mantener UP 2,5 s: el foco sigue en pantalla (📺 / La 1 / RTVE / EN VIVO)
+OK    mantener RIGHT 2,5 s: el foco sigue en pantalla (📰 / Canal 24 Horas / RTVE · No)
+OK    mantener LEFT 2,5 s: el foco sigue en pantalla (📺 / La 1 / RTVE / EN VIVO)
+OK    mantener DOWN 2,5 s: el foco sigue en pantalla (🎮 / Probar mando)
+OK    mantener UP 2,5 s: el foco sigue en pantalla (📺 / La 1 / RTVE / EN VIVO)
+== El foco sigue a la app al marcarla como favorita, quitarla u ocultarla ==
+primera app: Live TV
+segunda app: Play Games · tercera app: Play Store
+tras marcarla como favorita el foco está en: Play Store / ★
+OK    al marcar una app como favorita el foco se queda en esa app (Play Store)
+tras quitarla de favoritas el foco está en: Play Store
+OK    al quitar una app de favoritas el foco se queda en esa app (Play Store)
+tras ocultar «Play Games» el foco está en: Play Store
+OK    al ocultar una app el foco pasa a la que ocupa su sitio (Play Store)
+== «Probar mando» y la tecla Menú ==
