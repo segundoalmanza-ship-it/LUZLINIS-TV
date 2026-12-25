@@ -234,3 +234,28 @@ OK    «Quitar de favoritas» deja el inicio como estaba
 OK    mantener OK abre el menú de la app
 OK    al soltar OK no se abrió la app y Atrás cierra el menú
 == El ayudante «Mantener inicio» viene dentro del APK ==
+OK    el APK de LUZLINIS lleva dentro el ayudante («assets/LUZLINIS-Inicio.apk», 15799 bytes)
+el ayudante por dentro: package: name='com.luzlinis.tv.inicio' versionCode='1' versionName='1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+OK    el ayudante es el paquete com.luzlinis.tv.inicio
+OK    el ayudante es la versión 1, la que espera LUZLINIS
+firma de LUZLINIS: V2 Signer: certificate SHA-256 digest: 7ef87073d202441453f04d1eee28ad5e5f1af37645effad16f8e930ed5ac12ad · firma del ayudante: V2 Signer: certificate SHA-256 digest: 7ef87073d202441453f04d1eee28ad5e5f1af37645effad16f8e930ed5ac12ad
+OK    LUZLINIS y el ayudante llevan la misma firma (solo LUZLINIS puede pedirle la pausa)
+OK    el ayudante declara el servicio de Accesibilidad
+== Apartado «Activar» ==
+permiso «instalar apps desconocidas» de LUZLINIS al empezar: No operations.
+panel Activar: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | No · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de fábrica, Android necesita tu permiso (una sola vez) para que LUZLINIS instale el ayudante: pulsa «1 · Dar permiso para instalar». | 1 · Dar permiso para instalar | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+OK    se abre el apartado «Activar»
+OK    ofrece «Elegir LUZLINIS como inicio»
+OK    sin instalar nada, dice que el ayudante ni está instalado ni encendido
+OK    sin el permiso de Android «Instalar apps desconocidas», el primer paso es «1 · Dar permiso para instalar»
+OK    ofrece abrir el inicio original
+OK    ofrece la ayuda «Se apaga solo: ver pasos»
+OK    sin haber probado nada, el apartado no avisa de ningún bloqueo
+OK    el foco empieza en el primer paso
+tras «Elegir LUZLINIS como inicio»: topResumedActivity=ActivityRecord{4e2175f u0 com.google.android.permissioncontroller/com.android.permissioncontroller.role.ui.RequestRoleActivity t39}
+INFO  en la TV real Android enseña su propio aviso para elegir el inicio
+== Instalar desde un archivo, como con Downloader: ¿Android marca la app como restringida? ==
+abrir el archivo con el instalador de Android: Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW dat=file:///... typ=application/vnd.android.package-archive flg=0x10000000 } 
+ventana del instalador: topResumedActivity=ActivityRecord{c70e2b7 u0 com.luzlinis.tv/.MainActivity t39}
+INFO  no se pudo instalar el ayudante desde un archivo con el instalador de Android (pulsaciones en el instalador: 0): topResumedActivity=ActivityRecord{c70e2b7 u0 com.luzlinis.tv/.MainActivity t39} · TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | No · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de f
+== Instalar el ayudante desde el apartado «Activar» ==
