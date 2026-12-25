@@ -259,3 +259,52 @@ abrir el archivo con el instalador de Android: Error: Activity not started, unab
 ventana del instalador: topResumedActivity=ActivityRecord{c70e2b7 u0 com.luzlinis.tv/.MainActivity t39}
 INFO  no se pudo instalar el ayudante desde un archivo con el instalador de Android (pulsaciones en el instalador: 0): topResumedActivity=ActivityRecord{c70e2b7 u0 com.luzlinis.tv/.MainActivity t39} · TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | No · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de f
 == Instalar el ayudante desde el apartado «Activar» ==
+OK    el foco empieza en «1 · Dar permiso para instalar»
+INFO  este emulador tiene la pantalla de Ajustes para ese permiso
+tras «1 · Dar permiso para instalar»: topResumedActivity=ActivityRecord{171ba82 u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t42}
+lo que se ve ahora: TEXTOS Install unknown apps | Your device and personal data are more vulnerable to attack by apps from unknown sources. You agree that you are solely responsible for any damage to your device or loss of data that may result from using these apps. | LUZLINIS | Not allowed
+permiso «instalar apps desconocidas» tras darlo: REQUEST_INSTALL_PACKAGES: allow
+OK    con el permiso dado, el primer paso pasa a «1 · Instalar el ayudante»
+OK    el foco está en «1 · Instalar el ayudante»
+primer plano tras «1 · Instalar el ayudante»: topResumedActivity=ActivityRecord{b7c6db6 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t44}
+   instalador de Android (com.google.android.packageinstaller): pulsado «Install» con un toque en pantalla
+tras el instalador: primer plano topResumedActivity=ActivityRecord{9ac0010 u0 com.luzlinis.tv/.MainActivity t43}
+   LuzAyudante: sesión de instalación 1606152520
+   LuzAyudante: Android responde: estado=-1 sesion=1606152520 detalle=-
+   LuzAyudante: se abrió la ventana de confirmación de Android
+   LuzAyudante: Android responde: estado=0 sesion=1606152520 detalle=INSTALL_SUCCEEDED: Session installed
+   LuzAyudante: ayudante instalado
+OK    el ayudante se instaló desde la propia app (pulsaciones en el instalador de Android: 1)
+ajustes restringidos del ayudante instalado desde la app: No operations.
+ajustes restringidos de LUZLINIS (instalada con adb): No operations.
+origen de la instalación según Android: installerPackageName=com.luzlinis.tv;packageSource=0;
+OK    el ayudante instalado desde la app NO queda con los ajustes restringidos bloqueados («No operations.»)
+OK    LUZLINIS recibió de Android el aviso de que el ayudante quedó instalado
+INFO  al volver del instalador, el apartado «Activar» seguía abierto
+panel Activar con el ayudante instalado: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Ayudante instalado. Ahora pulsa «2 · Activar «Mantener inicio»», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». | 2 · Activar «Mantener inicio» | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+OK    el apartado ve el ayudante instalado
+OK    el siguiente paso es «2 · Activar «Mantener inicio»»
+OK    y dice que todavía falta encenderlo en Accesibilidad
+== Encender «Mantener inicio» desde Accesibilidad (el servicio sigue apagado) ==
+panel Activar antes de probar el interruptor: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Ayudante instalado. Ahora pulsa «2 · Activar «Mantener inicio»», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». | 2 · Activar «Mantener inicio» | Elegir
+OK    antes de probar el interruptor no hay ningún aviso
+OK    con el ayudante instalado, el foco empieza en «2 · Activar «Mantener inicio»»
+tras «2 · Activar «Mantener inicio»»: topResumedActivity=ActivityRecord{111c93c u0 com.android.tv.settings/.oemlink.AccessibilitySettingsActivity t46}
+pantalla de Accesibilidad de este emulador: TEXTOS Accessibility | Screen Readers | TalkBack | Off | Text to speech | Display | Text scaling | Bold text | Color correction | Interaction Controls | Accessibility shortcut | Switch Access
+OK    «2 · Activar «Mantener inicio»» abre los ajustes de Accesibilidad
+panel Activar tras volver de Accesibilidad con el servicio apagado: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Sigue apagado. Si se apagó solo, es el bloqueo de Android | Pulsa «Se apaga solo: ver pasos». | 2 · Activar «Mantener inicio» | Elegir LUZLINIS como inicio | Abrir el inicio origi
+OK    al volver de Accesibilidad con el servicio apagado, el apartado avisa: sigue apagado, puede ser el bloqueo de Android
+OK    el foco pasó solo a «Se apaga solo: ver pasos»
+ayuda del bloqueo: TEXTOS Si el interruptor se apaga solo | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Android bloquea a veces los interruptores de Accesibilidad de apps instaladas a mano («ajustes restringidos»). Si el del ayudante se apaga solo, se quita una sola vez: | 1 | Pulsa «1 · Accesibilidad», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». Saldrá un aviso: acéptalo. | 2 | Si se apaga, pulsa «2 · Ajustes del ayudante» y, si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo. | 3 | Vuelve a pulsar «1 · Accesibilidad» y OK en «Habilitar»: ahora se queda encendido. 
+OK    se abre la ayuda con los pasos y los dos botones
+OK    la ayuda ve el ayudante instalado
+OK    en la ayuda el foco empieza en «1 · Accesibilidad»
+tras «1 · Accesibilidad»: topResumedActivity=ActivityRecord{3fe1329 u0 com.android.tv.settings/.oemlink.AccessibilitySettingsActivity t47}
+OK    «1 · Accesibilidad» abre los ajustes de Accesibilidad
+OK    al volver de Accesibilidad la ayuda sigue abierta
+tras «2 · Ajustes del ayudante»: topResumedActivity=ActivityRecord{f333748 u0 com.android.tv.settings/.device.apps.AppManagementActivity t48}
+OK    «2 · Ajustes del ayudante» abre la información del ayudante
+la información de la app de este emulador muestra: LUZLINIS Inicio|Version 1.0|com.luzlinis.tv.inicio|Uninstall|Storage used|111 kB used in Internal shared storage|Clear data|53.25 kB|Clear cache|32.77 kB|Clear defaults|No defaults set|Notifications|Permissions|
+INFO  la información de la app de este emulador NO trae «Permitir ajustes restringidos» (en la TV, si tampoco, el ayudante instalado desde LUZLINIS no lo necesita)
+OK    Atrás en la ayuda vuelve al apartado «Activar»
+== «Mantener inicio»: el inicio de fábrica devuelve a LUZLINIS (con el ayudante) ==
