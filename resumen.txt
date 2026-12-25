@@ -69,3 +69,31 @@ OK    ARRIBA vuelve a la barra de arriba desde el final (10 pulsaciones)
 apps de relleno que quedan en la TV: 0
 AVISO el launcher no quedó delante (intento 1): topResumedActivity=ActivityRecord{863904b u0 com.google.android.tvlauncher/.dialog.ShowDialogsActivity t5}
 == Mando: botón Fondo (abre el panel de fondos), tarjetas, bajar, Atrás ==
+OK    ARRIBA lleva el foco a la barra superior (botón «Fondo»)
+NODOS 34
+PULSABLES Neón | Océano | Noche | Negro | Atardecer / ✓ | Fotos de Suiza › | Montañas al atardecer | Lago al amanecer | Bosque con niebla | Aurora boreal | Playa al atardecer | Dunas con luna | 📷 Fotos de la TV o USB | 📁 Buscar en archivos | Oscurecer: Normal | Cerrar
+FOCO 'Atardecer / ✓' android.view.View [1083,201][1232,303]
+OK    pulsar «Fondo» abre el panel con colores, paisajes y tu foto
+OK    el panel empieza en el fondo que está puesto (Atardecer)
+OK    DERECHA lleva al siguiente color (Neón) y OK lo aplica
+OK    el panel sigue abierto para ver cómo queda
+OK    elegir un color en el panel cambia el fondo a Neón
+tras ABAJO: FOCO '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸' android.view.View [87,182][1833,300]
+OK    ABAJO devuelve el foco a las filas de abajo
+tras mover de lado: FOCO '⚽ / Teledeporte / RTVE · Deportes / EN VIVO' android.view.View [604,409][973,617]
+OK    DERECHA/IZQUIERDA mueven el foco entre tarjetas
+tras bajar a la última fila: FOCO '🔄 / Actualizar' android.view.View [592,882][833,1018]
+OK    se puede bajar por la cuadrícula
+OK    la tarjeta enfocada se ve entera (borde inferior 1018 de 1080)
+OK    Atrás no cierra el launcher
+== Se recuerda el fondo al reiniciar ==
+OK    el fondo elegido se conserva
+== Fondo: los 6 paisajes ==
+OK    ABAJO desde los colores llega al primer paisaje
+OK    «Montañas al atardecer» queda de fondo
+OK    «Lago al amanecer» queda de fondo
+OK    «Bosque con niebla» queda de fondo
+OK    «Aurora boreal» queda de fondo
+OK    «Playa al atardecer» queda de fondo
+OK    «Dunas con luna» queda de fondo
+== Fondo: se recuerda el paisaje y se puede oscurecer ==

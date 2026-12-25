@@ -1,6 +1,13 @@
-05:16:25 libre=302 cache=12365 shmem=50 anon=2534 sucio=113 grupo=14842/max oom=0 tmp=75296 shm=7991 qemu=5433 rss=2228 anonrss=2165 filerss=63 shmrss=0 hilos=132 mapas=1396 fds=169 memfd=49/224MB borrados=0/0MB devshm=0/0MB
+05:19:53 libre=287 cache=12284 shmem=51 anon=2641 sucio=7 grupo=14871/max oom=0 tmp=75282 shm=7991 qemu=5433 rss=2333 anonrss=2270 filerss=63 shmrss=0 hilos=86 mapas=1241 fds=129 memfd=37/214MB borrados=0/0MB devshm=0/0MB
 -- los ficheros de memoria compartida o borrados más grandes
-fd 94 7 MB /memfd:SwiftShader.Memory.101 (deleted)
+fd 97 9 MB /memfd:SwiftShader.Memory.180 (deleted)
+fd 108 9 MB /memfd:SwiftShader.Memory.181 (deleted)
+fd 106 9 MB /memfd:SwiftShader.Memory.181 (deleted)
+fd 104 9 MB /memfd:SwiftShader.Memory.179 (deleted)
+fd 102 9 MB /memfd:SwiftShader.Memory.179 (deleted)
+fd 101 9 MB /memfd:SwiftShader.Memory.180 (deleted)
+fd 93 7 MB /memfd:SwiftShader.Memory.178 (deleted)
+fd 88 7 MB /memfd:SwiftShader.Memory.178 (deleted)
 fd 85 7 MB /memfd:SwiftShader.Memory.7 (deleted)
 fd 84 7 MB /memfd:SwiftShader.Memory.7 (deleted)
 fd 83 7 MB /memfd:SwiftShader.Memory.6 (deleted)
@@ -11,34 +18,27 @@ fd 79 7 MB /memfd:SwiftShader.Memory.4 (deleted)
 fd 78 7 MB /memfd:SwiftShader.Memory.4 (deleted)
 fd 77 7 MB /memfd:SwiftShader.Memory.3 (deleted)
 fd 76 7 MB /memfd:SwiftShader.Memory.3 (deleted)
-fd 166 7 MB /memfd:SwiftShader.Memory.117 (deleted)
-fd 165 7 MB /memfd:SwiftShader.Memory.117 (deleted)
-fd 164 7 MB /memfd:SwiftShader.Memory.116 (deleted)
-fd 163 7 MB /memfd:SwiftShader.Memory.116 (deleted)
-fd 160 7 MB /memfd:SwiftShader.Memory.110 (deleted)
-fd 158 7 MB /memfd:SwiftShader.Memory.110 (deleted)
-fd 157 7 MB /memfd:SwiftShader.Memory.109 (deleted)
-fd 156 7 MB /memfd:SwiftShader.Memory.109 (deleted)
-fd 155 7 MB /memfd:SwiftShader.Memory.108 (deleted)
-fd 154 7 MB /memfd:SwiftShader.Memory.108 (deleted)
-fd 153 7 MB /memfd:SwiftShader.Memory.115 (deleted)
-fd 152 7 MB /memfd:SwiftShader.Memory.115 (deleted)
-fd 114 7 MB /memfd:SwiftShader.Memory.103 (deleted)
-fd 113 7 MB /memfd:SwiftShader.Memory.103 (deleted)
+fd 132 7 MB /memfd:SwiftShader.Memory.153 (deleted)
+fd 129 7 MB /memfd:SwiftShader.Memory.153 (deleted)
+fd 128 7 MB /memfd:SwiftShader.Memory.152 (deleted)
+fd 127 7 MB /memfd:SwiftShader.Memory.152 (deleted)
+fd 126 7 MB /memfd:SwiftShader.Memory.151 (deleted)
+fd 123 7 MB /memfd:SwiftShader.Memory.151 (deleted)
+fd 113 7 MB /memfd:SwiftShader.Memory.147 (deleted)
 -- smaps_rollup
 5590e561c000-7fff2bbd6000 ---p 00000000 00:00 0                          [rollup]
-Rss:             2282060 kB
-Pss:             2278463 kB
-Pss_Dirty:       2217380 kB
-Pss_Anon:        2217364 kB
+Rss:             2390000 kB
+Pss:             2386403 kB
+Pss_Dirty:       2325320 kB
+Pss_Anon:        2325304 kB
 Pss_File:          61099 kB
 Pss_Shmem:             0 kB
 Shared_Clean:       4512 kB
 Shared_Dirty:          0 kB
 Private_Clean:     60168 kB
-Private_Dirty:   2217380 kB
-Referenced:      2282000 kB
-Anonymous:       2217364 kB
+Private_Dirty:   2325320 kB
+Referenced:      2390000 kB
+Anonymous:       2325304 kB
 KSM:                   0 kB
 LazyFree:              0 kB
 AnonHugePages:   1574912 kB
