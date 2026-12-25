@@ -162,3 +162,56 @@ OK    Atrás en el reproductor vuelve al launcher
 OK    «La 1» no se ve desde aquí y la pantalla lo explica: TEXTOS No se pudo reproducir La 1 | Este canal solo se puede ver desde España. | OK: reintentar   ·   ◀ ▶: otro canal   ·   Atrás: salir | 📺 | La 1 | RTVE   ·   ◀ ▶ cambiar de canal   ·   Atrás: salir | EN VIVO | 1 / 16
 OK    se vuelve al launcher tras un canal con fallo
 == Gemini ==
+OK    el mando llega a la franja de Gemini
+el emulador resuelve: asistente=com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline | búsqueda por voz=com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline
+registro de Gemini: intento: asistente → katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline: se abrió;se abrió: asistente (mando=-1);
+OK    el botón de Gemini probó 1 forma(s) de abrir el asistente y anotó cada resultado
+OK    el botón de Gemini consiguió abrir un asistente en este emulador: se abrió: asistente (mando=-1)
+pantalla delante: topResumedActivity=ActivityRecord{3b086f u0 com.luzlinis.tv/.MainActivity t26}
+OK    el launcher sigue vivo tras pulsar Gemini
+== Gemini sin ningún asistente (el aviso en pantalla) ==
+   android.intent.action.ASSIST → nadie
+   android.intent.action.VOICE_ASSIST → nadie
+   android.intent.action.SEARCH_LONG_PRESS → nadie
+   android.speech.action.WEB_SEARCH → nadie
+   android.intent.action.VOICE_COMMAND → nadie
+OK    la app de Google de la TV queda desactivada: ningún asistente podrá abrirse
+registro de Gemini sin asistente: intento: asistente → sin pantalla: no existe en esta TV;intento: asistente de la app Google → sin pantalla: no existe en esta TV;intento: asistente de voz → sin pantalla: no existe en esta TV;intento: búsqueda larga → sin pantalla: no existe en esta TV;intento: búsqueda por voz → sin pantalla: no existe en esta TV;intento: órdenes de voz → sin pantalla: no existe en esta TV;ningún asistente respondió;
+OK    sin asistente el botón de Gemini probó 6 forma(s) y acabó diciendo que ningún asistente respondió
+lo que se ve en pantalla: TEXTOS Gemini · asistente de voz | Esta TV no me deja abrir el asistente desde aquí. Pulsa el botón del micrófono de tu mando y habla: es la forma que tu TV reserva para llamar a Gemini o al Asistente de Google. | Lo que probé: | · asistente (sin pantalla): no existe en esta TV | · asistente de la app Google (sin pantalla): no existe en esta TV | · asistente de voz (sin pantalla): no existe en esta TV | · búsqueda larga (sin pantalla): no existe en esta TV | · búsqueda por voz (sin pantalla): no existe en esta TV | · órdenes de voz (sin pantalla): no existe en esta TV | Probar otra vez | Cerrar
+OK    como nada se abrió, sale un aviso en pantalla que manda al botón del micrófono del mando
+OK    el aviso cuenta qué se probó
+OK    el aviso lista un intento por línea (6 líneas)
+OK    el aviso dice qué pasó con cada intento
+OK    el aviso ofrece «Probar otra vez» y «Cerrar»
+OK    el foco empieza en «Probar otra vez»
+OK    «Probar otra vez» vuelve a probar y el aviso sale otra vez
+OK    «Cerrar» quita el aviso
+OK    al cerrar el aviso el foco vuelve a algo del launcher: FOCO '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del mi
+OK    Atrás cierra el aviso de Gemini
+OK    tras cerrar el aviso con Atrás se sigue en el launcher
+OK    el launcher sigue vivo tras pulsar Gemini sin asistente
+OK    la app de Google de la TV vuelve a estar activa
+== Entradas HDMI ==
+INFO  sistema de TV del emulador: 2 líneas con «hdmi»; inputMap: inputId -> TvInputState|TvInputHardwareManager Info:|mHardwareList:|mHdmiDeviceList:|mHardwareInputIdMap: deviceId -> inputId|mHdmiInputIdMap: id -> inputId|
+lo que lee el launcher: tv=0 hdmi=0 
+tipos de entrada que da el emulador (1007 = HDMI, 1 = sintonizador, p = directa): tipos=
+OK    la pantalla principal tiene el apartado «Entradas HDMI»
+OK    sin puertos HDMI en esta TV, el apartado lo dice en vez de quedar vacío
+OK    el foco inicial sigue estando en un sitio (FOCO 'Live TV' android.view.View [94,864][335,1000])
+OK    se ven las 4 tarjetas de puerto, con su estado y el aparato enchufado
+tarjetas HDMI pulsables: 4
+foco al empezar: FOCO 'Live TV' android.view.View [94,915][335,1051]
+OK    ARRIBA lleva el foco a las entradas HDMI (1 pulsaciones): FOCO 'HDMI 1 / Consola' android.view.View [104,523][458,630]
+OK    IZQUIERDA llega al primer puerto («HDMI 1»)
+OK    DERECHA pasa de «HDMI 1» a «HDMI 2»
+OK    en el último puerto («HDMI 4») el foco se queda, no se pierde
+OK    ARRIBA desde las entradas HDMI vuelve a los canales
+OK    ABAJO desde los canales vuelve a las entradas HDMI
+OK    ABAJO desde las entradas HDMI llega a las apps: FOCO 'Play Store' android.view.View [592,730][833,866]
+tras pulsar un puerto HDMI: topResumedActivity=ActivityRecord{59450a2 u0 com.luzlinis.tv/.MainActivity t30}
+   12-25 05:32:57.013 I/LuzHdmi (14520): abierta prueba/HW2 «HDMI 2»
+OK    OK sobre un puerto lo intenta abrir y deja constancia en el registro
+OK    el launcher sigue delante tras pulsar un puerto (la TV de prueba no sabe abrirlo y se avisa)
+OK    al reiniciar sin puertos de prueba se vuelve a leer lo que dice la TV
+== Mis apps, favoritas y menú de cada app ==
