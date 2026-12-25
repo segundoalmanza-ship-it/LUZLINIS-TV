@@ -308,3 +308,37 @@ la información de la app de este emulador muestra: LUZLINIS Inicio|Version 1.0|
 INFO  la información de la app de este emulador NO trae «Permitir ajustes restringidos» (en la TV, si tampoco, el ayudante instalado desde LUZLINIS no lo necesita)
 OK    Atrás en la ayuda vuelve al apartado «Activar»
 == «Mantener inicio»: el inicio de fábrica devuelve a LUZLINIS (con el ayudante) ==
+el botón Inicio abre (sin el servicio): com.google.android.tvlauncher/.MainActivity
+tras pulsar Inicio sin el servicio: topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5}
+con el ayudante encendido, 5 s después, Accesibilidad tiene: com.luzlinis.tv.inicio/com.luzlinis.tv.inicio.InicioFijoService
+OK    el servicio del ayudante se queda encendido
+servicio en Accesibilidad:  Enabled services:{{com.luzlinis.tv.inicio/com.luzlinis.tv.inicio.InicioFijoService}};
+OK    el servicio del ayudante se conectó (Android lo enlazó al encenderlo)
+antes de pulsar Inicio: topResumedActivity=ActivityRecord{7d502af u0 com.android.tv.settings/.MainSettings t51}
+tras pulsar Inicio con el servicio: topResumedActivity=ActivityRecord{1a4e855 u0 com.luzlinis.tv/.MainActivity t52}
+OK    con el ayudante encendido, Inicio acaba en LUZLINIS (lo abre un servicio de OTRA app, el ayudante)
+registro del ayudante: ayudante conectado: vigila qué pantalla se abre;inicio de fábrica detectado: se abre LUZLINIS;inicio de fábrica detectado: se abre LUZLINIS;
+OK    el ayudante anotó que detectó el inicio de fábrica y abrió LUZLINIS
+OK    la barra de arriba pasa a «Inicio fijo ✓»
+-- el apartado «Activar» ve el ayudante encendido --
+panel Activar con el ayudante encendido: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | Sí · Ayudante encendido en Accesibilidad | Listo: cuando la TV abra su inicio de fábrica, el ayudante vuelve a abrir LUZLINIS. Solo vigila qué pantalla se abre: no lee ni guarda nada de lo que ves. | Ver en Accesibilidad | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+OK    el apartado «Activar» ve el ayudante encendido
+OK    con el servicio encendido, el apartado ya no avisa de ningún bloqueo
+OK    el apartado explica que ya está todo listo
+-- «Abrir el inicio original» deja al ayudante en pausa --
+tras «Abrir el inicio original»: topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5}
+OK    el inicio de fábrica se queda en pantalla durante la pausa
+registro de la pausa: pausa de 5 minutos;pausa de 5 minutos: aceptada;
+OK    el ayudante aceptó la pausa que le pidió LUZLINIS
+otra app (el shell de adb) le pide una pausa al ayudante: Result: Bundle[{ok=false}] 
+OK    el ayudante rechaza la pausa pedida por una app con otra firma
+OK    el ayudante anotó que rechazó la pausa
+== Botón Ajustes ==
+OK    Ajustes abre: topResumedActivity=ActivityRecord{7d502af u0 com.android.tv.settings/.MainSettings t51}
+INFO  tras ATRÁS desde Ajustes: topResumedActivity=ActivityRecord{ab68aa5 u0 com.luzlinis.tv/.MainActivity t53}
+== Inicio estando dentro del launcher (intento HOME) ==
+foco inicial: FOCO 'Live TV' android.view.View [94,864][335,1000]
+tras moverlo:  FOCO 'Play Games' android.view.View [343,730][584,866]
+tras Inicio:   FOCO 'Live TV' android.view.View [94,864][335,1000]
+OK    pulsar Inicio devuelve el foco a la primera tarjeta
+== Botón Inicio del mando (depende de la TV) ==
