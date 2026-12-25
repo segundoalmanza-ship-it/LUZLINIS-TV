@@ -386,3 +386,9 @@ abajo del todo: 🔄 / Actualizar
 OK    con ABAJO se llega al final de la pantalla (6 pulsaciones)
 OK    con ARRIBA se vuelve a la barra de arriba (5 pulsaciones)
 == Cientos de pulsaciones aleatorias (con la fila de entradas HDMI) ==
+pulsaciones aleatorias: 42 ráfagas, unas 324 teclas (el detalle está en fuzz.txt)
+OK    tras 42 ráfagas de teclas aleatorias el foco nunca faltó y el launcher siguió delante
+veces que el vigilante tuvo que devolver el foco durante las pulsaciones aleatorias: 0
+OK    ni siquiera hizo falta el vigilante: el foco no se perdió ni un momento
+tecla Menú / Info atendida: 7 veces · teclas sobrantes descartadas dentro de paneles: 0
+== Pantalla 4K de 75 pulgadas (simulada con «wm size») ==

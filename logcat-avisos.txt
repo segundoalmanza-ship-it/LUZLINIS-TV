@@ -1,800 +1,800 @@
-12-25 05:47:03.415 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #18668} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 8 (55 skipped)
-12-25 05:47:03.565 W/AccessibilityNodeInfoDumper(22149): Fetch time: 164ms
-12-25 05:47:03.568 E/IPCThreadState(  464): Binder transaction failure: 868463/29201/-28
-12-25 05:47:03.568 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:03.568 E/IPCThreadState(  464): Binder transaction failure: 868464/29201/-28
-12-25 05:47:03.568 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:03.568 E/IPCThreadState(  464): Binder transaction failure: 868473/29201/-28
-12-25 05:47:03.568 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:03.568 E/IPCThreadState(  464): Binder transaction failure: 868474/29201/-28
-12-25 05:47:03.568 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:03.568 E/IPCThreadState(  464): Binder transaction failure: 868483/29201/-28
-12-25 05:47:03.568 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:03.568 E/IPCThreadState(  464): Binder transaction failure: 868484/29201/-28
-12-25 05:47:03.568 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.649 W/app_process(22173): Unexpected CPU variant for x86: x86.
-12-25 05:47:05.649 W/app_process(22173): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:05.651 W/app_process(22173): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:05.652 W/app_process(22173): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:05.666 W/libc    (22173): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:05.667 W/libc    (22173): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:05.667 W/libc    (22173): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:05.662 W/main    (22173): type=1400 audit(0.0:1472): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:05.670 W/UiAutomation(22173): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:05.674 E/IPCThreadState(  464): Binder transaction failure: 868815/29201/-28
-12-25 05:47:05.674 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:05.674 E/IPCThreadState(  464): Binder transaction failure: 868816/29201/-28
-12-25 05:47:05.674 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:05.674 E/IPCThreadState(  464): Binder transaction failure: 868825/29201/-28
-12-25 05:47:05.674 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:05.674 E/IPCThreadState(  464): Binder transaction failure: 868826/29201/-28
-12-25 05:47:05.674 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:05.674 E/IPCThreadState(  464): Binder transaction failure: 868835/29201/-28
-12-25 05:47:05.674 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.674 E/IPCThreadState(  464): Binder transaction failure: 868836/29201/-28
-12-25 05:47:05.674 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.666 W/main    (22173): type=1400 audit(0.0:1473): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:05.678 E/IPCThreadState(  464): Binder transaction failure: 868884/29201/-28
-12-25 05:47:05.678 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.678 E/IPCThreadState(  464): Binder transaction failure: 868885/29201/-28
-12-25 05:47:05.678 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.679 E/IPCThreadState(  464): Binder transaction failure: 868894/29201/-28
-12-25 05:47:05.679 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.679 E/IPCThreadState(  464): Binder transaction failure: 868895/29201/-28
-12-25 05:47:05.679 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:05.666 W/main    (22173): type=1400 audit(0.0:1474): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:06.684 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:06.721 W/AccessibilityNodeInfoDumper(22173): Fetch time: 40ms
-12-25 05:47:06.723 E/IPCThreadState(  464): Binder transaction failure: 869300/29201/-28
-12-25 05:47:06.723 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:06.723 E/IPCThreadState(  464): Binder transaction failure: 869301/29201/-28
-12-25 05:47:06.723 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:06.724 E/IPCThreadState(  464): Binder transaction failure: 869310/29201/-28
-12-25 05:47:06.724 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:06.725 E/IPCThreadState(  464): Binder transaction failure: 869320/29201/-28
-12-25 05:47:06.725 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:06.726 E/IPCThreadState(  464): Binder transaction failure: 869338/29201/-28
-12-25 05:47:06.726 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:06.727 E/IPCThreadState(  464): Binder transaction failure: 869340/29201/-28
-12-25 05:47:06.727 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:08.794 W/app_process(22198): Unexpected CPU variant for x86: x86.
-12-25 05:47:08.794 W/app_process(22198): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:08.796 W/app_process(22198): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:08.797 W/app_process(22198): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:08.810 W/libc    (22198): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:08.810 W/libc    (22198): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:08.810 W/libc    (22198): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:08.806 W/main    (22198): type=1400 audit(0.0:1475): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:08.815 W/UiAutomation(22198): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:08.806 W/main    (22198): type=1400 audit(0.0:1476): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:08.810 W/main    (22198): type=1400 audit(0.0:1477): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:08.825 E/IPCThreadState(  464): Binder transaction failure: 869657/29201/-28
-12-25 05:47:08.825 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:08.828 E/IPCThreadState(  464): Binder transaction failure: 869658/29201/-28
-12-25 05:47:08.828 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:08.832 E/IPCThreadState(  464): Binder transaction failure: 869682/29201/-28
-12-25 05:47:08.832 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:08.834 E/IPCThreadState(  464): Binder transaction failure: 869683/29201/-28
-12-25 05:47:08.834 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:08.848 E/IPCThreadState(  464): Binder transaction failure: 869713/29201/-28
-12-25 05:47:08.848 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:08.850 E/IPCThreadState(  464): Binder transaction failure: 869728/29201/-28
-12-25 05:47:08.850 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:08.851 E/IPCThreadState(  464): Binder transaction failure: 869742/29201/-28
-12-25 05:47:08.851 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:08.851 E/IPCThreadState(  464): Binder transaction failure: 869743/29201/-28
-12-25 05:47:08.851 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:08.855 E/IPCThreadState(  464): Binder transaction failure: 869760/29201/-28
-12-25 05:47:08.855 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:08.855 E/IPCThreadState(  464): Binder transaction failure: 869761/29201/-28
-12-25 05:47:08.855 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:09.851 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:09.883 W/AccessibilityNodeInfoDumper(22198): Fetch time: 33ms
-12-25 05:47:09.887 E/IPCThreadState(  464): Binder transaction failure: 870073/29201/-28
-12-25 05:47:09.887 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:09.888 E/IPCThreadState(  464): Binder transaction failure: 870082/29201/-28
-12-25 05:47:09.888 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:09.889 E/IPCThreadState(  464): Binder transaction failure: 870092/29201/-28
-12-25 05:47:09.890 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:09.891 E/IPCThreadState(  464): Binder transaction failure: 870100/29201/-28
-12-25 05:47:09.891 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:09.892 E/IPCThreadState(  464): Binder transaction failure: 870112/29201/-28
-12-25 05:47:09.892 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:09.894 E/IPCThreadState(  464): Binder transaction failure: 870137/29201/-28
-12-25 05:47:09.894 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:11.977 W/app_process(22222): Unexpected CPU variant for x86: x86.
-12-25 05:47:11.977 W/app_process(22222): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:11.979 W/app_process(22222): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:11.980 W/app_process(22222): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:11.993 W/libc    (22222): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:11.993 W/libc    (22222): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:11.993 W/libc    (22222): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:11.996 W/UiAutomation(22222): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:11.998 E/IPCThreadState(  464): Binder transaction failure: 870483/29201/-28
-12-25 05:47:11.998 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:11.998 E/IPCThreadState(  464): Binder transaction failure: 870484/29201/-28
-12-25 05:47:11.998 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:11.998 E/IPCThreadState(  464): Binder transaction failure: 870493/29201/-28
-12-25 05:47:11.998 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:11.998 E/IPCThreadState(  464): Binder transaction failure: 870494/29201/-28
-12-25 05:47:11.998 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:11.998 E/IPCThreadState(  464): Binder transaction failure: 870503/29201/-28
-12-25 05:47:11.998 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:12.000 E/IPCThreadState(  464): Binder transaction failure: 870529/29201/-28
-12-25 05:47:12.000 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:11.990 W/main    (22222): type=1400 audit(0.0:1478): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:11.990 W/main    (22222): type=1400 audit(0.0:1479): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:12.021 E/IPCThreadState(  464): Binder transaction failure: 870579/29201/-28
-12-25 05:47:12.021 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:12.021 E/IPCThreadState(  464): Binder transaction failure: 870580/29201/-28
-12-25 05:47:12.021 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:12.021 E/IPCThreadState(  464): Binder transaction failure: 870589/29201/-28
-12-25 05:47:12.021 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:12.021 E/IPCThreadState(  464): Binder transaction failure: 870590/29201/-28
-12-25 05:47:12.021 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:11.990 W/main    (22222): type=1400 audit(0.0:1480): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:13.005 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:13.042 W/com.luzlinis.tv(22111): Cleared Reference was only reachable from finalizer (only reported once)
-12-25 05:47:13.048 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/TvSettings/TvSettings.apk' with 1 weak references
-12-25 05:47:13.049 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '/product/overlay/TvSettingsGmsResOverlay.apk' with 1 weak references
-12-25 05:47:13.049 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/LiveTv/LiveTv.apk' with 1 weak references
-12-25 05:47:13.050 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/base.apk' with 1 weak references
-12-25 05:47:13.051 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/split_config.en.apk' with 1 weak references
-12-25 05:47:13.051 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/split_config.x86.apk' with 1 weak references
-12-25 05:47:13.051 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeLeanback/YouTubeLeanback.apk' with 1 weak references
-12-25 05:47:13.052 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicTVPrebuilt/YouTubeMusicTVPrebuilt.apk' with 1 weak references
-12-25 05:47:13.052 W/com.luzlinis.tv(22111): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PlayGamesPano/PlayGamesPano.apk' with 1 weak references
-12-25 05:47:13.072 W/AccessibilityNodeInfoDumper(22222): Fetch time: 69ms
-12-25 05:47:13.075 E/IPCThreadState(  464): Binder transaction failure: 871099/29201/-28
-12-25 05:47:13.075 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:13.075 E/IPCThreadState(  464): Binder transaction failure: 871100/29201/-28
-12-25 05:47:13.075 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:13.076 E/IPCThreadState(  464): Binder transaction failure: 871109/29201/-28
-12-25 05:47:13.076 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:13.076 E/IPCThreadState(  464): Binder transaction failure: 871111/29201/-28
-12-25 05:47:13.076 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:13.077 E/IPCThreadState(  464): Binder transaction failure: 871127/29201/-28
-12-25 05:47:13.077 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:13.077 E/IPCThreadState(  464): Binder transaction failure: 871128/29201/-28
-12-25 05:47:13.077 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:15.004 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #18706} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (20 skipped)
-12-25 05:47:15.143 W/app_process(22246): Unexpected CPU variant for x86: x86.
-12-25 05:47:15.143 W/app_process(22246): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:15.144 W/app_process(22246): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:15.145 W/app_process(22246): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:15.154 W/main    (22246): type=1400 audit(0.0:1481): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:15.162 W/libc    (22246): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:15.162 W/libc    (22246): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:15.162 W/libc    (22246): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:15.165 W/UiAutomation(22246): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:15.158 W/main    (22246): type=1400 audit(0.0:1482): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:15.158 W/main    (22246): type=1400 audit(0.0:1483): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:15.178 E/IPCThreadState(  464): Binder transaction failure: 871461/29201/-28
-12-25 05:47:15.178 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:15.188 E/IPCThreadState(  464): Binder transaction failure: 871480/29201/-28
-12-25 05:47:15.188 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:15.197 E/IPCThreadState(  464): Binder transaction failure: 871497/29201/-28
-12-25 05:47:15.197 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:15.200 E/IPCThreadState(  464): Binder transaction failure: 871501/29201/-28
-12-25 05:47:15.200 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:15.208 E/IPCThreadState(  464): Binder transaction failure: 871514/29201/-28
-12-25 05:47:15.208 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:15.209 E/IPCThreadState(  464): Binder transaction failure: 871524/29201/-28
-12-25 05:47:15.209 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:15.210 E/IPCThreadState(  464): Binder transaction failure: 871539/29201/-28
-12-25 05:47:15.210 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:15.210 E/IPCThreadState(  464): Binder transaction failure: 871540/29201/-28
-12-25 05:47:15.210 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:15.212 E/IPCThreadState(  464): Binder transaction failure: 871564/29201/-28
-12-25 05:47:15.212 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:15.212 E/IPCThreadState(  464): Binder transaction failure: 871565/29201/-28
-12-25 05:47:15.212 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:16.217 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:16.244 W/AccessibilityNodeInfoDumper(22246): Fetch time: 30ms
-12-25 05:47:16.246 E/IPCThreadState(  464): Binder transaction failure: 871873/29201/-28
-12-25 05:47:16.246 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:16.246 E/IPCThreadState(  464): Binder transaction failure: 871875/29201/-28
-12-25 05:47:16.246 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:16.247 E/IPCThreadState(  464): Binder transaction failure: 871884/29201/-28
-12-25 05:47:16.247 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:16.247 E/IPCThreadState(  464): Binder transaction failure: 871885/29201/-28
-12-25 05:47:16.247 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:16.247 E/IPCThreadState(  464): Binder transaction failure: 871894/29201/-28
-12-25 05:47:16.247 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:16.247 E/IPCThreadState(  464): Binder transaction failure: 871896/29201/-28
-12-25 05:47:16.247 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:18.312 W/app_process(22270): Unexpected CPU variant for x86: x86.
-12-25 05:47:18.312 W/app_process(22270): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:18.313 W/app_process(22270): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:18.314 W/app_process(22270): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:18.327 W/libc    (22270): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:18.327 W/libc    (22270): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:18.328 W/libc    (22270): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:18.326 W/main    (22270): type=1400 audit(0.0:1484): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:18.326 W/main    (22270): type=1400 audit(0.0:1485): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:18.326 W/main    (22270): type=1400 audit(0.0:1486): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:18.339 W/UiAutomation(22270): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:18.342 E/IPCThreadState(  464): Binder transaction failure: 872259/29201/-28
-12-25 05:47:18.342 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:18.342 E/IPCThreadState(  464): Binder transaction failure: 872260/29201/-28
-12-25 05:47:18.342 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:18.342 E/IPCThreadState(  464): Binder transaction failure: 872269/29201/-28
-12-25 05:47:18.342 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:18.343 E/IPCThreadState(  464): Binder transaction failure: 872270/29201/-28
-12-25 05:47:18.343 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:18.343 E/IPCThreadState(  464): Binder transaction failure: 872279/29201/-28
-12-25 05:47:18.343 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:18.343 E/IPCThreadState(  464): Binder transaction failure: 872280/29201/-28
-12-25 05:47:18.343 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:18.346 E/IPCThreadState(  464): Binder transaction failure: 872340/29201/-28
-12-25 05:47:18.346 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:18.346 E/IPCThreadState(  464): Binder transaction failure: 872341/29201/-28
-12-25 05:47:18.346 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:18.347 E/IPCThreadState(  464): Binder transaction failure: 872351/29201/-28
-12-25 05:47:18.347 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:18.347 E/IPCThreadState(  464): Binder transaction failure: 872352/29201/-28
-12-25 05:47:18.347 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:19.352 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:19.374 W/AccessibilityNodeInfoDumper(22270): Fetch time: 24ms
-12-25 05:47:19.375 E/IPCThreadState(  464): Binder transaction failure: 872678/29201/-28
-12-25 05:47:19.376 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:19.377 E/IPCThreadState(  464): Binder transaction failure: 872679/29201/-28
-12-25 05:47:19.377 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:19.378 E/IPCThreadState(  464): Binder transaction failure: 872688/29201/-28
-12-25 05:47:19.379 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:19.379 E/IPCThreadState(  464): Binder transaction failure: 872703/29201/-28
-12-25 05:47:19.379 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:19.382 E/IPCThreadState(  464): Binder transaction failure: 872741/29201/-28
-12-25 05:47:19.382 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:19.382 E/IPCThreadState(  464): Binder transaction failure: 872743/29201/-28
-12-25 05:47:19.383 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:21.361 W/app_process(22294): Could not reserve sentinel fault page
-12-25 05:47:21.430 W/app_process(22294): Unexpected CPU variant for x86: x86.
-12-25 05:47:21.430 W/app_process(22294): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:21.432 W/app_process(22294): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:21.432 W/app_process(22294): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:21.445 W/libc    (22294): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:21.445 W/libc    (22294): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:21.445 W/libc    (22294): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:21.442 W/main    (22294): type=1400 audit(0.0:1487): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:21.442 W/main    (22294): type=1400 audit(0.0:1488): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:21.453 W/UiAutomation(22294): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:21.442 W/main    (22294): type=1400 audit(0.0:1489): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:21.462 E/IPCThreadState(  464): Binder transaction failure: 873066/29201/-28
-12-25 05:47:21.462 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:21.464 E/IPCThreadState(  464): Binder transaction failure: 873068/29201/-28
-12-25 05:47:21.464 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:21.476 E/IPCThreadState(  464): Binder transaction failure: 873085/29201/-28
-12-25 05:47:21.476 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:21.480 E/IPCThreadState(  464): Binder transaction failure: 873098/29201/-28
-12-25 05:47:21.480 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:21.489 E/IPCThreadState(  464): Binder transaction failure: 873109/29201/-28
-12-25 05:47:21.489 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:21.490 E/IPCThreadState(  464): Binder transaction failure: 873116/29201/-28
-12-25 05:47:21.490 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:21.490 E/IPCThreadState(  464): Binder transaction failure: 873125/29201/-28
-12-25 05:47:21.490 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:21.490 E/IPCThreadState(  464): Binder transaction failure: 873126/29201/-28
-12-25 05:47:21.491 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:21.491 E/IPCThreadState(  464): Binder transaction failure: 873135/29201/-28
-12-25 05:47:21.491 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:21.491 E/IPCThreadState(  464): Binder transaction failure: 873136/29201/-28
-12-25 05:47:21.491 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:22.497 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:22.518 W/AccessibilityNodeInfoDumper(22294): Fetch time: 21ms
-12-25 05:47:22.524 E/IPCThreadState(  464): Binder transaction failure: 873448/29201/-28
-12-25 05:47:22.524 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:22.524 E/IPCThreadState(  464): Binder transaction failure: 873449/29201/-28
-12-25 05:47:22.524 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:22.525 E/IPCThreadState(  464): Binder transaction failure: 873458/29201/-28
-12-25 05:47:22.525 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:22.526 E/IPCThreadState(  464): Binder transaction failure: 873465/29201/-28
-12-25 05:47:22.526 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:22.527 E/IPCThreadState(  464): Binder transaction failure: 873492/29201/-28
-12-25 05:47:22.527 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:22.527 E/IPCThreadState(  464): Binder transaction failure: 873493/29201/-28
-12-25 05:47:22.528 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:24.068 W/System  ( 9689): A resource failed to call AbstractCursor.close. 
-12-25 05:47:24.069 W/System  ( 9689): A resource failed to call CursorWrapperInner.close. 
-12-25 05:47:24.069 W/System  ( 9689): A resource failed to call AbstractCursor.close. 
-12-25 05:47:24.069 W/System  ( 9689): A resource failed to call CursorWrapperInner.close. 
-12-25 05:47:24.185 W/app_process(22317): Unexpected CPU variant for x86: x86.
-12-25 05:47:24.185 W/app_process(22317): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:24.186 W/app_process(22317): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:24.187 W/app_process(22317): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:24.199 W/libc    (22317): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:24.200 W/libc    (22317): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:24.200 W/libc    (22317): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:24.198 W/main    (22317): type=1400 audit(0.0:1490): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:24.203 W/UiAutomation(22317): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:24.198 W/main    (22317): type=1400 audit(0.0:1491): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:24.198 W/main    (22317): type=1400 audit(0.0:1492): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:24.213 E/IPCThreadState(  464): Binder transaction failure: 873870/29201/-28
-12-25 05:47:24.213 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:24.213 E/IPCThreadState(  464): Binder transaction failure: 873871/29201/-28
-12-25 05:47:24.213 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:24.213 E/IPCThreadState(  464): Binder transaction failure: 873880/29201/-28
-12-25 05:47:24.213 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:24.213 E/IPCThreadState(  464): Binder transaction failure: 873881/29201/-28
-12-25 05:47:24.213 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:24.213 E/IPCThreadState(  464): Binder transaction failure: 873890/29201/-28
-12-25 05:47:24.213 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:24.213 E/IPCThreadState(  464): Binder transaction failure: 873891/29201/-28
-12-25 05:47:24.213 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:24.215 E/IPCThreadState(  464): Binder transaction failure: 873927/29201/-28
-12-25 05:47:24.215 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:24.215 E/IPCThreadState(  464): Binder transaction failure: 873932/29201/-28
-12-25 05:47:24.215 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:24.215 E/IPCThreadState(  464): Binder transaction failure: 873941/29201/-28
-12-25 05:47:24.215 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:24.215 E/IPCThreadState(  464): Binder transaction failure: 873942/29201/-28
-12-25 05:47:24.215 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:25.223 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:25.238 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #18741} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (20 skipped)
-12-25 05:47:25.256 W/AccessibilityNodeInfoDumper(22317): Fetch time: 37ms
-12-25 05:47:25.258 E/IPCThreadState(  464): Binder transaction failure: 874297/29201/-28
-12-25 05:47:25.258 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:25.259 E/IPCThreadState(  464): Binder transaction failure: 874299/29201/-28
-12-25 05:47:25.259 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:25.259 E/IPCThreadState(  464): Binder transaction failure: 874308/29201/-28
-12-25 05:47:25.259 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:25.259 E/IPCThreadState(  464): Binder transaction failure: 874309/29201/-28
-12-25 05:47:25.259 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:25.259 E/IPCThreadState(  464): Binder transaction failure: 874319/29201/-28
-12-25 05:47:25.259 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:25.259 E/IPCThreadState(  464): Binder transaction failure: 874320/29201/-28
-12-25 05:47:25.259 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:26.940 W/app_process(22341): Unexpected CPU variant for x86: x86.
-12-25 05:47:26.940 W/app_process(22341): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:26.942 W/app_process(22341): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:26.942 W/app_process(22341): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:26.955 W/libc    (22341): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:26.955 W/libc    (22341): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:26.955 W/libc    (22341): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:26.954 W/main    (22341): type=1400 audit(0.0:1493): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:26.954 W/main    (22341): type=1400 audit(0.0:1494): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:26.963 W/UiAutomation(22341): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:26.954 W/main    (22341): type=1400 audit(0.0:1495): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:26.974 E/IPCThreadState(  464): Binder transaction failure: 874683/29201/-28
-12-25 05:47:26.974 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:26.977 E/IPCThreadState(  464): Binder transaction failure: 874685/29201/-28
-12-25 05:47:26.977 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:26.983 E/IPCThreadState(  464): Binder transaction failure: 874702/29201/-28
-12-25 05:47:26.983 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:26.990 E/IPCThreadState(  464): Binder transaction failure: 874712/29201/-28
-12-25 05:47:26.990 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:26.997 E/IPCThreadState(  464): Binder transaction failure: 874725/29201/-28
-12-25 05:47:26.997 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:26.997 E/IPCThreadState(  464): Binder transaction failure: 874746/29201/-28
-12-25 05:47:26.997 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:27.007 E/IPCThreadState(  464): Binder transaction failure: 874765/29201/-28
-12-25 05:47:27.007 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:27.007 E/IPCThreadState(  464): Binder transaction failure: 874766/29201/-28
-12-25 05:47:27.008 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:27.008 E/IPCThreadState(  464): Binder transaction failure: 874775/29201/-28
-12-25 05:47:27.008 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:27.008 E/IPCThreadState(  464): Binder transaction failure: 874776/29201/-28
-12-25 05:47:27.008 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:28.004 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:28.031 W/AccessibilityNodeInfoDumper(22341): Fetch time: 28ms
-12-25 05:47:28.039 E/IPCThreadState(  464): Binder transaction failure: 875088/29201/-28
-12-25 05:47:28.039 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:28.039 E/IPCThreadState(  464): Binder transaction failure: 875089/29201/-28
-12-25 05:47:28.039 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:28.040 E/IPCThreadState(  464): Binder transaction failure: 875098/29201/-28
-12-25 05:47:28.041 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:28.041 E/IPCThreadState(  464): Binder transaction failure: 875110/29201/-28
-12-25 05:47:28.041 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:28.042 E/IPCThreadState(  464): Binder transaction failure: 875140/29201/-28
-12-25 05:47:28.043 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:28.043 E/IPCThreadState(  464): Binder transaction failure: 875141/29201/-28
-12-25 05:47:28.043 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:29.734 W/app_process(22365): Unexpected CPU variant for x86: x86.
-12-25 05:47:29.734 W/app_process(22365): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:29.736 W/app_process(22365): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:29.737 W/app_process(22365): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:29.749 W/libc    (22365): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:29.749 W/libc    (22365): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:29.749 W/libc    (22365): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:29.746 W/main    (22365): type=1400 audit(0.0:1496): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:29.746 W/main    (22365): type=1400 audit(0.0:1497): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:29.759 W/UiAutomation(22365): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:29.746 W/main    (22365): type=1400 audit(0.0:1498): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:29.762 E/IPCThreadState(  464): Binder transaction failure: 875484/29201/-28
-12-25 05:47:29.762 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:29.762 E/IPCThreadState(  464): Binder transaction failure: 875485/29201/-28
-12-25 05:47:29.762 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:29.762 E/IPCThreadState(  464): Binder transaction failure: 875494/29201/-28
-12-25 05:47:29.762 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:29.762 E/IPCThreadState(  464): Binder transaction failure: 875495/29201/-28
-12-25 05:47:29.763 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:29.763 E/IPCThreadState(  464): Binder transaction failure: 875504/29201/-28
-12-25 05:47:29.763 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:29.763 E/IPCThreadState(  464): Binder transaction failure: 875505/29201/-28
-12-25 05:47:29.763 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:29.767 E/IPCThreadState(  464): Binder transaction failure: 875564/29201/-28
-12-25 05:47:29.767 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:29.767 E/IPCThreadState(  464): Binder transaction failure: 875565/29201/-28
-12-25 05:47:29.767 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:29.767 E/IPCThreadState(  464): Binder transaction failure: 875574/29201/-28
-12-25 05:47:29.767 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:29.767 E/IPCThreadState(  464): Binder transaction failure: 875575/29201/-28
-12-25 05:47:29.767 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:30.775 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:30.796 W/AccessibilityNodeInfoDumper(22365): Fetch time: 23ms
-12-25 05:47:30.798 E/IPCThreadState(  464): Binder transaction failure: 875880/29201/-28
-12-25 05:47:30.798 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:30.798 E/IPCThreadState(  464): Binder transaction failure: 875881/29201/-28
-12-25 05:47:30.798 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:30.798 E/IPCThreadState(  464): Binder transaction failure: 875890/29201/-28
-12-25 05:47:30.799 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:30.799 E/IPCThreadState(  464): Binder transaction failure: 875892/29201/-28
-12-25 05:47:30.799 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:30.800 E/IPCThreadState(  464): Binder transaction failure: 875913/29201/-28
-12-25 05:47:30.802 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:30.802 E/IPCThreadState(  464): Binder transaction failure: 875937/29201/-28
-12-25 05:47:30.802 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:32.490 W/app_process(22391): Unexpected CPU variant for x86: x86.
-12-25 05:47:32.490 W/app_process(22391): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:32.492 W/app_process(22391): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:32.493 W/app_process(22391): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:32.505 W/libc    (22391): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:32.505 W/libc    (22391): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:32.505 W/libc    (22391): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:32.508 W/UiAutomation(22391): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:32.502 W/main    (22391): type=1400 audit(0.0:1499): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:32.502 W/main    (22391): type=1400 audit(0.0:1500): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:32.502 W/main    (22391): type=1400 audit(0.0:1501): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:32.515 E/IPCThreadState(  464): Binder transaction failure: 876424/29201/-28
-12-25 05:47:32.515 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:32.523 E/IPCThreadState(  464): Binder transaction failure: 876425/29201/-28
-12-25 05:47:32.523 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:32.531 E/IPCThreadState(  464): Binder transaction failure: 876445/29201/-28
-12-25 05:47:32.531 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:32.535 E/IPCThreadState(  464): Binder transaction failure: 876458/29201/-28
-12-25 05:47:32.535 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:32.550 E/IPCThreadState(  464): Binder transaction failure: 876501/29201/-28
-12-25 05:47:32.550 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:32.550 E/IPCThreadState(  464): Binder transaction failure: 876502/29201/-28
-12-25 05:47:32.550 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:32.551 E/IPCThreadState(  464): Binder transaction failure: 876512/29201/-28
-12-25 05:47:32.551 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:32.551 E/IPCThreadState(  464): Binder transaction failure: 876513/29201/-28
-12-25 05:47:32.551 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:32.551 E/IPCThreadState(  464): Binder transaction failure: 876522/29201/-28
-12-25 05:47:32.551 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:32.552 E/IPCThreadState(  464): Binder transaction failure: 876523/29201/-28
-12-25 05:47:32.552 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:33.546 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:33.581 W/AccessibilityNodeInfoDumper(22391): Fetch time: 35ms
-12-25 05:47:33.583 E/IPCThreadState(  464): Binder transaction failure: 876902/29201/-28
-12-25 05:47:33.584 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:33.584 E/IPCThreadState(  464): Binder transaction failure: 876903/29201/-28
-12-25 05:47:33.584 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:33.585 E/IPCThreadState(  464): Binder transaction failure: 876917/29201/-28
-12-25 05:47:33.586 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:33.586 E/IPCThreadState(  464): Binder transaction failure: 876923/29201/-28
-12-25 05:47:33.586 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:33.587 E/IPCThreadState(  464): Binder transaction failure: 876948/29201/-28
-12-25 05:47:33.588 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:33.588 E/IPCThreadState(  464): Binder transaction failure: 876953/29201/-28
-12-25 05:47:33.588 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:35.276 W/app_process(22415): Unexpected CPU variant for x86: x86.
-12-25 05:47:35.276 W/app_process(22415): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:35.278 W/app_process(22415): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:35.279 W/app_process(22415): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:35.290 W/main    (22415): type=1400 audit(0.0:1502): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:35.296 W/libc    (22415): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:35.299 W/libc    (22415): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:35.299 W/libc    (22415): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:35.294 W/main    (22415): type=1400 audit(0.0:1503): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:35.298 W/main    (22415): type=1400 audit(0.0:1504): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:35.305 W/UiAutomation(22415): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:35.308 E/IPCThreadState(  464): Binder transaction failure: 877245/29201/-28
-12-25 05:47:35.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:35.308 E/IPCThreadState(  464): Binder transaction failure: 877246/29201/-28
-12-25 05:47:35.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:35.308 E/IPCThreadState(  464): Binder transaction failure: 877255/29201/-28
-12-25 05:47:35.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:35.308 E/IPCThreadState(  464): Binder transaction failure: 877256/29201/-28
-12-25 05:47:35.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:35.308 E/IPCThreadState(  464): Binder transaction failure: 877265/29201/-28
-12-25 05:47:35.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:35.308 E/IPCThreadState(  464): Binder transaction failure: 877266/29201/-28
-12-25 05:47:35.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:35.313 E/IPCThreadState(  464): Binder transaction failure: 877325/29201/-28
-12-25 05:47:35.313 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:35.313 E/IPCThreadState(  464): Binder transaction failure: 877326/29201/-28
-12-25 05:47:35.313 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:35.313 E/IPCThreadState(  464): Binder transaction failure: 877335/29201/-28
-12-25 05:47:35.313 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:35.314 E/IPCThreadState(  464): Binder transaction failure: 877336/29201/-28
-12-25 05:47:35.314 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:36.314 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:36.336 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #18785} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 8 (23 skipped)
-12-25 05:47:36.340 W/AccessibilityNodeInfoDumper(22415): Fetch time: 28ms
-12-25 05:47:36.341 E/IPCThreadState(  464): Binder transaction failure: 877674/29201/-28
-12-25 05:47:36.342 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:36.342 E/IPCThreadState(  464): Binder transaction failure: 877676/29201/-28
-12-25 05:47:36.342 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:36.342 E/IPCThreadState(  464): Binder transaction failure: 877685/29201/-28
-12-25 05:47:36.343 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:36.343 E/IPCThreadState(  464): Binder transaction failure: 877693/29201/-28
-12-25 05:47:36.343 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:36.344 E/IPCThreadState(  464): Binder transaction failure: 877707/29201/-28
-12-25 05:47:36.344 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:36.344 E/IPCThreadState(  464): Binder transaction failure: 877708/29201/-28
-12-25 05:47:36.344 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:38.001 W/app_process(22439): Unexpected CPU variant for x86: x86.
-12-25 05:47:38.001 W/app_process(22439): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:38.002 W/app_process(22439): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:38.003 W/app_process(22439): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:38.018 W/libc    (22439): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:38.019 W/libc    (22439): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:38.019 W/libc    (22439): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:38.014 W/main    (22439): type=1400 audit(0.0:1505): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:38.014 W/main    (22439): type=1400 audit(0.0:1506): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:38.014 W/main    (22439): type=1400 audit(0.0:1507): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:38.028 W/UiAutomation(22439): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:38.043 E/IPCThreadState(  464): Binder transaction failure: 878038/29201/-28
-12-25 05:47:38.044 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:38.058 E/IPCThreadState(  464): Binder transaction failure: 878058/29201/-28
-12-25 05:47:38.058 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:38.067 E/IPCThreadState(  464): Binder transaction failure: 878070/29201/-28
-12-25 05:47:38.067 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:38.071 E/IPCThreadState(  464): Binder transaction failure: 878073/29201/-28
-12-25 05:47:38.071 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:38.077 E/IPCThreadState(  464): Binder transaction failure: 878117/29201/-28
-12-25 05:47:38.077 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:38.078 E/IPCThreadState(  464): Binder transaction failure: 878119/29201/-28
-12-25 05:47:38.078 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:38.079 E/IPCThreadState(  464): Binder transaction failure: 878129/29201/-28
-12-25 05:47:38.079 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:38.079 E/IPCThreadState(  464): Binder transaction failure: 878130/29201/-28
-12-25 05:47:38.079 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:38.079 E/IPCThreadState(  464): Binder transaction failure: 878139/29201/-28
-12-25 05:47:38.079 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:38.079 E/IPCThreadState(  464): Binder transaction failure: 878140/29201/-28
-12-25 05:47:38.079 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:39.083 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:39.120 W/AccessibilityNodeInfoDumper(22439): Fetch time: 39ms
-12-25 05:47:39.121 E/IPCThreadState(  464): Binder transaction failure: 878497/29201/-28
-12-25 05:47:39.121 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:39.121 E/IPCThreadState(  464): Binder transaction failure: 878498/29201/-28
-12-25 05:47:39.121 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:39.121 E/IPCThreadState(  464): Binder transaction failure: 878507/29201/-28
-12-25 05:47:39.121 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:39.121 E/IPCThreadState(  464): Binder transaction failure: 878508/29201/-28
-12-25 05:47:39.121 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:39.122 E/IPCThreadState(  464): Binder transaction failure: 878517/29201/-28
-12-25 05:47:39.122 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:39.122 E/IPCThreadState(  464): Binder transaction failure: 878518/29201/-28
-12-25 05:47:39.122 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:40.796 W/app_process(22463): Unexpected CPU variant for x86: x86.
-12-25 05:47:40.796 W/app_process(22463): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:40.797 W/app_process(22463): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:40.798 W/app_process(22463): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:40.814 W/libc    (22463): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:40.814 W/libc    (22463): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:40.815 W/libc    (22463): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:40.810 W/main    (22463): type=1400 audit(0.0:1508): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:40.818 W/UiAutomation(22463): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:40.814 W/main    (22463): type=1400 audit(0.0:1509): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:40.825 E/IPCThreadState(  464): Binder transaction failure: 878855/29201/-28
-12-25 05:47:40.825 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:40.825 E/IPCThreadState(  464): Binder transaction failure: 878856/29201/-28
-12-25 05:47:40.825 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:40.825 E/IPCThreadState(  464): Binder transaction failure: 878865/29201/-28
-12-25 05:47:40.825 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:40.825 E/IPCThreadState(  464): Binder transaction failure: 878866/29201/-28
-12-25 05:47:40.825 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:40.826 E/IPCThreadState(  464): Binder transaction failure: 878875/29201/-28
-12-25 05:47:40.826 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:40.828 E/IPCThreadState(  464): Binder transaction failure: 878909/29201/-28
-12-25 05:47:40.828 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:40.814 W/main    (22463): type=1400 audit(0.0:1510): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:40.830 E/IPCThreadState(  464): Binder transaction failure: 878930/29201/-28
-12-25 05:47:40.830 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:40.830 E/IPCThreadState(  464): Binder transaction failure: 878931/29201/-28
-12-25 05:47:40.830 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:40.830 E/IPCThreadState(  464): Binder transaction failure: 878940/29201/-28
-12-25 05:47:40.830 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:40.831 E/IPCThreadState(  464): Binder transaction failure: 878946/29201/-28
-12-25 05:47:40.831 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:41.834 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:41.867 W/AccessibilityNodeInfoDumper(22463): Fetch time: 36ms
-12-25 05:47:41.868 E/IPCThreadState(  464): Binder transaction failure: 879303/29201/-28
-12-25 05:47:41.868 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:41.868 E/IPCThreadState(  464): Binder transaction failure: 879304/29201/-28
-12-25 05:47:41.868 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:41.868 E/IPCThreadState(  464): Binder transaction failure: 879313/29201/-28
-12-25 05:47:41.868 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:41.868 E/IPCThreadState(  464): Binder transaction failure: 879314/29201/-28
-12-25 05:47:41.868 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:41.870 E/IPCThreadState(  464): Binder transaction failure: 879342/29201/-28
-12-25 05:47:41.870 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:41.871 E/IPCThreadState(  464): Binder transaction failure: 879343/29201/-28
-12-25 05:47:41.871 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:43.484 W/app_process(22487): Could not reserve sentinel fault page
-12-25 05:47:43.555 W/app_process(22487): Unexpected CPU variant for x86: x86.
-12-25 05:47:43.555 W/app_process(22487): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:43.557 W/app_process(22487): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:43.558 W/app_process(22487): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:43.571 W/libc    (22487): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:43.571 W/libc    (22487): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:43.572 W/libc    (22487): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:43.570 W/main    (22487): type=1400 audit(0.0:1511): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:43.575 W/UiAutomation(22487): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:43.570 W/main    (22487): type=1400 audit(0.0:1512): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:43.570 W/main    (22487): type=1400 audit(0.0:1513): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:43.587 E/IPCThreadState(  464): Binder transaction failure: 879697/29201/-28
-12-25 05:47:43.587 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:43.590 E/IPCThreadState(  464): Binder transaction failure: 879706/29201/-28
-12-25 05:47:43.590 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:43.594 E/IPCThreadState(  464): Binder transaction failure: 879719/29201/-28
-12-25 05:47:43.594 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:43.598 E/IPCThreadState(  464): Binder transaction failure: 879720/29201/-28
-12-25 05:47:43.599 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:43.606 E/IPCThreadState(  464): Binder transaction failure: 879761/29201/-28
-12-25 05:47:43.606 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:43.606 E/IPCThreadState(  464): Binder transaction failure: 879770/29201/-28
-12-25 05:47:43.606 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:43.607 E/IPCThreadState(  464): Binder transaction failure: 879779/29201/-28
-12-25 05:47:43.607 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:43.607 E/IPCThreadState(  464): Binder transaction failure: 879780/29201/-28
-12-25 05:47:43.607 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:43.608 E/IPCThreadState(  464): Binder transaction failure: 879791/29201/-28
-12-25 05:47:43.608 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:43.608 E/IPCThreadState(  464): Binder transaction failure: 879797/29201/-28
-12-25 05:47:43.609 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:44.614 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:44.638 W/AccessibilityNodeInfoDumper(22487): Fetch time: 27ms
-12-25 05:47:44.640 E/IPCThreadState(  464): Binder transaction failure: 880125/29201/-28
-12-25 05:47:44.640 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:44.641 E/IPCThreadState(  464): Binder transaction failure: 880126/29201/-28
-12-25 05:47:44.641 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:44.641 E/IPCThreadState(  464): Binder transaction failure: 880138/29201/-28
-12-25 05:47:44.642 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:44.645 E/IPCThreadState(  464): Binder transaction failure: 880170/29201/-28
-12-25 05:47:44.646 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:44.647 E/IPCThreadState(  464): Binder transaction failure: 880202/29201/-28
-12-25 05:47:44.648 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:44.648 E/IPCThreadState(  464): Binder transaction failure: 880206/29201/-28
-12-25 05:47:44.648 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:46.333 W/app_process(22511): Unexpected CPU variant for x86: x86.
-12-25 05:47:46.333 W/app_process(22511): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:46.334 W/app_process(22511): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:46.335 W/app_process(22511): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:46.348 W/libc    (22511): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:46.348 W/libc    (22511): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:46.348 W/libc    (22511): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:46.346 W/main    (22511): type=1400 audit(0.0:1514): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:46.346 W/main    (22511): type=1400 audit(0.0:1515): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:46.346 W/main    (22511): type=1400 audit(0.0:1516): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:46.360 W/UiAutomation(22511): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:46.364 E/IPCThreadState(  464): Binder transaction failure: 880512/29201/-28
-12-25 05:47:46.364 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:46.364 E/IPCThreadState(  464): Binder transaction failure: 880513/29201/-28
-12-25 05:47:46.364 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:46.364 E/IPCThreadState(  464): Binder transaction failure: 880522/29201/-28
-12-25 05:47:46.365 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:46.365 E/IPCThreadState(  464): Binder transaction failure: 880531/29201/-28
-12-25 05:47:46.365 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:46.369 E/IPCThreadState(  464): Binder transaction failure: 880584/29201/-28
-12-25 05:47:46.370 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:46.370 E/IPCThreadState(  464): Binder transaction failure: 880587/29201/-28
-12-25 05:47:46.370 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:46.380 E/IPCThreadState(  464): Binder transaction failure: 880606/29201/-28
-12-25 05:47:46.381 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:46.381 E/IPCThreadState(  464): Binder transaction failure: 880607/29201/-28
-12-25 05:47:46.381 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:46.381 E/IPCThreadState(  464): Binder transaction failure: 880616/29201/-28
-12-25 05:47:46.381 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:46.381 E/IPCThreadState(  464): Binder transaction failure: 880617/29201/-28
-12-25 05:47:46.381 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:47.373 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:47.390 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #18827} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (23 skipped)
-12-25 05:47:47.392 W/AccessibilityNodeInfoDumper(22511): Fetch time: 21ms
-12-25 05:47:47.393 E/IPCThreadState(  464): Binder transaction failure: 880886/29201/-28
-12-25 05:47:47.394 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:47.394 E/IPCThreadState(  464): Binder transaction failure: 880887/29201/-28
-12-25 05:47:47.394 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:47.395 E/IPCThreadState(  464): Binder transaction failure: 880896/29201/-28
-12-25 05:47:47.395 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:47.395 E/IPCThreadState(  464): Binder transaction failure: 880898/29201/-28
-12-25 05:47:47.395 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:47.397 E/IPCThreadState(  464): Binder transaction failure: 880933/29201/-28
-12-25 05:47:47.397 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:47.398 E/IPCThreadState(  464): Binder transaction failure: 880934/29201/-28
-12-25 05:47:47.398 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:49.001 W/app_process(22535): Could not reserve sentinel fault page
-12-25 05:47:49.073 W/app_process(22535): Unexpected CPU variant for x86: x86.
-12-25 05:47:49.073 W/app_process(22535): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:49.075 W/app_process(22535): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:49.075 W/app_process(22535): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:49.088 W/libc    (22535): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:49.088 W/libc    (22535): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:49.088 W/libc    (22535): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:49.086 W/main    (22535): type=1400 audit(0.0:1517): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:49.095 W/UiAutomation(22535): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:49.086 W/main    (22535): type=1400 audit(0.0:1518): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:49.107 E/IPCThreadState(  464): Binder transaction failure: 881334/29201/-28
-12-25 05:47:49.107 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:49.086 W/main    (22535): type=1400 audit(0.0:1519): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:49.111 E/IPCThreadState(  464): Binder transaction failure: 881336/29201/-28
-12-25 05:47:49.111 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:49.115 E/IPCThreadState(  464): Binder transaction failure: 881352/29201/-28
-12-25 05:47:49.115 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:49.119 E/IPCThreadState(  464): Binder transaction failure: 881361/29201/-28
-12-25 05:47:49.119 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:49.134 E/IPCThreadState(  464): Binder transaction failure: 881403/29201/-28
-12-25 05:47:49.134 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:49.134 E/IPCThreadState(  464): Binder transaction failure: 881406/29201/-28
-12-25 05:47:49.134 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:49.134 E/IPCThreadState(  464): Binder transaction failure: 881415/29201/-28
-12-25 05:47:49.134 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:49.134 E/IPCThreadState(  464): Binder transaction failure: 881416/29201/-28
-12-25 05:47:49.134 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:49.135 E/IPCThreadState(  464): Binder transaction failure: 881425/29201/-28
-12-25 05:47:49.135 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:49.135 E/IPCThreadState(  464): Binder transaction failure: 881426/29201/-28
-12-25 05:47:49.135 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:50.129 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:50.150 W/AccessibilityNodeInfoDumper(22535): Fetch time: 22ms
-12-25 05:47:50.152 E/IPCThreadState(  464): Binder transaction failure: 881693/29201/-28
-12-25 05:47:50.152 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:50.152 E/IPCThreadState(  464): Binder transaction failure: 881694/29201/-28
-12-25 05:47:50.152 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:50.152 E/IPCThreadState(  464): Binder transaction failure: 881703/29201/-28
-12-25 05:47:50.152 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:50.152 E/IPCThreadState(  464): Binder transaction failure: 881704/29201/-28
-12-25 05:47:50.152 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:50.152 E/IPCThreadState(  464): Binder transaction failure: 881713/29201/-28
-12-25 05:47:50.152 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:50.152 E/IPCThreadState(  464): Binder transaction failure: 881714/29201/-28
-12-25 05:47:50.152 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:51.814 W/app_process(22559): Unexpected CPU variant for x86: x86.
-12-25 05:47:51.814 W/app_process(22559): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-25 05:47:51.815 W/app_process(22559): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-25 05:47:51.817 W/app_process(22559): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
-12-25 05:47:51.830 W/libc    (22559): Access denied finding property "ro.product.name_for_attestation"
-12-25 05:47:51.830 W/libc    (22559): Access denied finding property "ro.product.brand_for_attestation"
-12-25 05:47:51.830 W/libc    (22559): Access denied finding property "ro.product.model_for_attestation"
-12-25 05:47:51.826 W/main    (22559): type=1400 audit(0.0:1520): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:51.826 W/main    (22559): type=1400 audit(0.0:1521): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:51.826 W/main    (22559): type=1400 audit(0.0:1522): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-25 05:47:51.843 W/UiAutomation(22559): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-25 05:47:51.846 E/IPCThreadState(  464): Binder transaction failure: 882129/29201/-28
-12-25 05:47:51.846 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:51.846 E/IPCThreadState(  464): Binder transaction failure: 882130/29201/-28
-12-25 05:47:51.846 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:51.846 E/IPCThreadState(  464): Binder transaction failure: 882139/29201/-28
-12-25 05:47:51.846 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:51.846 E/IPCThreadState(  464): Binder transaction failure: 882140/29201/-28
-12-25 05:47:51.846 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:51.846 E/IPCThreadState(  464): Binder transaction failure: 882149/29201/-28
-12-25 05:47:51.846 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:51.846 E/IPCThreadState(  464): Binder transaction failure: 882150/29201/-28
-12-25 05:47:51.846 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:51.850 E/IPCThreadState(  464): Binder transaction failure: 882208/29201/-28
-12-25 05:47:51.850 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:51.850 E/IPCThreadState(  464): Binder transaction failure: 882209/29201/-28
-12-25 05:47:51.850 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:51.851 E/IPCThreadState(  464): Binder transaction failure: 882218/29201/-28
-12-25 05:47:51.851 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:51.851 E/IPCThreadState(  464): Binder transaction failure: 882219/29201/-28
-12-25 05:47:51.851 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:52.854 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
-12-25 05:47:52.887 W/AccessibilityNodeInfoDumper(22559): Fetch time: 34ms
-12-25 05:47:52.888 E/IPCThreadState(  464): Binder transaction failure: 882548/29201/-28
-12-25 05:47:52.889 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:52.890 E/IPCThreadState(  464): Binder transaction failure: 882550/29201/-28
-12-25 05:47:52.890 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:52.890 E/IPCThreadState(  464): Binder transaction failure: 882559/29201/-28
-12-25 05:47:52.890 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:52.891 E/IPCThreadState(  464): Binder transaction failure: 882560/29201/-28
-12-25 05:47:52.891 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
-12-25 05:47:52.892 E/IPCThreadState(  464): Binder transaction failure: 882587/29201/-28
-12-25 05:47:52.893 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
-12-25 05:47:52.893 E/IPCThreadState(  464): Binder transaction failure: 882597/29201/-28
-12-25 05:47:52.893 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:54.258 W/libc    (23525): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:49:54.254 W/main    (23525): type=1400 audit(0.0:1613): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:49:54.254 W/main    (23525): type=1400 audit(0.0:1614): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:49:54.254 W/main    (23525): type=1400 audit(0.0:1615): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:49:54.268 W/UiAutomation(23525): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:49:54.270 E/IPCThreadState(  464): Binder transaction failure: 913008/29201/-28
+12-25 05:49:54.270 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:54.270 E/IPCThreadState(  464): Binder transaction failure: 913009/29201/-28
+12-25 05:49:54.270 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:54.271 E/IPCThreadState(  464): Binder transaction failure: 913018/29201/-28
+12-25 05:49:54.271 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:54.271 E/IPCThreadState(  464): Binder transaction failure: 913019/29201/-28
+12-25 05:49:54.271 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:54.271 E/IPCThreadState(  464): Binder transaction failure: 913028/29201/-28
+12-25 05:49:54.271 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:54.271 E/IPCThreadState(  464): Binder transaction failure: 913029/29201/-28
+12-25 05:49:54.271 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:54.274 E/IPCThreadState(  464): Binder transaction failure: 913076/29201/-28
+12-25 05:49:54.274 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:54.274 E/IPCThreadState(  464): Binder transaction failure: 913085/29201/-28
+12-25 05:49:54.274 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:54.275 E/IPCThreadState(  464): Binder transaction failure: 913094/29201/-28
+12-25 05:49:54.275 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:54.275 E/IPCThreadState(  464): Binder transaction failure: 913095/29201/-28
+12-25 05:49:54.275 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:55.279 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:49:55.304 W/AccessibilityNodeInfoDumper(23525): Fetch time: 27ms
+12-25 05:49:55.308 E/IPCThreadState(  464): Binder transaction failure: 913408/29201/-28
+12-25 05:49:55.309 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:55.309 E/IPCThreadState(  464): Binder transaction failure: 913409/29201/-28
+12-25 05:49:55.309 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:55.310 E/IPCThreadState(  464): Binder transaction failure: 913418/29201/-28
+12-25 05:49:55.310 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:55.310 E/IPCThreadState(  464): Binder transaction failure: 913420/29201/-28
+12-25 05:49:55.310 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:55.312 E/IPCThreadState(  464): Binder transaction failure: 913451/29201/-28
+12-25 05:49:55.313 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:55.313 E/IPCThreadState(  464): Binder transaction failure: 913459/29201/-28
+12-25 05:49:55.313 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:56.222 W/WindowOnBackDispatcher(22614): OnBackInvokedCallback is not enabled for the application.
+12-25 05:49:56.222 W/WindowOnBackDispatcher(22614): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 05:49:56.401 E/OpenGLRenderer(22614): Unable to match the desired swap behavior.
+12-25 05:49:57.694 W/app_process(23553): Unexpected CPU variant for x86: x86.
+12-25 05:49:57.694 W/app_process(23553): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:49:57.696 W/app_process(23553): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:49:57.697 W/app_process(23553): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:49:57.710 W/libc    (23553): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:49:57.710 W/libc    (23553): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:49:57.711 W/libc    (23553): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:49:57.706 W/main    (23553): type=1400 audit(0.0:1616): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:49:57.706 W/main    (23553): type=1400 audit(0.0:1617): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:49:57.706 W/main    (23553): type=1400 audit(0.0:1618): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:49:57.722 W/UiAutomation(23553): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:49:57.727 E/IPCThreadState(  464): Binder transaction failure: 914094/29201/-28
+12-25 05:49:57.728 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:57.730 E/IPCThreadState(  464): Binder transaction failure: 914095/29201/-28
+12-25 05:49:57.730 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:57.733 E/IPCThreadState(  464): Binder transaction failure: 914104/29201/-28
+12-25 05:49:57.733 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:57.736 E/IPCThreadState(  464): Binder transaction failure: 914113/29201/-28
+12-25 05:49:57.737 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:57.743 E/IPCThreadState(  464): Binder transaction failure: 914128/29201/-28
+12-25 05:49:57.743 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:57.743 E/IPCThreadState(  464): Binder transaction failure: 914142/29201/-28
+12-25 05:49:57.743 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:57.747 E/IPCThreadState(  464): Binder transaction failure: 914183/29201/-28
+12-25 05:49:57.748 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:57.748 E/IPCThreadState(  464): Binder transaction failure: 914184/29201/-28
+12-25 05:49:57.748 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:57.748 E/IPCThreadState(  464): Binder transaction failure: 914193/29201/-28
+12-25 05:49:57.748 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:57.748 E/IPCThreadState(  464): Binder transaction failure: 914194/29201/-28
+12-25 05:49:57.748 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:58.758 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:49:58.776 W/AccessibilityNodeInfoDumper(23553): Fetch time: 25ms
+12-25 05:49:58.779 E/IPCThreadState(  464): Binder transaction failure: 914325/29201/-28
+12-25 05:49:58.779 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:58.782 E/IPCThreadState(  464): Binder transaction failure: 914326/29201/-28
+12-25 05:49:58.782 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:58.782 E/IPCThreadState(  464): Binder transaction failure: 914335/29201/-28
+12-25 05:49:58.782 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:58.782 E/IPCThreadState(  464): Binder transaction failure: 914336/29201/-28
+12-25 05:49:58.782 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:49:58.784 E/IPCThreadState(  464): Binder transaction failure: 914355/29201/-28
+12-25 05:49:58.784 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:58.784 E/IPCThreadState(  464): Binder transaction failure: 914356/29201/-28
+12-25 05:49:58.784 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:49:58.794 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #19237} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (20 skipped)
+12-25 05:49:59.702 W/WindowOnBackDispatcher(22614): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2679062
+12-25 05:49:59.705 W/InputManager-JNI(  464): Input channel object '3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 05:49:59.706 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.708 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.708 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.709 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.709 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.709 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.710 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.710 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.710 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.710 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.711 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:49:59.711 W/InputDispatcher(  464): Not creating InputTarget for 3e65670 com.luzlinis.tv/com.luzlinis.tv.MainActivity, no input channel
+12-25 05:50:01.189 W/app_process(23580): Unexpected CPU variant for x86: x86.
+12-25 05:50:01.189 W/app_process(23580): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:01.191 W/app_process(23580): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:01.192 W/app_process(23580): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:01.204 W/libc    (23580): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:01.204 W/libc    (23580): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:01.204 W/libc    (23580): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:01.202 W/main    (23580): type=1400 audit(0.0:1619): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:01.202 W/main    (23580): type=1400 audit(0.0:1620): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:01.211 W/UiAutomation(23580): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:01.214 E/IPCThreadState(  464): Binder transaction failure: 914992/29201/-28
+12-25 05:50:01.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:01.214 E/IPCThreadState(  464): Binder transaction failure: 914993/29201/-28
+12-25 05:50:01.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:01.214 E/IPCThreadState(  464): Binder transaction failure: 915002/29201/-28
+12-25 05:50:01.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:01.214 E/IPCThreadState(  464): Binder transaction failure: 915003/29201/-28
+12-25 05:50:01.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:01.214 E/IPCThreadState(  464): Binder transaction failure: 915012/29201/-28
+12-25 05:50:01.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:01.214 E/IPCThreadState(  464): Binder transaction failure: 915013/29201/-28
+12-25 05:50:01.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:01.202 W/main    (23580): type=1400 audit(0.0:1621): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:01.218 E/IPCThreadState(  464): Binder transaction failure: 915072/29201/-28
+12-25 05:50:01.218 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:01.218 E/IPCThreadState(  464): Binder transaction failure: 915079/29201/-28
+12-25 05:50:01.218 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:01.218 E/IPCThreadState(  464): Binder transaction failure: 915088/29201/-28
+12-25 05:50:01.218 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:01.219 E/IPCThreadState(  464): Binder transaction failure: 915089/29201/-28
+12-25 05:50:01.219 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:02.223 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:02.253 W/AccessibilityNodeInfoDumper(23580): Fetch time: 32ms
+12-25 05:50:02.255 E/IPCThreadState(  464): Binder transaction failure: 915469/29201/-28
+12-25 05:50:02.255 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:02.255 E/IPCThreadState(  464): Binder transaction failure: 915470/29201/-28
+12-25 05:50:02.255 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:02.255 E/IPCThreadState(  464): Binder transaction failure: 915479/29201/-28
+12-25 05:50:02.255 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:02.255 E/IPCThreadState(  464): Binder transaction failure: 915480/29201/-28
+12-25 05:50:02.255 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:02.260 E/IPCThreadState(  464): Binder transaction failure: 915540/29201/-28
+12-25 05:50:02.260 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:02.260 E/IPCThreadState(  464): Binder transaction failure: 915541/29201/-28
+12-25 05:50:02.260 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:04.606 W/app_process(23607): Could not reserve sentinel fault page
+12-25 05:50:04.678 W/app_process(23607): Unexpected CPU variant for x86: x86.
+12-25 05:50:04.678 W/app_process(23607): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:04.679 W/app_process(23607): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:04.680 W/app_process(23607): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:04.693 W/libc    (23607): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:04.694 W/libc    (23607): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:04.694 W/libc    (23607): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:04.690 W/main    (23607): type=1400 audit(0.0:1622): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:04.698 W/UiAutomation(23607): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:04.690 W/main    (23607): type=1400 audit(0.0:1623): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:04.711 E/IPCThreadState(  464): Binder transaction failure: 915869/29201/-28
+12-25 05:50:04.711 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:04.690 W/main    (23607): type=1400 audit(0.0:1624): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:04.723 E/IPCThreadState(  464): Binder transaction failure: 915886/29201/-28
+12-25 05:50:04.723 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:04.730 E/IPCThreadState(  464): Binder transaction failure: 915902/29201/-28
+12-25 05:50:04.730 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:04.740 E/IPCThreadState(  464): Binder transaction failure: 915907/29201/-28
+12-25 05:50:04.740 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:04.745 E/IPCThreadState(  464): Binder transaction failure: 915943/29201/-28
+12-25 05:50:04.745 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:04.746 E/IPCThreadState(  464): Binder transaction failure: 915955/29201/-28
+12-25 05:50:04.746 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:04.746 E/IPCThreadState(  464): Binder transaction failure: 915964/29201/-28
+12-25 05:50:04.746 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:04.746 E/IPCThreadState(  464): Binder transaction failure: 915965/29201/-28
+12-25 05:50:04.746 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:04.747 E/IPCThreadState(  464): Binder transaction failure: 915974/29201/-28
+12-25 05:50:04.747 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:04.747 E/IPCThreadState(  464): Binder transaction failure: 915975/29201/-28
+12-25 05:50:04.747 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:05.746 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:05.780 W/AccessibilityNodeInfoDumper(23607): Fetch time: 36ms
+12-25 05:50:05.782 E/IPCThreadState(  464): Binder transaction failure: 916349/29201/-28
+12-25 05:50:05.782 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:05.783 E/IPCThreadState(  464): Binder transaction failure: 916350/29201/-28
+12-25 05:50:05.783 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:05.784 E/IPCThreadState(  464): Binder transaction failure: 916359/29201/-28
+12-25 05:50:05.784 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:05.784 E/IPCThreadState(  464): Binder transaction failure: 916361/29201/-28
+12-25 05:50:05.785 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:05.785 E/IPCThreadState(  464): Binder transaction failure: 916385/29201/-28
+12-25 05:50:05.785 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:05.786 E/IPCThreadState(  464): Binder transaction failure: 916386/29201/-28
+12-25 05:50:05.786 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:06.722 W/WindowOnBackDispatcher(22614): OnBackInvokedCallback is not enabled for the application.
+12-25 05:50:06.722 W/WindowOnBackDispatcher(22614): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 05:50:06.733 E/OpenGLRenderer(22614): Unable to match the desired swap behavior.
+12-25 05:50:10.112 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #19265} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 8 (14 skipped)
+12-25 05:50:10.249 W/app_process(23648): Unexpected CPU variant for x86: x86.
+12-25 05:50:10.249 W/app_process(23648): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:10.251 W/app_process(23648): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:10.252 W/app_process(23648): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:10.265 W/libc    (23648): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:10.265 W/libc    (23648): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:10.265 W/libc    (23648): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:10.262 W/main    (23648): type=1400 audit(0.0:1625): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:10.268 W/UiAutomation(23648): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:10.262 W/main    (23648): type=1400 audit(0.0:1626): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:10.275 E/IPCThreadState(  464): Binder transaction failure: 917144/29201/-28
+12-25 05:50:10.275 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:10.262 W/main    (23648): type=1400 audit(0.0:1627): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:10.280 E/IPCThreadState(  464): Binder transaction failure: 917145/29201/-28
+12-25 05:50:10.280 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:10.284 E/IPCThreadState(  464): Binder transaction failure: 917165/29201/-28
+12-25 05:50:10.284 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:10.287 E/IPCThreadState(  464): Binder transaction failure: 917169/29201/-28
+12-25 05:50:10.287 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:10.291 E/IPCThreadState(  464): Binder transaction failure: 917188/29201/-28
+12-25 05:50:10.291 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:10.292 E/IPCThreadState(  464): Binder transaction failure: 917224/29201/-28
+12-25 05:50:10.292 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:10.292 E/IPCThreadState(  464): Binder transaction failure: 917233/29201/-28
+12-25 05:50:10.292 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:10.292 E/IPCThreadState(  464): Binder transaction failure: 917234/29201/-28
+12-25 05:50:10.292 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:10.293 E/IPCThreadState(  464): Binder transaction failure: 917243/29201/-28
+12-25 05:50:10.293 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:10.293 E/IPCThreadState(  464): Binder transaction failure: 917244/29201/-28
+12-25 05:50:10.293 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:11.295 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:11.300 W/AccessibilityNodeInfoDumper(23648): Fetch time: 7ms
+12-25 05:50:11.302 E/IPCThreadState(  464): Binder transaction failure: 917358/29201/-28
+12-25 05:50:11.303 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:11.303 E/IPCThreadState(  464): Binder transaction failure: 917359/29201/-28
+12-25 05:50:11.303 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:11.304 E/IPCThreadState(  464): Binder transaction failure: 917368/29201/-28
+12-25 05:50:11.304 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:11.305 E/IPCThreadState(  464): Binder transaction failure: 917376/29201/-28
+12-25 05:50:11.305 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:11.308 E/IPCThreadState(  464): Binder transaction failure: 917390/29201/-28
+12-25 05:50:11.308 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:11.309 E/IPCThreadState(  464): Binder transaction failure: 917391/29201/-28
+12-25 05:50:11.309 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:13.707 W/app_process(23675): Unexpected CPU variant for x86: x86.
+12-25 05:50:13.707 W/app_process(23675): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:13.708 W/app_process(23675): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:13.709 W/app_process(23675): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:13.718 W/main    (23675): type=1400 audit(0.0:1628): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:13.722 W/libc    (23675): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:13.722 W/libc    (23675): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:13.722 W/libc    (23675): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:13.728 W/UiAutomation(23675): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:13.718 W/main    (23675): type=1400 audit(0.0:1629): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:13.731 E/IPCThreadState(  464): Binder transaction failure: 917877/29201/-28
+12-25 05:50:13.731 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:13.731 E/IPCThreadState(  464): Binder transaction failure: 917878/29201/-28
+12-25 05:50:13.731 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:13.731 E/IPCThreadState(  464): Binder transaction failure: 917887/29201/-28
+12-25 05:50:13.731 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:13.731 E/IPCThreadState(  464): Binder transaction failure: 917888/29201/-28
+12-25 05:50:13.731 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:13.731 E/IPCThreadState(  464): Binder transaction failure: 917897/29201/-28
+12-25 05:50:13.731 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:13.731 E/IPCThreadState(  464): Binder transaction failure: 917898/29201/-28
+12-25 05:50:13.731 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:13.718 W/main    (23675): type=1400 audit(0.0:1630): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:13.743 E/IPCThreadState(  464): Binder transaction failure: 917977/29201/-28
+12-25 05:50:13.743 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:13.743 E/IPCThreadState(  464): Binder transaction failure: 917978/29201/-28
+12-25 05:50:13.743 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:13.746 E/IPCThreadState(  464): Binder transaction failure: 917988/29201/-28
+12-25 05:50:13.746 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:13.746 E/IPCThreadState(  464): Binder transaction failure: 917989/29201/-28
+12-25 05:50:13.746 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:14.744 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:14.747 W/AccessibilityNodeInfoDumper(23675): Fetch time: 4ms
+12-25 05:50:14.749 E/IPCThreadState(  464): Binder transaction failure: 918089/29201/-28
+12-25 05:50:14.749 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:14.749 E/IPCThreadState(  464): Binder transaction failure: 918090/29201/-28
+12-25 05:50:14.749 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:14.749 E/IPCThreadState(  464): Binder transaction failure: 918099/29201/-28
+12-25 05:50:14.749 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:14.749 E/IPCThreadState(  464): Binder transaction failure: 918101/29201/-28
+12-25 05:50:14.749 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:14.750 E/IPCThreadState(  464): Binder transaction failure: 918111/29201/-28
+12-25 05:50:14.750 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:14.750 E/IPCThreadState(  464): Binder transaction failure: 918114/29201/-28
+12-25 05:50:14.750 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:17.140 W/app_process(23703): Unexpected CPU variant for x86: x86.
+12-25 05:50:17.140 W/app_process(23703): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:17.142 W/app_process(23703): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:17.143 W/app_process(23703): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:17.155 W/libc    (23703): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:17.155 W/libc    (23703): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:17.155 W/libc    (23703): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:17.158 W/UiAutomation(23703): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:17.154 W/main    (23703): type=1400 audit(0.0:1631): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:17.154 W/main    (23703): type=1400 audit(0.0:1632): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:17.154 W/main    (23703): type=1400 audit(0.0:1633): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:17.169 E/IPCThreadState(  464): Binder transaction failure: 918605/29201/-28
+12-25 05:50:17.169 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:17.175 E/IPCThreadState(  464): Binder transaction failure: 918617/29201/-28
+12-25 05:50:17.175 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:17.183 E/IPCThreadState(  464): Binder transaction failure: 918629/29201/-28
+12-25 05:50:17.183 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:17.190 E/IPCThreadState(  464): Binder transaction failure: 918642/29201/-28
+12-25 05:50:17.190 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:17.202 E/IPCThreadState(  464): Binder transaction failure: 918657/29201/-28
+12-25 05:50:17.202 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:17.202 E/IPCThreadState(  464): Binder transaction failure: 918695/29201/-28
+12-25 05:50:17.202 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:17.203 E/IPCThreadState(  464): Binder transaction failure: 918704/29201/-28
+12-25 05:50:17.203 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:17.203 E/IPCThreadState(  464): Binder transaction failure: 918705/29201/-28
+12-25 05:50:17.203 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:17.204 E/IPCThreadState(  464): Binder transaction failure: 918715/29201/-28
+12-25 05:50:17.204 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:17.205 E/IPCThreadState(  464): Binder transaction failure: 918716/29201/-28
+12-25 05:50:17.205 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:18.198 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:18.201 W/AccessibilityNodeInfoDumper(23703): Fetch time: 5ms
+12-25 05:50:18.203 E/IPCThreadState(  464): Binder transaction failure: 918811/29201/-28
+12-25 05:50:18.205 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:18.206 E/IPCThreadState(  464): Binder transaction failure: 918812/29201/-28
+12-25 05:50:18.206 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:18.206 E/IPCThreadState(  464): Binder transaction failure: 918821/29201/-28
+12-25 05:50:18.206 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:18.206 E/IPCThreadState(  464): Binder transaction failure: 918822/29201/-28
+12-25 05:50:18.206 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:18.208 E/IPCThreadState(  464): Binder transaction failure: 918860/29201/-28
+12-25 05:50:18.208 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:18.208 E/IPCThreadState(  464): Binder transaction failure: 918863/29201/-28
+12-25 05:50:18.208 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:20.454 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #19298} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (17 skipped)
+12-25 05:50:20.522 W/app_process(23730): Could not reserve sentinel fault page
+12-25 05:50:20.593 W/app_process(23730): Unexpected CPU variant for x86: x86.
+12-25 05:50:20.593 W/app_process(23730): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:20.594 W/app_process(23730): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:20.595 W/app_process(23730): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:20.607 W/libc    (23730): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:20.607 W/libc    (23730): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:20.607 W/libc    (23730): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:20.610 W/UiAutomation(23730): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:20.606 W/main    (23730): type=1400 audit(0.0:1634): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:20.614 E/IPCThreadState(  464): Binder transaction failure: 919334/29201/-28
+12-25 05:50:20.614 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:20.614 E/IPCThreadState(  464): Binder transaction failure: 919335/29201/-28
+12-25 05:50:20.614 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:20.614 E/IPCThreadState(  464): Binder transaction failure: 919344/29201/-28
+12-25 05:50:20.614 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:20.614 E/IPCThreadState(  464): Binder transaction failure: 919345/29201/-28
+12-25 05:50:20.614 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:20.614 E/IPCThreadState(  464): Binder transaction failure: 919354/29201/-28
+12-25 05:50:20.614 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:20.614 E/IPCThreadState(  464): Binder transaction failure: 919355/29201/-28
+12-25 05:50:20.614 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:20.606 W/main    (23730): type=1400 audit(0.0:1635): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:20.606 W/main    (23730): type=1400 audit(0.0:1636): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:20.630 E/IPCThreadState(  464): Binder transaction failure: 919433/29201/-28
+12-25 05:50:20.630 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:20.630 E/IPCThreadState(  464): Binder transaction failure: 919434/29201/-28
+12-25 05:50:20.630 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:20.630 E/IPCThreadState(  464): Binder transaction failure: 919443/29201/-28
+12-25 05:50:20.630 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:20.630 E/IPCThreadState(  464): Binder transaction failure: 919444/29201/-28
+12-25 05:50:20.630 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:21.628 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:21.632 W/AccessibilityNodeInfoDumper(23730): Fetch time: 6ms
+12-25 05:50:21.634 E/IPCThreadState(  464): Binder transaction failure: 919540/29201/-28
+12-25 05:50:21.634 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:21.634 E/IPCThreadState(  464): Binder transaction failure: 919541/29201/-28
+12-25 05:50:21.634 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:21.634 E/IPCThreadState(  464): Binder transaction failure: 919550/29201/-28
+12-25 05:50:21.634 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:21.634 E/IPCThreadState(  464): Binder transaction failure: 919551/29201/-28
+12-25 05:50:21.634 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:21.635 E/IPCThreadState(  464): Binder transaction failure: 919560/29201/-28
+12-25 05:50:21.635 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:21.635 E/IPCThreadState(  464): Binder transaction failure: 919564/29201/-28
+12-25 05:50:21.635 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:24.046 W/app_process(23757): Unexpected CPU variant for x86: x86.
+12-25 05:50:24.046 W/app_process(23757): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:24.048 W/app_process(23757): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:24.049 W/app_process(23757): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:24.062 W/libc    (23757): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:24.062 W/libc    (23757): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:24.062 W/libc    (23757): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:24.058 W/main    (23757): type=1400 audit(0.0:1637): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:24.068 W/UiAutomation(23757): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:24.076 E/IPCThreadState(  464): Binder transaction failure: 920048/29201/-28
+12-25 05:50:24.076 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:24.058 W/main    (23757): type=1400 audit(0.0:1638): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:24.079 E/IPCThreadState(  464): Binder transaction failure: 920049/29201/-28
+12-25 05:50:24.079 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:24.058 W/main    (23757): type=1400 audit(0.0:1639): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:24.088 E/IPCThreadState(  464): Binder transaction failure: 920059/29201/-28
+12-25 05:50:24.088 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:24.092 E/IPCThreadState(  464): Binder transaction failure: 920083/29201/-28
+12-25 05:50:24.092 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:24.097 E/IPCThreadState(  464): Binder transaction failure: 920093/29201/-28
+12-25 05:50:24.097 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:24.097 E/IPCThreadState(  464): Binder transaction failure: 920126/29201/-28
+12-25 05:50:24.097 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:24.099 E/IPCThreadState(  464): Binder transaction failure: 920141/29201/-28
+12-25 05:50:24.099 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:24.099 E/IPCThreadState(  464): Binder transaction failure: 920142/29201/-28
+12-25 05:50:24.099 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:24.099 E/IPCThreadState(  464): Binder transaction failure: 920151/29201/-28
+12-25 05:50:24.099 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:24.100 E/IPCThreadState(  464): Binder transaction failure: 920152/29201/-28
+12-25 05:50:24.100 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:25.102 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:25.105 W/AccessibilityNodeInfoDumper(23757): Fetch time: 3ms
+12-25 05:50:25.111 E/IPCThreadState(  464): Binder transaction failure: 920282/29201/-28
+12-25 05:50:25.111 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:25.111 E/IPCThreadState(  464): Binder transaction failure: 920283/29201/-28
+12-25 05:50:25.111 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:25.112 E/IPCThreadState(  464): Binder transaction failure: 920292/29201/-28
+12-25 05:50:25.112 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:25.113 E/IPCThreadState(  464): Binder transaction failure: 920303/29201/-28
+12-25 05:50:25.113 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:25.114 E/IPCThreadState(  464): Binder transaction failure: 920324/29201/-28
+12-25 05:50:25.114 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:25.115 E/IPCThreadState(  464): Binder transaction failure: 920336/29201/-28
+12-25 05:50:25.115 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.515 W/app_process(23784): Unexpected CPU variant for x86: x86.
+12-25 05:50:27.515 W/app_process(23784): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:27.517 W/app_process(23784): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:27.518 W/app_process(23784): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:27.531 W/libc    (23784): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:27.531 W/libc    (23784): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:27.531 W/libc    (23784): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:27.534 W/UiAutomation(23784): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:27.537 E/IPCThreadState(  464): Binder transaction failure: 920806/29201/-28
+12-25 05:50:27.537 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:27.537 E/IPCThreadState(  464): Binder transaction failure: 920807/29201/-28
+12-25 05:50:27.537 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:27.538 E/IPCThreadState(  464): Binder transaction failure: 920816/29201/-28
+12-25 05:50:27.538 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:27.538 E/IPCThreadState(  464): Binder transaction failure: 920817/29201/-28
+12-25 05:50:27.538 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:27.538 E/IPCThreadState(  464): Binder transaction failure: 920827/29201/-28
+12-25 05:50:27.538 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.538 E/IPCThreadState(  464): Binder transaction failure: 920830/29201/-28
+12-25 05:50:27.538 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.530 W/main    (23784): type=1400 audit(0.0:1640): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:27.530 W/main    (23784): type=1400 audit(0.0:1641): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:27.548 E/IPCThreadState(  464): Binder transaction failure: 920897/29201/-28
+12-25 05:50:27.548 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.548 E/IPCThreadState(  464): Binder transaction failure: 920898/29201/-28
+12-25 05:50:27.548 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.548 E/IPCThreadState(  464): Binder transaction failure: 920907/29201/-28
+12-25 05:50:27.548 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.548 E/IPCThreadState(  464): Binder transaction failure: 920908/29201/-28
+12-25 05:50:27.548 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:27.530 W/main    (23784): type=1400 audit(0.0:1642): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:28.553 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:28.556 W/AccessibilityNodeInfoDumper(23784): Fetch time: 4ms
+12-25 05:50:28.559 E/IPCThreadState(  464): Binder transaction failure: 921017/29201/-28
+12-25 05:50:28.559 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:28.560 E/IPCThreadState(  464): Binder transaction failure: 921018/29201/-28
+12-25 05:50:28.560 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:28.561 E/IPCThreadState(  464): Binder transaction failure: 921027/29201/-28
+12-25 05:50:28.561 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:28.562 E/IPCThreadState(  464): Binder transaction failure: 921029/29201/-28
+12-25 05:50:28.562 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:28.564 E/IPCThreadState(  464): Binder transaction failure: 921062/29201/-28
+12-25 05:50:28.564 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:28.565 E/IPCThreadState(  464): Binder transaction failure: 921078/29201/-28
+12-25 05:50:28.565 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:30.804 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #19328} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (17 skipped)
+12-25 05:50:30.940 W/app_process(23810): Unexpected CPU variant for x86: x86.
+12-25 05:50:30.940 W/app_process(23810): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:30.942 W/app_process(23810): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:30.942 W/app_process(23810): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:30.956 W/libc    (23810): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:30.957 W/libc    (23810): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:30.957 W/libc    (23810): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:30.954 W/main    (23810): type=1400 audit(0.0:1643): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:30.954 W/main    (23810): type=1400 audit(0.0:1644): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:30.964 W/UiAutomation(23810): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:30.954 W/main    (23810): type=1400 audit(0.0:1645): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:30.972 E/IPCThreadState(  464): Binder transaction failure: 921540/29201/-28
+12-25 05:50:30.973 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:30.975 E/IPCThreadState(  464): Binder transaction failure: 921546/29201/-28
+12-25 05:50:30.976 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:30.979 E/IPCThreadState(  464): Binder transaction failure: 921559/29201/-28
+12-25 05:50:30.979 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:30.982 E/IPCThreadState(  464): Binder transaction failure: 921569/29201/-28
+12-25 05:50:30.982 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:30.989 E/IPCThreadState(  464): Binder transaction failure: 921609/29201/-28
+12-25 05:50:30.989 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:30.989 E/IPCThreadState(  464): Binder transaction failure: 921634/29201/-28
+12-25 05:50:30.989 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:30.989 E/IPCThreadState(  464): Binder transaction failure: 921643/29201/-28
+12-25 05:50:30.989 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:30.989 E/IPCThreadState(  464): Binder transaction failure: 921644/29201/-28
+12-25 05:50:30.989 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:30.989 E/IPCThreadState(  464): Binder transaction failure: 921653/29201/-28
+12-25 05:50:30.989 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:30.989 E/IPCThreadState(  464): Binder transaction failure: 921654/29201/-28
+12-25 05:50:30.989 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:31.993 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:31.996 W/AccessibilityNodeInfoDumper(23810): Fetch time: 4ms
+12-25 05:50:31.998 E/IPCThreadState(  464): Binder transaction failure: 921752/29201/-28
+12-25 05:50:31.999 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:31.999 E/IPCThreadState(  464): Binder transaction failure: 921753/29201/-28
+12-25 05:50:31.999 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:31.999 E/IPCThreadState(  464): Binder transaction failure: 921762/29201/-28
+12-25 05:50:31.999 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:31.999 E/IPCThreadState(  464): Binder transaction failure: 921763/29201/-28
+12-25 05:50:31.999 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:32.000 E/IPCThreadState(  464): Binder transaction failure: 921773/29201/-28
+12-25 05:50:32.000 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:32.000 E/IPCThreadState(  464): Binder transaction failure: 921774/29201/-28
+12-25 05:50:32.000 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:34.386 W/app_process(23837): Unexpected CPU variant for x86: x86.
+12-25 05:50:34.386 W/app_process(23837): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:34.389 W/app_process(23837): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:34.390 W/app_process(23837): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:34.403 W/libc    (23837): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:34.403 W/libc    (23837): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:34.403 W/libc    (23837): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:34.407 W/UiAutomation(23837): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:34.402 W/main    (23837): type=1400 audit(0.0:1646): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:34.410 E/IPCThreadState(  464): Binder transaction failure: 922270/29201/-28
+12-25 05:50:34.410 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:34.410 E/IPCThreadState(  464): Binder transaction failure: 922271/29201/-28
+12-25 05:50:34.410 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:34.410 E/IPCThreadState(  464): Binder transaction failure: 922280/29201/-28
+12-25 05:50:34.410 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:34.410 E/IPCThreadState(  464): Binder transaction failure: 922281/29201/-28
+12-25 05:50:34.410 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:34.410 E/IPCThreadState(  464): Binder transaction failure: 922290/29201/-28
+12-25 05:50:34.410 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:34.410 E/IPCThreadState(  464): Binder transaction failure: 922291/29201/-28
+12-25 05:50:34.410 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:34.402 W/main    (23837): type=1400 audit(0.0:1647): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:34.402 W/main    (23837): type=1400 audit(0.0:1648): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:34.420 E/IPCThreadState(  464): Binder transaction failure: 922372/29201/-28
+12-25 05:50:34.420 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:34.420 E/IPCThreadState(  464): Binder transaction failure: 922373/29201/-28
+12-25 05:50:34.420 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:34.420 E/IPCThreadState(  464): Binder transaction failure: 922382/29201/-28
+12-25 05:50:34.420 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:34.420 E/IPCThreadState(  464): Binder transaction failure: 922383/29201/-28
+12-25 05:50:34.420 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:35.421 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:35.424 W/AccessibilityNodeInfoDumper(23837): Fetch time: 4ms
+12-25 05:50:35.427 E/IPCThreadState(  464): Binder transaction failure: 922478/29201/-28
+12-25 05:50:35.427 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:35.427 E/IPCThreadState(  464): Binder transaction failure: 922479/29201/-28
+12-25 05:50:35.427 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:35.428 E/IPCThreadState(  464): Binder transaction failure: 922489/29201/-28
+12-25 05:50:35.428 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:35.429 E/IPCThreadState(  464): Binder transaction failure: 922497/29201/-28
+12-25 05:50:35.429 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:35.429 E/IPCThreadState(  464): Binder transaction failure: 922507/29201/-28
+12-25 05:50:35.430 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:35.431 E/IPCThreadState(  464): Binder transaction failure: 922519/29201/-28
+12-25 05:50:35.431 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:35.512 W/System  ( 9689): A resource failed to call AbstractCursor.close. 
+12-25 05:50:35.514 W/System  ( 9689): A resource failed to call CursorWrapperInner.close. 
+12-25 05:50:35.515 W/System  ( 9689): A resource failed to call AbstractCursor.close. 
+12-25 05:50:35.517 W/System  ( 9689): A resource failed to call CursorWrapperInner.close. 
+12-25 05:50:37.828 W/app_process(23865): Unexpected CPU variant for x86: x86.
+12-25 05:50:37.828 W/app_process(23865): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:37.830 W/app_process(23865): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:37.831 W/app_process(23865): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:37.844 W/libc    (23865): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:37.844 W/libc    (23865): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:37.844 W/libc    (23865): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:37.848 W/UiAutomation(23865): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:37.842 W/main    (23865): type=1400 audit(0.0:1649): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:37.842 W/main    (23865): type=1400 audit(0.0:1650): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:37.842 W/main    (23865): type=1400 audit(0.0:1651): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:37.868 E/IPCThreadState(  464): Binder transaction failure: 923006/29201/-28
+12-25 05:50:37.868 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:37.880 E/IPCThreadState(  464): Binder transaction failure: 923024/29201/-28
+12-25 05:50:37.880 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:37.888 E/IPCThreadState(  464): Binder transaction failure: 923043/29201/-28
+12-25 05:50:37.888 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:37.895 E/IPCThreadState(  464): Binder transaction failure: 923051/29201/-28
+12-25 05:50:37.895 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:37.911 E/IPCThreadState(  464): Binder transaction failure: 923102/29201/-28
+12-25 05:50:37.911 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:37.911 E/IPCThreadState(  464): Binder transaction failure: 923104/29201/-28
+12-25 05:50:37.911 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:37.915 E/IPCThreadState(  464): Binder transaction failure: 923113/29201/-28
+12-25 05:50:37.915 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:37.915 E/IPCThreadState(  464): Binder transaction failure: 923114/29201/-28
+12-25 05:50:37.915 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:37.916 E/IPCThreadState(  464): Binder transaction failure: 923123/29201/-28
+12-25 05:50:37.916 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:37.916 E/IPCThreadState(  464): Binder transaction failure: 923124/29201/-28
+12-25 05:50:37.916 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:38.905 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:38.907 W/AccessibilityNodeInfoDumper(23865): Fetch time: 4ms
+12-25 05:50:38.911 E/IPCThreadState(  464): Binder transaction failure: 923210/29201/-28
+12-25 05:50:38.911 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:38.911 E/IPCThreadState(  464): Binder transaction failure: 923211/29201/-28
+12-25 05:50:38.911 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:38.912 E/IPCThreadState(  464): Binder transaction failure: 923227/29201/-28
+12-25 05:50:38.912 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:38.913 E/IPCThreadState(  464): Binder transaction failure: 923228/29201/-28
+12-25 05:50:38.913 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:38.917 E/IPCThreadState(  464): Binder transaction failure: 923286/29201/-28
+12-25 05:50:38.917 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:38.918 E/IPCThreadState(  464): Binder transaction failure: 923291/29201/-28
+12-25 05:50:38.918 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:39.819 W/WindowOnBackDispatcher(22614): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c00b555
+12-25 05:50:39.822 W/InputManager-JNI(  464): Input channel object 'b2b0043 com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 05:50:41.155 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #19360} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 8 (16 skipped)
+12-25 05:50:41.300 W/app_process(23894): Unexpected CPU variant for x86: x86.
+12-25 05:50:41.300 W/app_process(23894): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:41.301 W/app_process(23894): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:41.302 W/app_process(23894): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:41.315 W/libc    (23894): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:41.317 W/libc    (23894): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:41.317 W/libc    (23894): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:41.314 W/main    (23894): type=1400 audit(0.0:1652): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:41.321 W/UiAutomation(23894): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:41.314 W/main    (23894): type=1400 audit(0.0:1653): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:41.324 E/IPCThreadState(  464): Binder transaction failure: 923945/29201/-28
+12-25 05:50:41.324 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:41.324 E/IPCThreadState(  464): Binder transaction failure: 923946/29201/-28
+12-25 05:50:41.324 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:41.325 E/IPCThreadState(  464): Binder transaction failure: 923955/29201/-28
+12-25 05:50:41.325 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:41.325 E/IPCThreadState(  464): Binder transaction failure: 923956/29201/-28
+12-25 05:50:41.325 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:41.325 E/IPCThreadState(  464): Binder transaction failure: 923965/29201/-28
+12-25 05:50:41.325 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:41.325 E/IPCThreadState(  464): Binder transaction failure: 923966/29201/-28
+12-25 05:50:41.325 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:41.327 E/IPCThreadState(  464): Binder transaction failure: 923982/29201/-28
+12-25 05:50:41.327 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:41.327 E/IPCThreadState(  464): Binder transaction failure: 923983/29201/-28
+12-25 05:50:41.327 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:41.327 E/IPCThreadState(  464): Binder transaction failure: 923992/29201/-28
+12-25 05:50:41.327 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:41.327 E/IPCThreadState(  464): Binder transaction failure: 923993/29201/-28
+12-25 05:50:41.327 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:41.314 W/main    (23894): type=1400 audit(0.0:1654): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:42.334 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:42.351 W/AccessibilityNodeInfoDumper(23894): Fetch time: 19ms
+12-25 05:50:42.357 E/IPCThreadState(  464): Binder transaction failure: 924347/29201/-28
+12-25 05:50:42.357 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:42.357 E/IPCThreadState(  464): Binder transaction failure: 924349/29201/-28
+12-25 05:50:42.357 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:42.360 E/IPCThreadState(  464): Binder transaction failure: 924379/29201/-28
+12-25 05:50:42.360 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:42.360 E/IPCThreadState(  464): Binder transaction failure: 924380/29201/-28
+12-25 05:50:42.360 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:42.360 E/IPCThreadState(  464): Binder transaction failure: 924389/29201/-28
+12-25 05:50:42.360 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:42.360 E/IPCThreadState(  464): Binder transaction failure: 924390/29201/-28
+12-25 05:50:42.360 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:43.271 W/WindowOnBackDispatcher(22614): OnBackInvokedCallback is not enabled for the application.
+12-25 05:50:43.271 W/WindowOnBackDispatcher(22614): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 05:50:43.280 E/OpenGLRenderer(22614): Unable to match the desired swap behavior.
+12-25 05:50:44.946 W/app_process(23922): Unexpected CPU variant for x86: x86.
+12-25 05:50:44.946 W/app_process(23922): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:44.948 W/app_process(23922): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:44.950 W/app_process(23922): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:44.963 W/libc    (23922): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:44.963 W/libc    (23922): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:44.963 W/libc    (23922): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:44.962 W/main    (23922): type=1400 audit(0.0:1655): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:44.962 W/main    (23922): type=1400 audit(0.0:1656): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:44.971 W/UiAutomation(23922): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:44.962 W/main    (23922): type=1400 audit(0.0:1657): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:44.978 E/IPCThreadState(  464): Binder transaction failure: 924976/29201/-28
+12-25 05:50:44.978 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:44.981 E/IPCThreadState(  464): Binder transaction failure: 924977/29201/-28
+12-25 05:50:44.981 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:44.984 E/IPCThreadState(  464): Binder transaction failure: 924987/29201/-28
+12-25 05:50:44.984 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:44.991 E/IPCThreadState(  464): Binder transaction failure: 925000/29201/-28
+12-25 05:50:44.991 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:44.999 E/IPCThreadState(  464): Binder transaction failure: 925025/29201/-28
+12-25 05:50:44.999 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:44.999 E/IPCThreadState(  464): Binder transaction failure: 925062/29201/-28
+12-25 05:50:44.999 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:45.000 E/IPCThreadState(  464): Binder transaction failure: 925074/29201/-28
+12-25 05:50:45.000 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:45.000 E/IPCThreadState(  464): Binder transaction failure: 925075/29201/-28
+12-25 05:50:45.001 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:45.003 E/IPCThreadState(  464): Binder transaction failure: 925091/29201/-28
+12-25 05:50:45.003 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:45.003 E/IPCThreadState(  464): Binder transaction failure: 925092/29201/-28
+12-25 05:50:45.003 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:46.007 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:46.009 W/AccessibilityNodeInfoDumper(23922): Fetch time: 4ms
+12-25 05:50:46.012 E/IPCThreadState(  464): Binder transaction failure: 925186/29201/-28
+12-25 05:50:46.012 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:46.013 E/IPCThreadState(  464): Binder transaction failure: 925187/29201/-28
+12-25 05:50:46.013 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:46.013 E/IPCThreadState(  464): Binder transaction failure: 925196/29201/-28
+12-25 05:50:46.013 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:46.013 E/IPCThreadState(  464): Binder transaction failure: 925197/29201/-28
+12-25 05:50:46.013 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:46.014 E/IPCThreadState(  464): Binder transaction failure: 925208/29201/-28
+12-25 05:50:46.014 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:46.014 E/IPCThreadState(  464): Binder transaction failure: 925209/29201/-28
+12-25 05:50:46.014 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:48.076 W/app_process(23945): Unexpected CPU variant for x86: x86.
+12-25 05:50:48.076 W/app_process(23945): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:48.078 W/app_process(23945): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:48.079 W/app_process(23945): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:48.091 W/libc    (23945): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:48.090 W/main    (23945): type=1400 audit(0.0:1658): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:48.091 W/libc    (23945): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:48.090 W/main    (23945): type=1400 audit(0.0:1659): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:48.090 W/main    (23945): type=1400 audit(0.0:1660): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:48.102 W/UiAutomation(23945): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:48.105 E/IPCThreadState(  464): Binder transaction failure: 925721/29201/-28
+12-25 05:50:48.105 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:48.105 E/IPCThreadState(  464): Binder transaction failure: 925722/29201/-28
+12-25 05:50:48.105 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:48.106 E/IPCThreadState(  464): Binder transaction failure: 925731/29201/-28
+12-25 05:50:48.106 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:48.106 E/IPCThreadState(  464): Binder transaction failure: 925732/29201/-28
+12-25 05:50:48.106 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:48.106 E/IPCThreadState(  464): Binder transaction failure: 925744/29201/-28
+12-25 05:50:48.106 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:48.108 E/IPCThreadState(  464): Binder transaction failure: 925777/29201/-28
+12-25 05:50:48.109 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:48.111 E/IPCThreadState(  464): Binder transaction failure: 925810/29201/-28
+12-25 05:50:48.111 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:48.111 E/IPCThreadState(  464): Binder transaction failure: 925811/29201/-28
+12-25 05:50:48.111 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:48.111 E/IPCThreadState(  464): Binder transaction failure: 925820/29201/-28
+12-25 05:50:48.112 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:48.112 E/IPCThreadState(  464): Binder transaction failure: 925821/29201/-28
+12-25 05:50:48.112 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:49.115 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:49.119 W/AccessibilityNodeInfoDumper(23945): Fetch time: 5ms
+12-25 05:50:49.126 E/IPCThreadState(  464): Binder transaction failure: 925927/29201/-28
+12-25 05:50:49.127 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:49.127 E/IPCThreadState(  464): Binder transaction failure: 925929/29201/-28
+12-25 05:50:49.127 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:49.128 E/IPCThreadState(  464): Binder transaction failure: 925938/29201/-28
+12-25 05:50:49.128 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:49.128 E/IPCThreadState(  464): Binder transaction failure: 925939/29201/-28
+12-25 05:50:49.128 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:49.131 E/IPCThreadState(  464): Binder transaction failure: 925965/29201/-28
+12-25 05:50:49.131 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:49.131 E/IPCThreadState(  464): Binder transaction failure: 925966/29201/-28
+12-25 05:50:49.131 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:50.019 W/WindowOnBackDispatcher(22614): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c306ee
+12-25 05:50:50.021 W/InputManager-JNI(  464): Input channel object 'e1f318b com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 05:50:51.117 W/app_process(23968): Could not reserve sentinel fault page
+12-25 05:50:51.186 W/app_process(23968): Unexpected CPU variant for x86: x86.
+12-25 05:50:51.186 W/app_process(23968): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 05:50:51.187 W/app_process(23968): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-25 05:50:51.188 W/app_process(23968): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framew
+12-25 05:50:51.201 W/libc    (23968): Access denied finding property "ro.product.name_for_attestation"
+12-25 05:50:51.201 W/libc    (23968): Access denied finding property "ro.product.brand_for_attestation"
+12-25 05:50:51.201 W/libc    (23968): Access denied finding property "ro.product.model_for_attestation"
+12-25 05:50:51.203 W/UiAutomation(23968): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-25 05:50:51.198 W/main    (23968): type=1400 audit(0.0:1661): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:51.198 W/main    (23968): type=1400 audit(0.0:1662): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:51.198 W/main    (23968): type=1400 audit(0.0:1663): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 05:50:51.214 E/IPCThreadState(  464): Binder transaction failure: 926560/29201/-28
+12-25 05:50:51.214 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:51.218 E/IPCThreadState(  464): Binder transaction failure: 926570/29201/-28
+12-25 05:50:51.218 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:51.223 E/IPCThreadState(  464): Binder transaction failure: 926594/29201/-28
+12-25 05:50:51.223 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:51.226 E/IPCThreadState(  464): Binder transaction failure: 926597/29201/-28
+12-25 05:50:51.226 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:51.234 E/IPCThreadState(  464): Binder transaction failure: 926614/29201/-28
+12-25 05:50:51.234 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:51.234 E/IPCThreadState(  464): Binder transaction failure: 926642/29201/-28
+12-25 05:50:51.234 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:51.238 E/IPCThreadState(  464): Binder transaction failure: 926651/29201/-28
+12-25 05:50:51.238 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:51.238 E/IPCThreadState(  464): Binder transaction failure: 926652/29201/-28
+12-25 05:50:51.238 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:51.239 E/IPCThreadState(  464): Binder transaction failure: 926661/29201/-28
+12-25 05:50:51.239 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:51.239 E/IPCThreadState(  464): Binder transaction failure: 926662/29201/-28
+12-25 05:50:51.239 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:52.237 W/MediaProvider( 1159): isAppCloneUserPair for user 0: false
+12-25 05:50:52.248 W/ProcessStats(  464): Tracking association SourceState{c2d7152 com.google.android.gms.persistent/10085 ImpBg #19397} whose proc state 6 is better than process ProcessState{b6871a1 com.google.android.gms/10085 pkg=com.google.android.gms} proc state 14 (20 skipped)
+12-25 05:50:52.271 W/AccessibilityNodeInfoDumper(23968): Fetch time: 35ms
+12-25 05:50:52.272 E/IPCThreadState(  464): Binder transaction failure: 927022/29201/-28
+12-25 05:50:52.273 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:52.273 E/IPCThreadState(  464): Binder transaction failure: 927023/29201/-28
+12-25 05:50:52.273 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:52.273 E/IPCThreadState(  464): Binder transaction failure: 927032/29201/-28
+12-25 05:50:52.273 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:52.274 E/IPCThreadState(  464): Binder transaction failure: 927033/29201/-28
+12-25 05:50:52.274 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 132)
+12-25 05:50:52.274 E/IPCThreadState(  464): Binder transaction failure: 927044/29201/-28
+12-25 05:50:52.274 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:52.274 E/IPCThreadState(  464): Binder transaction failure: 927045/29201/-28
+12-25 05:50:52.274 E/JavaBinder(  464): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 136)
+12-25 05:50:53.203 W/BpBinder(23987): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other in
+12-25 05:50:53.204 W/ProcessState(23987): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
