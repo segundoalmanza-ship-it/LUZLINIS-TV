@@ -1,0 +1,10 @@
+NODOS 21
+TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | No · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de fábrica, Android necesita tu permiso (una sola vez) para que LUZLINIS instale el ayudante: pulsa «1 · Dar permiso para instalar». | 1 · Dar permiso para instalar | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+PULSABLES 1 · Dar permiso para instalar | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+CLICABLE '1 · Dar permiso para instalar' [230,629][739,731]
+CLICABLE 'Elegir LUZLINIS como inicio' [749,632][1225,728]
+CLICABLE 'Abrir el inicio original (pausa 5 min)' [244,722][747,818]
+CLICABLE 'Se apaga solo: ver pasos' [771,722][1138,818]
+CLICABLE 'Cerrar' [1162,722][1296,818]
+FOCO '1 · Dar permiso para instalar' android.view.View [230,629][739,731]
+FOCOTXT 1 · Dar permiso para instalar

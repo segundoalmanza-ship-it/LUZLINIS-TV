@@ -1,0 +1,21 @@
+NODOS 34
+TEXTOS Fondo de pantalla | COLORES | Neón | Océano | Noche | Negro | Atardecer | ✓ | PAISAJES | Fotos de Suiza › | Montañas al atardecer | Lago al amanecer | Bosque con niebla | Aurora boreal | Playa al atardecer | Dunas con luna | TU FOTO | 📷 Fotos de la TV o USB | 📁 Buscar en archivos | Atardecer | Oscurecer: Normal | Cerrar
+PULSABLES Neón | Océano | Noche | Negro | Atardecer / ✓ | Fotos de Suiza › | Montañas al atardecer | Lago al amanecer | Bosque con niebla | Aurora boreal | Playa al atardecer | Dunas con luna | 📷 Fotos de la TV o USB | 📁 Buscar en archivos | Oscurecer: Normal | Cerrar
+CLICABLE 'Neón' [1243,204][1382,300]
+CLICABLE 'Océano' [1398,204][1537,300]
+CLICABLE 'Noche' [1553,204][1692,300]
+CLICABLE 'Negro' [1708,204][1847,286]
+CLICABLE 'Atardecer / ✓' [1083,201][1232,303]
+CLICABLE 'Fotos de Suiza ›' [1593,286][1848,382]
+CLICABLE 'Montañas al atardecer' [1088,370][1331,507]
+CLICABLE 'Lago al amanecer' [1347,370][1590,507]
+CLICABLE 'Bosque con niebla' [1606,370][1848,506]
+CLICABLE 'Aurora boreal' [1088,523][1331,660]
+CLICABLE 'Playa al atardecer' [1347,523][1590,660]
+CLICABLE 'Dunas con luna' [1606,523][1848,659]
+CLICABLE '📷 Fotos de la TV o USB' [1088,689][1448,785]
+CLICABLE '📁 Buscar en archivos' [1088,762][1426,858]
+CLICABLE 'Oscurecer: Normal' [1088,885][1379,981]
+CLICABLE 'Cerrar' [1395,885][1529,981]
+FOCO 'Atardecer / ✓' android.view.View [1083,201][1232,303]
+FOCOTXT Atardecer / ✓

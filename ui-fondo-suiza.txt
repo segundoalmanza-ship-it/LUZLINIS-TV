@@ -1,0 +1,13 @@
+NODOS 20
+TEXTOS Fotos de Suiza | Cervino y lago Grindjisee (Zermatt) | Foto: Roy Egloff · CC BY-SA 4.0 · Wikimedia Commons | Lucerna: puente de la Capilla | Castillo de Chillon y Dents du Midi | Lago d'Arpitetta (Valais) | Cervino en invierno | Posada Äscher (Appenzell) | Cervino y lago Grindjisee (Zermatt) | Oscurecer: Normal | Volver
+PULSABLES Lucerna: puente de la Capilla | Castillo de Chillon y Dents du Midi | Lago d'Arpitetta (Valais) | Cervino en invierno | Posada Äscher (Appenzell) | Cervino y lago Grindjisee (Zermatt) | Oscurecer: Normal | Volver
+CLICABLE 'Lucerna: puente de la Capilla' [1480,311][1832,509]
+CLICABLE 'Castillo de Chillon y Dents du Midi' [1104,533][1456,731]
+CLICABLE "Lago d'Arpitetta (Valais)" [1480,533][1832,731]
+CLICABLE 'Cervino en invierno' [1104,755][1456,953]
+CLICABLE 'Posada Äscher (Appenzell)' [1480,755][1832,953]
+CLICABLE 'Cervino y lago Grindjisee (Zermatt)' [1093,305][1467,515]
+CLICABLE 'Oscurecer: Normal' [1088,930][1379,1026]
+CLICABLE 'Volver' [1395,930][1531,1026]
+FOCO 'Cervino y lago Grindjisee (Zermatt)' android.view.View [1093,305][1467,515]
+FOCOTXT Cervino y lago Grindjisee (Zermatt)

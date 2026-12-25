@@ -1,0 +1,8 @@
+NODOS 35
+TEXTOS El tiempo | 🌙 | 2° | Despejado  ·  Madrid | Sensación 0° | Humedad 83% | Viento 2 km/h | Hoy | ☀️ | 14° / 1° | Mañana | 🌤️ | 15° / 0° | Dom | ☁️ | 14° / 1° | Lun | ☁️ | 12° / 4° | Mar | ☁️ | 10° / 1° | Cambiar ciudad | Actualizar | Cerrar | Datos del tiempo: Open-Meteo.com (licencia CC BY 4.0)
+PULSABLES Cambiar ciudad | Actualizar | Cerrar
+CLICABLE 'Cambiar ciudad' [235,724][557,826]
+CLICABLE 'Actualizar' [572,727][796,823]
+CLICABLE 'Cerrar' [820,727][988,823]
+FOCO 'Cambiar ciudad' android.view.View [235,724][557,826]
+FOCOTXT Cambiar ciudad

@@ -1,0 +1,27 @@
+NODOS 80
+TEXTOS LUZLINIS | v0.3.33 | 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 6:03 AM | Fri, Dec 25 | 🎙️ | Gemini | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | OK ▸ | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | RTVE · Noticias | EN VIVO | ⚽ | Teledeporte | RTVE · Deportes | EN VIVO | 🧸 | Clan | RTVE · Infantil | ENTRADAS HDMI | Esta TV no dice qué entradas HDMI tiene. | APLICACIONES | Live TV | Play Games | Play Store | Settings | YouTube | YouTube Music | ＋ | Añadir apps | 🎮 | Probar mando | 🔄 | Actualizar | 🖥️ | Pantalla
+PULSABLES 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Live TV | Play Games | Play Store | 
+CLICABLE '🌙 2° Madrid' [739,40][904,114]
+CLICABLE 'Fondo: Atardecer' [918,40][1124,114]
+CLICABLE 'Mis apps' [1138,40][1264,114]
+CLICABLE 'Ajustes' [1278,40][1390,114]
+CLICABLE 'Activar' [1404,40][1512,114]
+CLICABLE 'Actualizar' [1526,40][1664,114]
+CLICABLE '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸' [91,114][1829,215]
+CLICABLE '📺 / La 1 / RTVE / EN VIVO' [87,317][439,515]
+CLICABLE '📺 / La 2 / RTVE / EN VIVO' [460,317][812,515]
+CLICABLE '📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO' [833,317][1185,515]
+CLICABLE '⚽ / Teledeporte / RTVE · Deportes / EN VIVO' [1206,317][1558,515]
+CLICABLE '🧸 / Clan / RTVE · Infantil' [1579,317][1871,515]
+CLICABLE 'Live TV' [91,741][319,869]
+CLICABLE 'Play Games' [343,741][571,869]
+CLICABLE 'Play Store' [595,741][823,869]
+CLICABLE 'Settings' [847,741][1075,869]
+CLICABLE 'YouTube' [1099,741][1327,869]
+CLICABLE 'YouTube Music' [1351,741][1578,869]
+CLICABLE '＋ / Añadir apps' [1602,741][1829,869]
+CLICABLE '🎮 / Probar mando' [91,893][319,1021]
+CLICABLE '🔄 / Actualizar' [595,893][823,1021]
+CLICABLE '🖥️ / Pantalla' [333,887][581,1027]
+FOCO '🖥️ / Pantalla' android.view.View [333,887][581,1027]
+FOCOTXT 🖥️ / Pantalla

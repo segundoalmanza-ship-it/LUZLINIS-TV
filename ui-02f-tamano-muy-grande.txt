@@ -1,0 +1,14 @@
+NODOS 47
+TEXTOS LUZLINIS | v0.3.33 | 5:57 AM | Fri, Dec 25 | 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | RTVE · Noticias | EN VIVO | Teledeporte | RTVE · Deportes | ENTRADAS HDMI | Esta TV no dice qué entradas HDMI tiene.
+PULSABLES 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | Teledeporte / RTVE · Deportes
+CLICABLE '🌙 2° Madrid' [104,181][356,302]
+CLICABLE 'Fondo: Atardecer' [377,181][692,240]
+CLICABLE 'Mis apps' [713,181][906,240]
+CLICABLE 'Ajustes' [927,181][1096,240]
+CLICABLE 'Activar' [1117,181][1279,240]
+CLICABLE 'Actualizar' [1300,181][1507,240]
+CLICABLE '🎙️ / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando' [135,240][1785,349]
+CLICABLE '📺 / La 1 / RTVE / EN VIVO' [151,502][618,765]
+CLICABLE '📺 / La 2 / RTVE / EN VIVO' [649,502][1116,765]
+CLICABLE '📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO' [1147,502][1614,765]
+CLICABLE 'Teledeporte / RTVE · Deportes' [1645,502][1847,765]

@@ -1,0 +1,85 @@
+[
+ {
+  "id": "la1",
+  "ok": false,
+  "codigo": 403,
+  "detalle": "HTTP 403"
+ },
+ {
+  "id": "la2",
+  "ok": true,
+  "detalle": "responde (478 ms)"
+ },
+ {
+  "id": "24h",
+  "ok": true,
+  "detalle": "responde (478 ms)"
+ },
+ {
+  "id": "teledeporte",
+  "ok": false,
+  "codigo": 403,
+  "detalle": "HTTP 403"
+ },
+ {
+  "id": "clan",
+  "ok": false,
+  "codigo": 403,
+  "detalle": "HTTP 403"
+ },
+ {
+  "id": "tve-star",
+  "ok": true,
+  "detalle": "responde (423 ms)"
+ },
+ {
+  "id": "3cat-info",
+  "ok": true,
+  "detalle": "responde (1630 ms)"
+ },
+ {
+  "id": "canal-sur",
+  "ok": true,
+  "detalle": "responde (737 ms)"
+ },
+ {
+  "id": "canal-extremadura",
+  "ok": true,
+  "detalle": "responde (124 ms)"
+ },
+ {
+  "id": "tvg-europa",
+  "ok": true,
+  "detalle": "responde (432 ms)"
+ },
+ {
+  "id": "dw-es",
+  "ok": true,
+  "detalle": "responde (251 ms)"
+ },
+ {
+  "id": "france24-es",
+  "ok": true,
+  "detalle": "responde (355 ms)"
+ },
+ {
+  "id": "euronews-es",
+  "ok": true,
+  "detalle": "responde (1058 ms)"
+ },
+ {
+  "id": "aljazeera-en",
+  "ok": true,
+  "detalle": "responde (1268 ms)"
+ },
+ {
+  "id": "dw-en",
+  "ok": true,
+  "detalle": "responde (1235 ms)"
+ },
+ {
+  "id": "france24-en",
+  "ok": true,
+  "detalle": "responde (102 ms)"
+ }
+]

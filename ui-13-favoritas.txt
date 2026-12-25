@@ -1,0 +1,18 @@
+NODOS 60
+TEXTOS LUZLINIS | v0.3.33 | ☁️ 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 5:34 AM | Fri, Dec 25 | 🎙️ | Gemini | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | OK ▸ | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | RTVE · Noticias | EN VIVO | ⚽ | Teledeporte | RTVE · Deportes | EN VIVO | 🧸 | Clan | RTVE · Infantil | ENTRADAS HDMI | Esta TV no dice qué entradas HDMI tiene. | FAVORITAS | Live TV | ★ | OTRAS APLICACIONES
+PULSABLES ☁️ 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Live TV / ★
+CLICABLE '☁️ 15° Barcelona' [484,45][729,141]
+CLICABLE 'Fondo: Atardecer' [745,45][990,141]
+CLICABLE 'Mis apps' [1002,42][1161,144]
+CLICABLE 'Ajustes' [1172,45][1303,141]
+CLICABLE 'Activar' [1319,45][1446,141]
+CLICABLE 'Actualizar' [1462,45][1624,141]
+CLICABLE '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸' [104,183][1816,299]
+CLICABLE '📺 / La 1 / RTVE / EN VIVO' [116,417][457,609]
+CLICABLE '📺 / La 2 / RTVE / EN VIVO' [481,417][822,609]
+CLICABLE '📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO' [846,417][1187,609]
+CLICABLE '⚽ / Teledeporte / RTVE · Deportes / EN VIVO' [1211,417][1552,609]
+CLICABLE '🧸 / Clan / RTVE · Infantil' [1576,417][1864,609]
+CLICABLE 'Live TV / ★' [104,870][325,994]
+FOCO 'Mis apps' android.view.View [1002,42][1161,144]
+FOCOTXT Mis apps

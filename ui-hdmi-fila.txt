@@ -1,0 +1,28 @@
+NODOS 84
+TEXTOS LUZLINIS | v0.3.33 | 🌙 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 5:32 AM | Fri, Dec 25 | 🎙️ | Gemini | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | OK ▸ | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | RTVE · Noticias | EN VIVO | ⚽ | Teledeporte | RTVE · Deportes | EN VIVO | 🧸 | Clan | RTVE · Infantil | ENTRADAS HDMI | HDMI 1 | Consola | HDMI 2 | En espera | HDMI 3 | Sin señal | HDMI 4 | Sin señal | APLICACIONES | Play Games | Play Store | Settings | YouTube | YouTube Music | ＋ | Añadir apps | Live TV | Live TV
+PULSABLES 🌙 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | HDMI 1 / Consola | HDMI 2 / En e
+CLICABLE '🌙 15° Barcelona' [484,45][729,141]
+CLICABLE 'Fondo: Atardecer' [745,45][990,141]
+CLICABLE 'Mis apps' [1006,45][1156,141]
+CLICABLE 'Ajustes' [1172,45][1303,141]
+CLICABLE 'Activar' [1319,45][1446,141]
+CLICABLE 'Actualizar' [1462,45][1624,141]
+CLICABLE '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸' [104,183][1816,299]
+CLICABLE '📺 / La 1 / RTVE / EN VIVO' [116,417][457,609]
+CLICABLE '📺 / La 2 / RTVE / EN VIVO' [481,417][822,609]
+CLICABLE '📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO' [846,417][1187,609]
+CLICABLE '⚽ / Teledeporte / RTVE · Deportes / EN VIVO' [1211,417][1552,609]
+CLICABLE '🧸 / Clan / RTVE · Infantil' [1576,417][1864,609]
+CLICABLE 'HDMI 1 / Consola' [116,711][446,811]
+CLICABLE 'HDMI 2 / En espera' [470,711][800,811]
+CLICABLE 'HDMI 3 / Sin señal' [824,711][1154,811]
+CLICABLE 'HDMI 4 / Sin señal' [1178,711][1508,811]
+CLICABLE 'Play Games' [353,921][574,1045]
+CLICABLE 'Play Store' [602,921][823,1045]
+CLICABLE 'Settings' [851,921][1072,1045]
+CLICABLE 'YouTube' [1100,921][1320,1045]
+CLICABLE 'YouTube Music' [1348,921][1568,1045]
+CLICABLE '＋ / Añadir apps' [1596,921][1816,1045]
+CLICABLE 'Live TV' [94,915][335,1051]
+FOCO 'Live TV' android.view.View [94,915][335,1051]
+FOCOTXT Live TV

@@ -1,0 +1,448 @@
+--------- beginning of main
+12-25 05:12:50.052 I/LuzHdmi ( 2989): tv=0 hdmi=0 
+12-25 05:12:50.053 I/LuzHdmi ( 2989): tipos=
+12-25 05:12:51.504 I/LuzPantalla( 2989): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:12:52.219 I/LuzMando( 2989): foco-inicial intento=1
+12-25 05:12:52.492 I/LuzMando( 2989): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:13:58.366 I/LuzHdmi ( 4885): tv=0 hdmi=0 
+12-25 05:13:58.366 I/LuzHdmi ( 4885): tipos=
+12-25 05:13:58.797 I/LuzPantalla( 4885): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:13:59.393 I/LuzMando( 4885): foco-inicial intento=1
+12-25 05:13:59.854 I/LuzMando( 4885): desplazamiento indice=3 desfase=2 teclas=0 a_los=1s alto=877 elementos=55
+12-25 05:14:37.899 I/LuzActualizar( 4885): comprobando: instalada=0.3.33 (33)
+12-25 05:14:38.363 I/LuzActualizar( 4885): redirección 0 -> release-assets.githubusercontent.com
+12-25 05:14:38.576 I/LuzActualizar( 4885): descargado: 1383427 bytes
+12-25 05:14:38.736 I/LuzActualizar( 4885): publicada=0.3.41 (41) instalada=0.3.33 (33) -> hay-version-nueva
+12-25 05:14:57.984 I/LuzMando( 4885): desplazamiento indice=2 desfase=234 teclas=11 a_los=59s alto=877 elementos=55
+12-25 05:15:01.129 I/LuzMando( 4885): desplazamiento indice=3 desfase=126 teclas=12 a_los=62s alto=877 elementos=55
+12-25 05:15:04.295 I/LuzMando( 4885): desplazamiento indice=5 desfase=65 teclas=13 a_los=65s alto=877 elementos=55
+12-25 05:15:07.474 I/LuzMando( 4885): desplazamiento indice=12 desfase=64 teclas=14 a_los=68s alto=877 elementos=55
+12-25 05:15:07.513 I/LuzMando( 4885): desplazamiento indice=12 desfase=65 teclas=14 a_los=68s alto=877 elementos=55
+12-25 05:15:10.660 I/LuzMando( 4885): desplazamiento indice=19 desfase=55 teclas=15 a_los=71s alto=877 elementos=55
+12-25 05:15:47.414 I/LuzMando( 4885): desplazamiento indice=12 desfase=65 teclas=24 a_los=108s alto=877 elementos=55
+12-25 05:15:50.561 I/LuzMando( 4885): desplazamiento indice=5 desfase=65 teclas=25 a_los=111s alto=877 elementos=55
+12-25 05:15:53.742 I/LuzMando( 4885): desplazamiento indice=3 desfase=126 teclas=26 a_los=114s alto=877 elementos=55
+12-25 05:15:56.913 I/LuzMando( 4885): desplazamiento indice=2 desfase=234 teclas=27 a_los=118s alto=877 elementos=55
+12-25 05:16:24.351 I/LuzHdmi ( 6955): tv=0 hdmi=0 
+12-25 05:16:24.351 I/LuzHdmi ( 6955): tipos=
+12-25 05:16:24.966 I/LuzPantalla( 6955): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:16:25.300 I/LuzMando( 6955): foco-inicial intento=1
+12-25 05:16:25.453 I/LuzMando( 6955): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:16:34.022 I/LuzHdmi ( 7025): tv=0 hdmi=0 
+12-25 05:16:34.022 I/LuzHdmi ( 7025): tipos=
+12-25 05:16:35.779 I/LuzPantalla( 7025): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:16:36.187 I/LuzMando( 7025): foco-inicial intento=1
+12-25 05:16:36.492 I/LuzMando( 7025): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:17:21.159 I/LuzMando( 7025): desplazamiento indice=0 desfase=134 teclas=8 a_los=45s alto=877 elementos=15
+12-25 05:17:33.845 I/LuzHdmi ( 7436): tv=0 hdmi=0 
+12-25 05:17:33.846 I/LuzHdmi ( 7436): tipos=
+12-25 05:17:35.682 I/LuzPantalla( 7436): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:17:36.145 I/LuzMando( 7436): foco-inicial intento=1
+12-25 05:17:36.322 I/LuzMando( 7436): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:17:44.845 I/LuzHdmi ( 7558): tv=0 hdmi=0 
+12-25 05:17:44.846 I/LuzHdmi ( 7558): tipos=
+12-25 05:17:46.599 I/LuzPantalla( 7558): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:17:47.017 I/LuzMando( 7558): foco-inicial intento=1
+12-25 05:17:47.141 I/LuzMando( 7558): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:20:04.991 I/LuzHdmi ( 8249): tv=0 hdmi=0 
+12-25 05:20:04.991 I/LuzHdmi ( 8249): tipos=
+12-25 05:20:06.752 I/LuzPantalla( 8249): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:20:07.232 I/LuzMando( 8249): foco-inicial intento=1
+12-25 05:20:07.608 I/LuzMando( 8249): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:21:06.827 I/LuzHdmi ( 8704): tv=0 hdmi=0 
+12-25 05:21:06.827 I/LuzHdmi ( 8704): tipos=
+12-25 05:21:08.410 I/LuzPantalla( 8704): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:21:09.013 I/LuzMando( 8704): foco-inicial intento=1
+12-25 05:21:09.278 I/LuzMando( 8704): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:22:02.379 I/LuzHdmi ( 9148): tv=0 hdmi=0 
+12-25 05:22:02.379 I/LuzHdmi ( 9148): tipos=
+12-25 05:22:04.101 I/LuzPantalla( 9148): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:22:04.255 I/LuzMando( 9148): foco-inicial intento=1
+12-25 05:22:04.679 I/LuzMando( 9148): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:22:49.322 I/LuzHdmi ( 9525): tv=0 hdmi=0 
+12-25 05:22:49.322 I/LuzHdmi ( 9525): tipos=
+12-25 05:22:51.100 I/LuzPantalla( 9525): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:22:51.255 I/LuzMando( 9525): foco-inicial intento=1
+12-25 05:22:51.531 I/LuzMando( 9525): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:23:27.972 I/LuzFotos( 9525): foto guardada 1920x1280 giro=0 muestreo=1
+12-25 05:23:59.454 I/LuzFotos( 9525): foto guardada 1600x900 giro=0 muestreo=1
+12-25 05:24:12.845 I/LuzHdmi (10094): tv=0 hdmi=0 
+12-25 05:24:12.845 I/LuzHdmi (10094): tipos=
+12-25 05:24:13.309 I/LuzPantalla(10094): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:24:13.596 I/LuzMando(10094): foco-inicial intento=1
+12-25 05:24:13.904 I/LuzMando(10094): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:24:55.090 I/LuzHdmi (10648): tv=0 hdmi=0 
+12-25 05:24:55.090 I/LuzHdmi (10648): tipos=
+12-25 05:24:55.970 I/LuzPantalla(10648): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:24:55.995 I/LuzMando(10648): foco-inicial intento=1
+12-25 05:24:56.295 I/LuzMando(10648): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:25:44.642 I/LuzHdmi (11029): tv=0 hdmi=0 
+12-25 05:25:44.643 I/LuzHdmi (11029): tipos=
+12-25 05:25:45.269 I/LuzPantalla(11029): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:25:45.719 I/LuzMando(11029): foco-inicial intento=1
+12-25 05:25:45.957 I/LuzMando(11029): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:26:58.800 I/LuzSuiza(11029): foto cargada: sils 1920x1080
+12-25 05:27:37.769 I/LuzHdmi (11881): tv=0 hdmi=0 
+12-25 05:27:37.769 I/LuzHdmi (11881): tipos=
+12-25 05:27:38.395 I/LuzPantalla(11881): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:27:38.937 I/LuzSuiza(11881): foto cargada: sils 1920x1080
+12-25 05:27:39.182 I/LuzMando(11881): foco-inicial intento=1
+12-25 05:27:39.304 I/LuzMando(11881): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:28:38.358 I/LuzHdmi (12314): tv=0 hdmi=0 
+12-25 05:28:38.358 I/LuzHdmi (12314): tipos=
+12-25 05:28:39.006 I/LuzPantalla(12314): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:28:39.659 I/LuzMando(12314): foco-inicial intento=1
+12-25 05:28:39.767 I/LuzMando(12314): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:28:48.207 I/LuzHdmi (12409): tv=0 hdmi=0 
+12-25 05:28:48.207 I/LuzHdmi (12409): tipos=
+12-25 05:28:48.945 I/LuzPantalla(12409): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:28:48.955 I/LuzMando(12409): foco-inicial intento=1
+12-25 05:28:49.252 I/LuzMando(12409): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:29:04.164 I/LuzHdmi (12578): tv=0 hdmi=0 
+12-25 05:29:04.165 I/LuzHdmi (12578): tipos=
+12-25 05:29:04.829 I/LuzPantalla(12578): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:29:05.437 I/LuzMando(12578): foco-inicial intento=1
+12-25 05:29:05.529 I/LuzMando(12578): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:29:31.645 I/LuzPlayer(12578): canal=dw-es estado=CARGANDO
+12-25 05:29:31.877 I/LuzPantalla(12578): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:29:32.394 I/LuzPlayer(12578): canal=dw-es estado=READY
+12-25 05:29:57.884 I/LuzPlayer(12578): canal=france24-es estado=CARGANDO
+12-25 05:29:58.474 I/LuzPlayer(12578): canal=france24-es estado=READY
+12-25 05:30:08.365 I/LuzPlayer(12578): canal=dw-es estado=CARGANDO
+12-25 05:30:09.368 I/LuzPlayer(12578): canal=dw-es estado=READY
+12-25 05:30:09.720 I/LuzPlayer(12578): canal=france24-es estado=CARGANDO
+12-25 05:30:10.291 I/LuzPlayer(12578): canal=france24-es estado=READY
+12-25 05:30:11.016 I/LuzPlayer(12578): canal=dw-es estado=CARGANDO
+12-25 05:30:11.444 I/LuzPlayer(12578): canal=dw-es estado=READY
+12-25 05:30:17.717 I/LuzHdmi (13073): tv=0 hdmi=0 
+12-25 05:30:17.717 I/LuzHdmi (13073): tipos=
+12-25 05:30:18.382 I/LuzPantalla(13073): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:30:18.417 I/LuzMando(13073): foco-inicial intento=1
+12-25 05:30:18.707 I/LuzMando(13073): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:30:39.046 I/LuzPlayer(13073): canal=la1 estado=CARGANDO
+12-25 05:30:39.244 I/LuzPantalla(13073): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:30:42.960 I/LuzPlayer(13073): canal=la1 estado=ERROR codigo=ERROR_CODE_IO_BAD_HTTP_STATUS
+12-25 05:30:51.433 I/LuzHdmi (13386): tv=0 hdmi=0 
+12-25 05:30:51.433 I/LuzHdmi (13386): tipos=
+12-25 05:30:52.244 I/LuzPantalla(13386): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:30:52.520 I/LuzMando(13386): foco-inicial intento=1
+12-25 05:30:52.876 I/LuzMando(13386): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:31:08.454 I/LuzGemini(13386): intento: asistente → katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline: se abrió
+12-25 05:31:08.455 I/LuzGemini(13386): se abrió: asistente (mando=-1)
+12-25 05:31:13.486 I/LuzHdmi (13744): tv=0 hdmi=0 
+12-25 05:31:13.486 I/LuzHdmi (13744): tipos=
+12-25 05:31:14.203 I/LuzPantalla(13744): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:31:14.616 I/LuzMando(13744): foco-inicial intento=1
+12-25 05:31:14.838 I/LuzMando(13744): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:31:28.828 I/LuzGemini(13744): intento: asistente → sin pantalla: no existe en esta TV
+12-25 05:31:28.829 I/LuzGemini(13744): intento: asistente de la app Google → sin pantalla: no existe en esta TV
+12-25 05:31:28.830 I/LuzGemini(13744): intento: asistente de voz → sin pantalla: no existe en esta TV
+12-25 05:31:28.830 I/LuzGemini(13744): intento: búsqueda larga → sin pantalla: no existe en esta TV
+12-25 05:31:28.831 I/LuzGemini(13744): intento: búsqueda por voz → sin pantalla: no existe en esta TV
+12-25 05:31:28.832 I/LuzGemini(13744): intento: órdenes de voz → sin pantalla: no existe en esta TV
+12-25 05:31:28.832 W/LuzGemini(13744): ningún asistente respondió
+12-25 05:31:32.576 I/LuzGemini(13744): intento: asistente → sin pantalla: no existe en esta TV
+12-25 05:31:32.576 I/LuzGemini(13744): intento: asistente de la app Google → sin pantalla: no existe en esta TV
+12-25 05:31:32.577 I/LuzGemini(13744): intento: asistente de voz → sin pantalla: no existe en esta TV
+12-25 05:31:32.577 I/LuzGemini(13744): intento: búsqueda larga → sin pantalla: no existe en esta TV
+12-25 05:31:32.577 I/LuzGemini(13744): intento: búsqueda por voz → sin pantalla: no existe en esta TV
+12-25 05:31:32.578 I/LuzGemini(13744): intento: órdenes de voz → sin pantalla: no existe en esta TV
+12-25 05:31:32.578 W/LuzGemini(13744): ningún asistente respondió
+12-25 05:31:47.897 I/LuzGemini(13744): intento: asistente → sin pantalla: no existe en esta TV
+12-25 05:31:47.898 I/LuzGemini(13744): intento: asistente de la app Google → sin pantalla: no existe en esta TV
+12-25 05:31:47.898 I/LuzGemini(13744): intento: asistente de voz → sin pantalla: no existe en esta TV
+12-25 05:31:47.900 I/LuzGemini(13744): intento: búsqueda larga → sin pantalla: no existe en esta TV
+12-25 05:31:47.901 I/LuzGemini(13744): intento: búsqueda por voz → sin pantalla: no existe en esta TV
+12-25 05:31:47.905 I/LuzGemini(13744): intento: órdenes de voz → sin pantalla: no existe en esta TV
+12-25 05:31:47.905 W/LuzGemini(13744): ningún asistente respondió
+12-25 05:31:59.229 I/LuzHdmi (14210): tv=0 hdmi=0 
+12-25 05:31:59.229 I/LuzHdmi (14210): tipos=
+12-25 05:31:59.860 I/LuzPantalla(14210): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:32:00.402 I/LuzMando(14210): foco-inicial intento=1
+12-25 05:32:00.686 I/LuzMando(14210): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:32:10.796 I/LuzHdmi (14520): entradas de prueba: 4
+12-25 05:32:10.838 I/LuzHdmi (14520): tv=0 hdmi=0 
+12-25 05:32:10.839 I/LuzHdmi (14520): tipos=
+12-25 05:32:11.519 I/LuzPantalla(14520): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:32:11.536 I/LuzMando(14520): foco-inicial intento=1
+12-25 05:32:11.803 I/LuzMando(14520): desplazamiento indice=1 desfase=41 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:32:23.821 I/LuzMando(14520): desplazamiento indice=1 desfase=41 teclas=1 a_los=12s alto=877 elementos=15
+12-25 05:32:47.548 I/LuzMando(14520): desplazamiento indice=1 desfase=41 teclas=13 a_los=36s alto=877 elementos=15
+12-25 05:32:57.013 I/LuzHdmi (14520): abierta prueba/HW2 «HDMI 2»
+12-25 05:33:01.701 I/LuzHdmi (15215): tv=0 hdmi=0 
+12-25 05:33:01.701 I/LuzHdmi (15215): tipos=
+12-25 05:33:02.279 I/LuzPantalla(15215): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:33:02.947 I/LuzMando(15215): foco-inicial intento=1
+12-25 05:33:03.058 I/LuzMando(15215): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:33:13.527 I/LuzHdmi (15339): tv=0 hdmi=0 
+12-25 05:33:13.527 I/LuzHdmi (15339): tipos=
+12-25 05:33:14.211 I/LuzPantalla(15339): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:33:14.739 I/LuzMando(15339): foco-inicial intento=1
+12-25 05:33:15.036 I/LuzMando(15339): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:33:46.653 I/LuzHdmi (15683): tv=0 hdmi=0 
+12-25 05:33:46.653 I/LuzHdmi (15683): tipos=
+12-25 05:33:47.197 I/LuzPantalla(15683): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:33:47.316 I/LuzMando(15683): foco-inicial intento=1
+12-25 05:33:47.618 I/LuzMando(15683): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:34:34.679 I/LuzHdmi (16013): tv=0 hdmi=0 
+12-25 05:34:34.679 I/LuzHdmi (16013): tipos=
+12-25 05:34:35.339 I/LuzPantalla(16013): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:34:36.067 I/LuzMando(16013): foco-inicial intento=1
+12-25 05:34:36.345 I/LuzMando(16013): desplazamiento indice=2 desfase=142 teclas=0 a_los=1s alto=877 elementos=16
+12-25 05:34:43.729 I/LuzMando(16013): opciones tecla=MENU
+12-25 05:34:49.518 I/LuzMando(16013): foco-restaurado motivo=tras-menu destino=com.android.tv
+12-25 05:34:49.651 I/LuzMando(16013): desplazamiento indice=0 desfase=134 teclas=1 a_los=14s alto=877 elementos=15
+12-25 05:34:49.821 I/LuzMando(16013): foco-restaurado motivo=tras-menu destino=com.android.tv
+12-25 05:34:55.022 I/LuzHdmi (16180): tv=0 hdmi=0 
+12-25 05:34:55.023 I/LuzHdmi (16180): tipos=
+12-25 05:34:55.797 I/LuzPantalla(16180): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:34:55.878 I/LuzMando(16180): foco-inicial intento=1
+12-25 05:34:56.103 I/LuzMando(16180): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:35:02.334 I/LuzMando(16180): pulsacion-larga via=repeticion
+12-25 05:35:08.053 I/LuzMando(16180): foco-restaurado motivo=tras-menu destino=com.android.tv
+12-25 05:35:08.353 I/LuzMando(16180): foco-restaurado motivo=tras-menu destino=com.android.tv
+12-25 05:35:13.381 I/LuzHdmi (16311): tv=0 hdmi=0 
+12-25 05:35:13.381 I/LuzHdmi (16311): tipos=
+12-25 05:35:13.976 I/LuzPantalla(16311): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:35:14.533 I/LuzMando(16311): foco-inicial intento=1
+12-25 05:35:14.747 I/LuzMando(16311): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:37:16.937 I/LuzHdmi (17094): tv=0 hdmi=0 
+12-25 05:37:16.938 I/LuzHdmi (17094): tipos=
+12-25 05:37:17.676 I/LuzPantalla(17094): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:37:17.703 I/LuzMando(17094): foco-inicial intento=1
+12-25 05:37:17.989 I/LuzMando(17094): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:37:26.461 I/LuzHdmi (17233): tv=0 hdmi=0 
+12-25 05:37:26.461 I/LuzHdmi (17233): tipos=
+12-25 05:37:27.160 I/LuzPantalla(17233): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:37:27.174 I/LuzMando(17233): foco-inicial intento=1
+12-25 05:37:27.469 I/LuzMando(17233): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:37:59.571 I/LuzActualizar(17233): se abrió: android.settings.MANAGE_UNKNOWN_APP_SOURCES
+12-25 05:38:08.850 I/LuzHdmi (17584): tv=0 hdmi=0 
+12-25 05:38:08.850 I/LuzHdmi (17584): tipos=
+12-25 05:38:09.699 I/LuzPantalla(17584): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:38:10.288 I/LuzMando(17584): foco-inicial intento=1
+12-25 05:38:10.416 I/LuzMando(17584): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:38:46.206 I/LuzAyudante(17584): sesión de instalación 1606152520
+12-25 05:38:46.227 I/LuzAyudante(17584): Android responde: estado=-1 sesion=1606152520 detalle=-
+12-25 05:38:46.242 I/LuzAyudante(17584): se abrió la ventana de confirmación de Android
+12-25 05:38:53.624 I/LuzAyudante(17584): Android responde: estado=0 sesion=1606152520 detalle=INSTALL_SUCCEEDED: Session installed
+12-25 05:38:53.624 I/LuzAyudante(17584): ayudante instalado
+12-25 05:39:00.787 I/LuzHdmi (18292): tv=0 hdmi=0 
+12-25 05:39:00.787 I/LuzHdmi (18292): tipos=
+12-25 05:39:01.532 I/LuzPantalla(18292): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:39:02.064 I/LuzMando(18292): foco-inicial intento=1
+12-25 05:41:07.969 I/LuzHdmi (19234): tv=0 hdmi=0 
+12-25 05:41:07.969 I/LuzHdmi (19234): tipos=
+12-25 05:41:08.698 I/LuzPantalla(19234): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:41:09.029 I/LuzMando(19234): foco-inicial intento=1
+12-25 05:41:09.309 I/LuzMando(19234): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:41:18.137 I/LuzHdmi (19327): tv=0 hdmi=0 
+12-25 05:41:18.137 I/LuzHdmi (19327): tipos=
+12-25 05:41:18.830 I/LuzPantalla(19327): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:41:19.261 I/LuzMando(19327): foco-inicial intento=1
+12-25 05:41:19.511 I/LuzMando(19327): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:41:34.385 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:41:34.584 I/LuzInicio(19518): inicio de fábrica detectado: se abre LUZLINIS
+12-25 05:41:35.583 I/LuzPantalla(19327): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:41:35.960 I/LuzMando(19327): foco-inicial intento=1
+12-25 05:41:36.204 I/LuzMando(19327): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:41:42.806 I/LuzInicio(19518): inicio de fábrica detectado: se abre LUZLINIS
+12-25 05:41:52.562 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:41:54.680 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:41:57.875 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:01.029 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:04.191 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:07.356 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:10.483 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:15.627 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:18.010 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:21.161 I/LuzInicio(19518): ayudante conectado: vigila qué pantalla se abre
+12-25 05:42:22.047 I/LuzInicio(19518): pausa de 5 minutos
+12-25 05:42:22.048 I/LuzAyudante(19327): pausa de 5 minutos: aceptada
+12-25 05:42:29.152 W/LuzInicio(19518): pausa rechazada: la pide una app con otra firma
+12-25 05:42:32.479 I/LuzHdmi (19959): tv=0 hdmi=0 
+12-25 05:42:32.479 I/LuzHdmi (19959): tipos=
+12-25 05:42:33.159 I/LuzPantalla(19959): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:42:33.745 I/LuzMando(19959): foco-inicial intento=1
+12-25 05:42:33.775 I/LuzMando(19959): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:43:06.649 I/LuzHdmi (20190): tv=0 hdmi=0 
+12-25 05:43:06.650 I/LuzHdmi (20190): tipos=
+12-25 05:43:07.331 I/LuzPantalla(20190): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:43:07.345 I/LuzMando(20190): foco-inicial intento=1
+12-25 05:43:07.720 I/LuzMando(20190): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:43:15.776 I/LuzMando(20190): desplazamiento indice=0 desfase=134 teclas=1 a_los=8s alto=877 elementos=15
+12-25 05:43:20.240 I/LuzPantalla(20190): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:43:20.620 I/LuzMando(20190): foco-inicial intento=1
+12-25 05:43:20.631 I/LuzMando(20190): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:43:37.028 I/LuzHdmi (20501): tv=0 hdmi=0 
+12-25 05:43:37.028 I/LuzHdmi (20501): tipos=
+12-25 05:43:37.602 I/LuzPantalla(20501): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:43:38.141 I/LuzMando(20501): foco-inicial intento=1
+12-25 05:43:38.265 I/LuzMando(20501): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:43:44.827 I/LuzHdmi (20592): tv=0 hdmi=0 
+12-25 05:43:44.827 I/LuzHdmi (20592): tipos=
+12-25 05:43:45.655 I/LuzPantalla(20592): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:43:46.244 I/LuzMando(20592): foco-inicial intento=1
+12-25 05:43:46.350 I/LuzMando(20592): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:43:54.507 I/LuzMando(20592): pulsacion-larga via=repeticion
+12-25 05:43:58.535 I/LuzMando(20592): foco-restaurado motivo=tras-menu destino=com.android.tv
+12-25 05:43:58.836 I/LuzMando(20592): foco-restaurado motivo=tras-menu destino=com.android.tv
+12-25 05:44:29.342 I/LuzHdmi (20945): tv=0 hdmi=0 
+12-25 05:44:29.342 I/LuzHdmi (20945): tipos=
+12-25 05:44:30.100 I/LuzPantalla(20945): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:44:30.542 I/LuzMando(20945): foco-inicial intento=1
+12-25 05:44:30.655 I/LuzMando(20945): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:44:36.156 I/LuzMando(20945): desplazamiento indice=0 desfase=134 teclas=1 a_los=6s alto=877 elementos=15
+12-25 05:44:50.610 I/LuzMando(20945): desplazamiento indice=0 desfase=134 teclas=9 a_los=20s alto=877 elementos=15
+12-25 05:44:58.812 I/LuzHdmi (21201): tv=0 hdmi=0 
+12-25 05:44:58.812 I/LuzHdmi (21201): tipos=
+12-25 05:44:59.441 I/LuzPantalla(21201): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:44:59.974 I/LuzMando(21201): foco-inicial intento=1
+12-25 05:45:00.255 I/LuzMando(21201): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:45:07.843 I/LuzMando(21201): desplazamiento indice=0 desfase=134 teclas=1 a_los=8s alto=877 elementos=15
+12-25 05:45:14.172 I/LuzMando(21201): opciones tecla=MENU
+12-25 05:45:18.705 I/LuzMando(21201): foco-restaurado motivo=tras-menu destino=com.android.vending
+12-25 05:45:18.824 I/LuzMando(21201): desplazamiento indice=2 desfase=142 teclas=3 a_los=19s alto=877 elementos=16
+12-25 05:45:19.007 I/LuzMando(21201): foco-restaurado motivo=tras-menu destino=com.android.vending
+12-25 05:45:23.459 I/LuzMando(21201): opciones tecla=MENU
+12-25 05:45:27.678 I/LuzMando(21201): desplazamiento indice=0 desfase=134 teclas=4 a_los=28s alto=877 elementos=15
+12-25 05:45:28.019 I/LuzMando(21201): foco-restaurado motivo=tras-menu destino=com.android.vending
+12-25 05:45:28.149 I/LuzMando(21201): desplazamiento indice=0 desfase=134 teclas=4 a_los=28s alto=877 elementos=15
+12-25 05:45:28.331 I/LuzMando(21201): foco-restaurado motivo=tras-menu destino=com.android.vending
+12-25 05:45:35.911 I/LuzMando(21201): opciones tecla=MENU
+12-25 05:45:43.605 I/LuzMando(21201): foco-restaurado motivo=tras-menu destino=com.android.vending
+12-25 05:45:43.919 I/LuzMando(21201): foco-restaurado motivo=tras-menu destino=com.android.vending
+12-25 05:45:50.698 I/LuzHdmi (21593): tv=0 hdmi=0 
+12-25 05:45:50.698 I/LuzHdmi (21593): tipos=
+12-25 05:45:51.448 I/LuzPantalla(21593): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:45:52.066 I/LuzMando(21593): foco-inicial intento=1
+12-25 05:45:52.173 I/LuzMando(21593): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:46:09.345 I/LuzMando(21593): opciones-generales tecla=MENU
+12-25 05:46:19.373 I/LuzHdmi (21818): tv=0 hdmi=0 
+12-25 05:46:19.373 I/LuzHdmi (21818): tipos=
+12-25 05:46:19.880 I/LuzPantalla(21818): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:46:20.246 I/LuzMando(21818): foco-inicial intento=1
+12-25 05:46:20.582 I/LuzMando(21818): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:46:28.240 I/LuzMando(21818): desplazamiento indice=0 desfase=134 teclas=1 a_los=8s alto=877 elementos=15
+12-25 05:46:43.849 I/LuzMando(21818): pulsacion-larga via=repeticion
+12-25 05:46:55.269 I/LuzHdmi (22111): entradas de prueba: 4
+12-25 05:46:55.297 I/LuzHdmi (22111): tv=0 hdmi=0 
+12-25 05:46:55.297 I/LuzHdmi (22111): tipos=
+12-25 05:46:56.026 I/LuzPantalla(22111): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:46:56.445 I/LuzMando(22111): foco-inicial intento=1
+12-25 05:46:56.551 I/LuzMando(22111): desplazamiento indice=1 desfase=41 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:47:04.482 I/LuzMando(22111): desplazamiento indice=1 desfase=41 teclas=1 a_los=8s alto=877 elementos=15
+12-25 05:47:28.979 I/LuzMando(22111): desplazamiento indice=1 desfase=41 teclas=9 a_los=32s alto=877 elementos=15
+12-25 05:47:56.277 I/LuzHdmi (22614): entradas de prueba: 4
+12-25 05:47:56.298 I/LuzHdmi (22614): tv=0 hdmi=0 
+12-25 05:47:56.301 I/LuzHdmi (22614): tipos=
+12-25 05:47:56.927 I/LuzPantalla(22614): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:47:57.403 I/LuzMando(22614): foco-inicial intento=1
+12-25 05:47:57.561 I/LuzMando(22614): desplazamiento indice=1 desfase=41 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:48:03.134 I/LuzMando(22614): desplazamiento indice=1 desfase=41 teclas=8 a_los=6s alto=877 elementos=15
+12-25 05:48:14.144 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:48:22.914 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:48:38.318 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:48:53.345 I/LuzMando(22614): desplazamiento indice=1 desfase=41 teclas=58 a_los=56s alto=877 elementos=15
+12-25 05:49:02.846 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:49:17.776 I/LuzMando(22614): desplazamiento indice=1 desfase=41 teclas=90 a_los=80s alto=877 elementos=15
+12-25 05:49:25.893 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:49:26.286 I/LuzMando(22614): desplazamiento indice=1 desfase=41 teclas=110 a_los=89s alto=877 elementos=15
+12-25 05:49:43.417 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:49:56.210 I/LuzMando(22614): opciones-generales tecla=MENU
+12-25 05:50:55.615 I/LuzHdmi (22614): entradas de prueba: 4
+12-25 05:50:55.786 I/LuzPantalla(22614): pantalla px=1920x1080 densidad-tv=4.0 ancho-tv-dp=480 tamano=Normal diseno-dp=960 factor=0.5 imagenes=1x
+12-25 05:50:55.787 I/LuzMando(22614): desplazamiento indice=0 desfase=33 teclas=0 a_los=0s alto=877 elementos=9
+12-25 05:50:55.894 I/LuzMando(22614): foco-inicial intento=1
+12-25 05:50:56.059 I/LuzMando(22614): desplazamiento indice=1 desfase=41 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:50:59.346 I/LuzHdmi (24069): tv=0 hdmi=0 
+12-25 05:50:59.346 I/LuzHdmi (24069): tipos=
+12-25 05:50:59.858 I/LuzPantalla(24069): pantalla px=1920x1080 densidad-tv=4.0 ancho-tv-dp=480 tamano=Normal diseno-dp=960 factor=0.5 imagenes=1x
+12-25 05:51:00.324 I/LuzMando(24069): foco-inicial intento=1
+12-25 05:51:00.463 I/LuzMando(24069): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:52:03.159 I/LuzMando(24069): desplazamiento indice=0 desfase=134 teclas=7 a_los=63s alto=877 elementos=15
+12-25 05:52:29.093 I/LuzPantalla(24069): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:52:29.284 I/LuzMando(24069): foco-inicial intento=1
+12-25 05:52:29.650 I/LuzMando(24069): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:52:32.652 I/LuzHdmi (24828): tv=0 hdmi=0 
+12-25 05:52:32.652 I/LuzHdmi (24828): tipos=
+12-25 05:52:34.299 I/LuzPantalla(24828): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:52:34.316 I/LuzMando(24828): foco-inicial intento=1
+12-25 05:52:34.680 I/LuzMando(24828): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:53:36.958 I/LuzMando(24828): desplazamiento indice=0 desfase=134 teclas=7 a_los=62s alto=877 elementos=15
+12-25 05:54:02.698 I/LuzPantalla(24828): pantalla px=1920x1080 densidad-tv=4.0 ancho-tv-dp=480 tamano=Normal diseno-dp=960 factor=0.5 imagenes=1x
+12-25 05:54:02.893 I/LuzMando(24828): foco-inicial intento=1
+12-25 05:54:03.274 I/LuzMando(24828): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:54:06.058 I/LuzHdmi (25450): tv=0 hdmi=0 
+12-25 05:54:06.058 I/LuzHdmi (25450): tipos=
+12-25 05:54:06.806 I/LuzPantalla(25450): pantalla px=1920x1080 densidad-tv=4.0 ancho-tv-dp=480 tamano=Normal diseno-dp=960 factor=0.5 imagenes=1x
+12-25 05:54:07.483 I/LuzMando(25450): foco-inicial intento=1
+12-25 05:54:07.774 I/LuzMando(25450): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:54:55.689 I/LuzSuiza(25450): foto cargada: cervino-lago 1920x1080
+12-25 05:55:58.678 I/LuzPantalla(25450): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:55:58.840 I/LuzMando(25450): foco-inicial intento=1
+12-25 05:55:58.997 I/LuzMando(25450): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:56:02.150 I/LuzHdmi (26324): tv=0 hdmi=0 
+12-25 05:56:02.150 I/LuzHdmi (26324): tipos=
+12-25 05:56:02.885 I/LuzPantalla(26324): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:56:03.494 I/LuzMando(26324): foco-inicial intento=1
+12-25 05:56:03.671 I/LuzMando(26324): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:56:13.079 I/LuzHdmi (26422): tv=0 hdmi=0 
+12-25 05:56:13.080 I/LuzHdmi (26422): tipos=
+12-25 05:56:13.772 I/LuzPantalla(26422): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 05:56:13.814 I/LuzMando(26422): foco-inicial intento=1
+12-25 05:56:13.991 I/LuzMando(26422): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 05:56:22.108 I/LuzMando(26422): desplazamiento indice=0 desfase=134 teclas=1 a_los=8s alto=877 elementos=15
+12-25 05:56:54.076 I/LuzPantalla(26422): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Muy grande diseno-dp=740 factor=1.2972972 imagenes=1x
+12-25 05:57:11.073 I/LuzMando(26422): desplazamiento indice=0 desfase=118 teclas=6 a_los=57s alto=721 elementos=15
+12-25 05:57:27.256 I/LuzHdmi (26977): tv=0 hdmi=0 
+12-25 05:57:27.257 I/LuzHdmi (26977): tipos=
+12-25 05:57:27.992 I/LuzPantalla(26977): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Muy grande diseno-dp=740 factor=1.2972972 imagenes=1x
+12-25 05:57:36.389 I/LuzMando(26977): desplazamiento indice=0 desfase=118 teclas=1 a_los=8s alto=721 elementos=15
+12-25 05:57:39.168 I/LuzMando(26977): desplazamiento indice=2 desfase=345 teclas=2 a_los=11s alto=721 elementos=15
+12-25 06:00:16.725 I/LuzPantalla(26977): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Grande diseno-dp=839 factor=1.1428572 imagenes=1x
+12-25 06:00:16.726 I/LuzMando(26977): desplazamiento indice=2 desfase=266 teclas=42 a_los=168s alto=763 elementos=15
+12-25 06:00:36.698 I/LuzMando(26977): desplazamiento indice=0 desfase=67 teclas=44 a_los=188s alto=763 elementos=15
+12-25 06:00:49.741 I/LuzHdmi (28589): tv=0 hdmi=0 
+12-25 06:00:49.741 I/LuzHdmi (28589): tipos=
+12-25 06:00:50.272 I/LuzPantalla(28589): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Grande diseno-dp=839 factor=1.1428572 imagenes=1x
+12-25 06:00:58.668 I/LuzMando(28589): desplazamiento indice=0 desfase=67 teclas=1 a_los=8s alto=763 elementos=15
+12-25 06:01:01.460 I/LuzMando(28589): desplazamiento indice=2 desfase=266 teclas=2 a_los=11s alto=763 elementos=15
+12-25 06:03:42.621 I/LuzPantalla(28589): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Pequeño diseno-dp=1100 factor=0.8727273 imagenes=1x
+12-25 06:03:42.622 I/LuzMando(28589): desplazamiento indice=0 desfase=46 teclas=42 a_los=172s alto=903 elementos=15
+12-25 06:04:25.725 I/LuzHdmi (30317): tv=0 hdmi=0 
+12-25 06:04:25.726 I/LuzHdmi (30317): tipos=
+12-25 06:04:26.374 I/LuzPantalla(30317): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 06:04:27.101 I/LuzMando(30317): foco-inicial intento=1
+12-25 06:04:27.206 I/LuzMando(30317): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 06:04:42.369 I/LuzHdmi (30679): tv=0 hdmi=0 
+12-25 06:04:42.370 I/LuzHdmi (30679): tipos=
+12-25 06:04:42.803 I/LuzPantalla(30679): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 06:04:43.438 I/LuzMando(30679): foco-inicial intento=1
+12-25 06:04:43.481 I/LuzMando(30679): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 06:05:13.304 I/LuzActualizar(30679): comprobando: instalada=0.3.2000000000 (2000000000)
+12-25 06:05:13.711 I/LuzActualizar(30679): redirección 0 -> release-assets.githubusercontent.com
+12-25 06:05:13.840 I/LuzActualizar(30679): descargado: 1383427 bytes
+12-25 06:05:14.132 I/LuzActualizar(30679): publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+12-25 06:05:18.936 I/LuzActualizar(30679): comprobando: instalada=0.3.2000000000 (2000000000)
+12-25 06:05:18.954 I/LuzActualizar(30679): redirección 0 -> release-assets.githubusercontent.com
+12-25 06:05:19.087 I/LuzActualizar(30679): descargado: 1383427 bytes
+12-25 06:05:19.425 I/LuzActualizar(30679): publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+12-25 06:05:34.130 I/LuzHdmi (31282): tv=0 hdmi=0 
+12-25 06:05:34.131 I/LuzHdmi (31282): tipos=
+12-25 06:05:34.833 I/LuzPantalla(31282): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 06:05:35.340 I/LuzMando(31282): foco-inicial intento=1
+12-25 06:05:35.637 I/LuzMando(31282): desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 06:06:05.606 I/LuzActualizar(31282): comprobando: instalada=0.3.1 (1)
+12-25 06:06:05.805 I/LuzActualizar(31282): redirección 0 -> release-assets.githubusercontent.com
+12-25 06:06:05.899 I/LuzActualizar(31282): descargado: 1383427 bytes
+12-25 06:06:05.914 I/LuzActualizar(31282): publicada=0.3.41 (41) instalada=0.3.1 (1) -> hay-version-nueva
+12-25 06:06:13.114 I/LuzActualizar(31282): se abrió: android.settings.MANAGE_UNKNOWN_APP_SOURCES
+12-25 06:06:27.898 I/LuzActualizar(31282): sesión de instalación 914068485 (1383427 bytes)
+12-25 06:06:27.949 I/LuzActualizar(31282): Android responde: estado=-1 sesion=914068485 detalle=-
+12-25 06:06:27.962 I/LuzActualizar(31282): se abrió la ventana de confirmación de Android
+12-25 06:06:36.504 I/LuzActualizar(31903): Android responde: estado=0 sesion=914068485 detalle=INSTALL_SUCCEEDED: Session installed
+12-25 06:06:41.808 I/LuzHdmi (32085): tv=0 hdmi=0 
+12-25 06:06:41.808 I/LuzHdmi (32085): tipos=
+12-25 06:06:42.444 I/LuzPantalla(32085): pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+12-25 06:06:42.954 I/LuzMando(32085): foco-inicial intento=1

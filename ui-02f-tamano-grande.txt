@@ -1,0 +1,25 @@
+NODOS 54
+TEXTOS LUZLINIS | v0.3.33 | 6:00 AM | Fri, Dec 25 | 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | ENTRADAS HDMI | Esta TV no dice qué entradas HDMI tiene. | APLICACIONES | Live TV | Play Games | Play Store | Settings | YouTube | YouTube Music | ＋ | Añadir apps | 🎮 | Probar mando | 🔄 | Actualizar | 🖥️ | Pantalla
+PULSABLES 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | ? | ? | ? | ? | Live TV | Play Games | Play Store | Settings | YouTube | YouTube Music | ＋ / Añadir apps | 🎮 / Probar mando | 🔄 / Actualizar | 🖥️ / Pantalla
+CLICABLE '🌙 2° Madrid' [91,161][308,267]
+CLICABLE 'Fondo: Atardecer' [326,161][599,267]
+CLICABLE 'Mis apps' [617,161][784,267]
+CLICABLE 'Ajustes' [802,161][950,212]
+CLICABLE 'Activar' [968,161][1109,267]
+CLICABLE 'Actualizar' [1127,161][1308,212]
+CLICABLE '' [113,212][591,320]
+CLICABLE '' [618,212][1096,320]
+CLICABLE '' [1123,212][1601,320]
+CLICABLE '' [1628,212][1856,320]
+CLICABLE 'Live TV' [118,621][429,796]
+CLICABLE 'Play Games' [461,621][772,796]
+CLICABLE 'Play Store' [804,621][1115,796]
+CLICABLE 'Settings' [1147,621][1458,796]
+CLICABLE 'YouTube' [1490,621][1801,796]
+CLICABLE 'YouTube Music' [118,828][429,1003]
+CLICABLE '＋ / Añadir apps' [461,828][772,1003]
+CLICABLE '🎮 / Probar mando' [804,828][1115,1003]
+CLICABLE '🔄 / Actualizar' [1490,828][1801,1003]
+CLICABLE '🖥️ / Pantalla' [1133,820][1472,1011]
+FOCO '🖥️ / Pantalla' android.view.View [1133,820][1472,1011]
+FOCOTXT 🖥️ / Pantalla

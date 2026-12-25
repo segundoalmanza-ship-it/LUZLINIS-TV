@@ -1,0 +1,400 @@
+12-25 06:04:39.450 30463 30495 I Finsky  : [62] VerifyApps: APK Analysis scan skipped for com.luzlinis.tv.
+12-25 06:04:39.451 30463 30502 I Finsky  : [68] VerifyApps: chooseScanResult for package=com.luzlinis.tv with timeout=15000ms
+12-25 06:04:39.452 30463 30502 I Finsky  : [68] VerifyApps: firstScanResult for package=com.luzlinis.tv: 0
+12-25 06:04:39.765 30463 30481 I Finsky  : [48] VerifyApps: Verification package=com.luzlinis.tv, id=83, response=0, upload_requested=false, enable_ecm=false
+12-25 06:04:39.797 30463 30481 I Finsky  : [48] VerifyApps: PAM result saving to datastore delayed for package: com.luzlinis.tv
+12-25 06:04:39.798 30463 30502 I Finsky  : [68] VerifyApps: overallScanResult for package=com.luzlinis.tv: 0
+12-25 06:04:39.799 30463 30502 I Finsky  : [68] VerifyApps: chooseScanResult returning verdict 0 for package=com.luzlinis.tv
+12-25 06:04:39.810 30463 30463 I Finsky  : [2] VerifyApps: Install-time verification complete: id=83, package_name=com.luzlinis.tv
+12-25 06:04:40.185  1159  1179 D MediaGrants: Removed 0 media_grants for 0 user for com.luzlinis.tv. Reason: Mode changed: android:read_external_storage
+12-25 06:04:40.192  1159  1179 D MediaGrants: Removed 0 media_grants for 0 user for com.luzlinis.tv. Reason: Mode changed: android:read_external_storage
+12-25 06:04:40.242 30623 30625 W ziparchive: Unable to open '/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.dm': No such file or directory
+12-25 06:04:40.242 30623 30625 W ziparchive: Unable to open '/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.dm': No such file or directory
+12-25 06:04:40.309 30623 30624 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=6:7:8:9 -- /apex/com.android.art/bin/dex2oat32 --zip-fd=6 --zip-location=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.apk --oat-fd=7 --oat-location=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/oat/x86/base.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw== --instruction-set=x86 --instruction-set-features=default --instruction-set-variant=x86 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.3.2000000000,app-version-code:2000000000,art-version:340090000
+12-25 06:04:40.309 30623 30624 I artd    : Opened FDs: 6:/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.apk 7:/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/oat/x86/base.odex.5MtTfr.tmp 8:/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/oat/x86/base.vdex.2DciXr.tmp 9:/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/oat/x86/base.odex.swap.DUmGNI.tmp 
+12-25 06:04:40.407 30626 30626 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=6 --zip-location=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.apk --oat-fd=7 --oat-location=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/oat/x86/base.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw== --instruction-set=x86 --instruction-set-features=default --instruction-set-variant=x86 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.3.2000000000,app-version-code:2000000000,art-version:340090000
+12-25 06:04:40.407 30626 30626 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --output-vdex-fd=8 --class-loader-context=PCL[] --classpath-dir=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.3.2000000000,app-version-code:2000000000,art-version:340090000
+12-25 06:04:41.227   464   551 I ArtService: Dexopt result: [packageName = com.luzlinis.tv] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.apk, primaryAbi=true, abi=x86, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=920, dex2oatCpuTimeMillis=420, sizeBytes=2655968, sizeBeforeBytes=0}
+12-25 06:04:41.230   464   551 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.luzlinis.tv token=2c restoreSet=0
+12-25 06:04:41.407   464   760 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10164, mPackageName='com.luzlinis.tv, mAppProcessToken='null'}
+12-25 06:04:41.567   464  2949 I ActivityManager: Force stopping com.luzlinis.tv appid=10164 user=0: from pid 30643
+12-25 06:04:42.083   791   823 V WindowManagerShell: Transition requested: android.os.BinderProxy@892ac66 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=73 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} topActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=1 lastActiveTime=3158586 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3deaba7} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8462854 com.luzlinis.tv.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:04:42.083   464   767 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-25 06:04:42.091   464   529 I ActivityManager: Start proc 30679:com.luzlinis.tv/u0a164 for next-top-activity {com.luzlinis.tv/com.luzlinis.tv.MainActivity}
+12-25 06:04:42.193 30679 30679 I com.luzlinis.tv: Using CollectorTypeCC GC.
+12-25 06:04:42.194 30679 30679 W com.luzlinis.tv: Unexpected CPU variant for x86: x86.
+12-25 06:04:42.194 30679 30679 W com.luzlinis.tv: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 06:04:42.209 30679 30679 E com.luzlinis.tv: Not starting debugger since process cannot load the jdwp agent.
+12-25 06:04:42.232 30679 30679 D nativeloader: Configuring clns-6 for other apk /data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/lib/x86:/data/app/~~3P9nLv1B6Yi4b7MpofmPuw==/com.luzlinis.tv-MB_9WnNO0GDJOubDKhfVHw==/base.apk!/lib/x86, permitted_path=/data:/mnt/expand:/data/user/0/com.luzlinis.tv
+12-25 06:04:42.253 30679 30679 V GraphicsEnvironment: ANGLE GameManagerService for com.luzlinis.tv: false
+12-25 06:04:42.253 30679 30679 V GraphicsEnvironment: com.luzlinis.tv is not listed in per-application setting
+12-25 06:04:42.369 30679 30679 I LuzHdmi : tv=0 hdmi=0 
+12-25 06:04:42.370 30679 30679 I LuzHdmi : tipos=
+12-25 06:04:42.499   464  2465 D CoreBackPreview: Window{f04cb54 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7126d3e, mPriority=0, mIsAnimationCallback=false}
+12-25 06:04:42.917   464   518 I ActivityTaskManager: Displayed com.luzlinis.tv/.MainActivity for user 0: +874ms
+12-25 06:04:42.917   464   518 V WindowManager: Sent Transition #135 createdAt=12-25 06:04:42.065 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=73 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} topActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=1 lastActiveTime=3158586 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{34a9f31 Task{5025fe5 #73 type=standard A=10164:com.luzlinis.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{42ce616 com.luzlinis.tv.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:04:42.917   464   518 V WindowManager:     info={id=135 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{34a9f31 Task{5025fe5 #73 type=standard A=10164:com.luzlinis.tv}}} m=OPEN f=NONE leash=Surface(name=Task=73)/@0x6441f4a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{e47d9ba Task{f7d5daa #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xac3603a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 06:04:43.432   464   862 I ImeTracker: com.luzlinis.tv:40895a54: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:04:43.432   464   862 I ImeTracker: com.luzlinis.tv:40895a54: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:04:43.438 30679 30679 I LuzMando: foco-inicial intento=1
+12-25 06:04:43.449  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:04:43.481 30679 30679 I LuzMando: desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 06:04:47.787 30679 30719 D ProfileInstaller: Installing profile for com.luzlinis.tv
+12-25 06:04:49.048 30725 30725 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:04:49.052 30725 30725 I AndroidRuntime: Using default boot image
+12-25 06:04:49.052 30725 30725 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:04:49.144 30725 30725 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:04:50.262 30725 30725 D AndroidRuntime: Shutting down VM
+12-25 06:04:52.284 30750 30750 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:04:52.288 30750 30750 I AndroidRuntime: Using default boot image
+12-25 06:04:52.288 30750 30750 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:04:52.378 30750 30750 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:04:53.425 30750 30750 D AndroidRuntime: Shutting down VM
+12-25 06:04:53.440 30679 30685 W com.luzlinis.tv: Cleared Reference was only reachable from finalizer (only reported once)
+12-25 06:04:53.447 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/TvSettings/TvSettings.apk' with 1 weak references
+12-25 06:04:53.447 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '/product/overlay/TvSettingsGmsResOverlay.apk' with 1 weak references
+12-25 06:04:53.447 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/LiveTv/LiveTv.apk' with 1 weak references
+12-25 06:04:53.448 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/base.apk' with 1 weak references
+12-25 06:04:53.448 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/split_config.en.apk' with 1 weak references
+12-25 06:04:53.448 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/split_config.x86.apk' with 1 weak references
+12-25 06:04:53.448 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeLeanback/YouTubeLeanback.apk' with 1 weak references
+12-25 06:04:53.448 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicTVPrebuilt/YouTubeMusicTVPrebuilt.apk' with 1 weak references
+12-25 06:04:53.448 30679 30687 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PlayGamesPano/PlayGamesPano.apk' with 1 weak references
+12-25 06:04:55.418 30775 30775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:04:55.421 30775 30775 I AndroidRuntime: Using default boot image
+12-25 06:04:55.421 30775 30775 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:04:55.509 30775 30775 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:04:56.570 30775 30775 D AndroidRuntime: Shutting down VM
+12-25 06:04:58.559 30799 30799 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:04:58.562 30799 30799 I AndroidRuntime: Using default boot image
+12-25 06:04:58.562 30799 30799 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:04:58.650 30799 30799 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:04:59.692 30799 30799 D AndroidRuntime: Shutting down VM
+12-25 06:05:01.685 30823 30823 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:01.688 30823 30823 I AndroidRuntime: Using default boot image
+12-25 06:05:01.688 30823 30823 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:01.776 30823 30823 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:02.856 30823 30823 D AndroidRuntime: Shutting down VM
+12-25 06:05:04.845 30849 30849 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:04.850 30849 30849 I AndroidRuntime: Using default boot image
+12-25 06:05:04.850 30849 30849 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:04.941 30849 30849 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:05.991 30849 30849 D AndroidRuntime: Shutting down VM
+12-25 06:05:07.987 30874 30874 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:07.991 30874 30874 I AndroidRuntime: Using default boot image
+12-25 06:05:07.991 30874 30874 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:08.079 30874 30874 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:09.138 30874 30874 D AndroidRuntime: Shutting down VM
+12-25 06:05:11.129 30898 30898 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:11.133 30898 30898 I AndroidRuntime: Using default boot image
+12-25 06:05:11.133 30898 30898 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:11.220 30898 30898 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:12.275 30898 30898 D AndroidRuntime: Shutting down VM
+12-25 06:05:13.196   464  2949 D CoreBackPreview: Window{5cd758f u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@575425, mPriority=0, mIsAnimationCallback=false}
+12-25 06:05:13.304 30679 30679 I LuzActualizar: comprobando: instalada=0.3.2000000000 (2000000000)
+12-25 06:05:13.423   464  1156 I ImeTracker: com.luzlinis.tv:9dc4d373: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:05:13.423   464  1156 I ImeTracker: com.luzlinis.tv:9dc4d373: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:05:13.424  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:05:13.711 30679 30699 I LuzActualizar: redirección 0 -> release-assets.githubusercontent.com
+12-25 06:05:13.840 30679 30699 I LuzActualizar: descargado: 1383427 bytes
+12-25 06:05:13.853 30679 30699 W PackageParser: Unknown element under <manifest>: queries at /data/user/0/com.luzlinis.tv/cache/actualizacion/LUZLINIS-TV.apk Binary XML file line #37
+12-25 06:05:14.132 30679 30679 I LuzActualizar: publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+12-25 06:05:16.576 30933 30933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:16.579 30933 30933 I AndroidRuntime: Using default boot image
+12-25 06:05:16.579 30933 30933 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:16.668 30933 30933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:17.744 30933 30933 D AndroidRuntime: Shutting down VM
+12-25 06:05:18.936 30679 30679 I LuzActualizar: comprobando: instalada=0.3.2000000000 (2000000000)
+12-25 06:05:18.954 30679 30699 I LuzActualizar: redirección 0 -> release-assets.githubusercontent.com
+12-25 06:05:19.087 30679 30699 I LuzActualizar: descargado: 1383427 bytes
+12-25 06:05:19.089 30679 30699 W PackageParser: Unknown element under <manifest>: queries at /data/user/0/com.luzlinis.tv/cache/actualizacion/LUZLINIS-TV.apk Binary XML file line #37
+12-25 06:05:19.425 30679 30679 I LuzActualizar: publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+12-25 06:05:20.191 30961 30961 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:20.195 30961 30961 I AndroidRuntime: Using default boot image
+12-25 06:05:20.196 30961 30961 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:20.352 30961 30961 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:21.384 30961 30961 D AndroidRuntime: Shutting down VM
+12-25 06:05:24.350 30981 30981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:24.354 30981 30981 I AndroidRuntime: Using default boot image
+12-25 06:05:24.354 30981 30981 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:24.441 30981 30981 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:25.504 30981 30981 D AndroidRuntime: Shutting down VM
+12-25 06:05:26.403   464  1157 D CoreBackPreview: Window{5cd758f u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}: Setting back callback null
+12-25 06:05:26.406   464  1156 W InputManager-JNI: Input channel object '5cd758f com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:05:26.474   464  1157 I ImeTracker: com.luzlinis.tv:1c731a3e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:05:26.474   464  1157 I ImeTracker: com.luzlinis.tv:1c731a3e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:05:26.478  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:05:27.497 31005 31005 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:27.500 31005 31005 I AndroidRuntime: Using default boot image
+12-25 06:05:27.500 31005 31005 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:27.593 31005 31005 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:28.648 31005 31005 D AndroidRuntime: Shutting down VM
+12-25 06:05:29.583   464   528 I ActivityManager: Force stopping com.luzlinis.tv appid=10164 user=-1: deletePackageX
+12-25 06:05:29.586   464   528 I ActivityManager: Killing 30679:com.luzlinis.tv/u0a164 (adj 0): stop com.luzlinis.tv due to deletePackageX
+12-25 06:05:29.586   464   528 W ActivityTaskManager: Force removing ActivityRecord{256efaa u0 com.luzlinis.tv/.MainActivity t73 f}}: app died, no saved state
+12-25 06:05:29.587   791   823 V WindowManagerShell: Transition requested: android.os.BinderProxy@16e4e84 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=73 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=0 lastActiveTime=3158725 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5fbd66d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:05:29.599   464   551 I PermissionManager: Removing permission com.luzlinis.tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by com.luzlinis.tv
+12-25 06:05:29.607   464  2465 V ActivityManager: Got obituary of 30679:com.luzlinis.tv
+12-25 06:05:29.607   464  1156 I ImeTracker: com.luzlinis.tv:35a5fa7f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-25 06:05:29.608   464  2949 I WindowManager: WIN DEATH: Window{f04cb54 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}
+12-25 06:05:29.608   464  2949 W InputManager-JNI: Input channel object 'f04cb54 com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:05:29.609   464  1156 I ImeTracker: com.luzlinis.tv:35a5fa7f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:05:29.695   464   551 I ActivityManager: Force stopping com.luzlinis.tv appid=10164 user=0: pkg removed
+12-25 06:05:29.695   464   551 I WindowManager:   Force removing ActivityRecord{256efaa u0 com.luzlinis.tv/.MainActivity t73 f} isExiting}
+12-25 06:05:29.695   464   551 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{e7e1561 ActivityRecord{256efaa u0 com.luzlinis.tv/.MainActivity t73 f} isExiting}}
+12-25 06:05:29.867   464   717 W WifiService: Couldn't get PackageInfo for package:com.luzlinis.tv
+12-25 06:05:29.869   464   717 D WifiService: Remove settings for package:com.luzlinis.tv
+12-25 06:05:29.869   464   717 D WifiConfigManager: Remove all networks for app ApplicationInfo{d12ed66 com.luzlinis.tv}
+12-25 06:05:29.869   464   595 V StorageManagerService: Package com.luzlinis.tv does not have legacy storage
+12-25 06:05:29.870   464   572 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.luzlinis.tv
+12-25 06:05:29.917   464   464 I ConditionProviders: Disallowing condition provider com.luzlinis.tv (userSet: true)
+12-25 06:05:29.959   464   717 I PasspointManager: No app ops listener found for com.luzlinis.tv
+12-25 06:05:29.960   464   717 W WifiService: Couldn't get PackageInfo for package:com.luzlinis.tv
+12-25 06:05:29.960   464   717 D WifiService: Remove settings for package:com.luzlinis.tv
+12-25 06:05:29.960   464   717 D WifiConfigManager: Remove all networks for app ApplicationInfo{23bd952 com.luzlinis.tv}
+12-25 06:05:29.978   464   518 V WindowManager: Sent Transition #136 createdAt=12-25 06:05:29.586 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=73 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=0 lastActiveTime=3158725 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{34a9f31 Task{5025fe5 #73 type=standard A=10164:com.luzlinis.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:05:29.979   464   518 V WindowManager:     info={id=136 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{34a9f31 Task{5025fe5 #73 type=standard A=10164:com.luzlinis.tv}}} m=CLOSE f=NONE leash=Surface(name=Task=73)/@0x6441f4a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{e47d9ba Task{f7d5daa #1 type=home}}} m=TO_FRONT f=NONE leash=Surface(name=Task=1)/@0xac3603a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 06:05:30.003  1159  1851 D MediaProvider: Deleted 0 Android/media items belonging to com.luzlinis.tv on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-25 06:05:30.018   464   717 I PasspointManager: No app ops listener found for com.luzlinis.tv
+12-25 06:05:30.032   464  3176 W WindowManager: Exception thrown during dispatchAppVisibility Window{f04cb54 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity EXITING}
+12-25 06:05:30.157  1159  1851 D MediaGrants: Removed 0 media_grants for 0 user for com.luzlinis.tv. Reason: Package orphaned
+12-25 06:05:30.181  9689 31045 W SQLiteLog: (28) double-quoted string literal: "com.luzlinis.tv"
+12-25 06:05:30.289  9689  9885 I Icing   : doRemovePackageData com.luzlinis.tv
+12-25 06:05:30.738   464   521 I ActivityTaskManager: Destroy timeout of remove-task, attempt to kill Task{5025fe5 #73 type=standard A=10164:com.luzlinis.tv}
+12-25 06:05:30.915 31088 31088 I Finsky  : [2] VerifyApps: Install-time verification requested for package com.luzlinis.tv, PackageManager id = 84, Verifier id = c81ace63-7a49-4473-82b2-e6e589760b37
+12-25 06:05:31.156 31088 31106 I Finsky  : [48] VerifyApps: Anti-malware verification task started for package=com.luzlinis.tv
+12-25 06:05:31.978 31088 31123 I Finsky  : [64] VerifyApps: Starting APK Analysis scan for com.luzlinis.tv.
+12-25 06:05:31.978 31088 31123 I Finsky  : [64] VerifyApps: APK Analysis scan skipped for com.luzlinis.tv.
+12-25 06:05:31.981 31088 31106 I Finsky  : [48] VerifyApps: chooseScanResult for package=com.luzlinis.tv with timeout=15000ms
+12-25 06:05:31.981 31088 31106 I Finsky  : [48] VerifyApps: firstScanResult for package=com.luzlinis.tv: 0
+12-25 06:05:32.196 31088 31193 I Finsky  : [86] VerifyApps: Verification package=com.luzlinis.tv, id=84, response=0, upload_requested=false, enable_ecm=false
+12-25 06:05:32.309 31088 31193 I Finsky  : [86] VerifyApps: PAM result saving to datastore delayed for package: com.luzlinis.tv
+12-25 06:05:32.311 31088 31106 I Finsky  : [48] VerifyApps: overallScanResult for package=com.luzlinis.tv: 0
+12-25 06:05:32.311 31088 31106 I Finsky  : [48] VerifyApps: chooseScanResult returning verdict 0 for package=com.luzlinis.tv
+12-25 06:05:32.321 31088 31088 I Finsky  : [2] VerifyApps: Install-time verification complete: id=84, package_name=com.luzlinis.tv
+12-25 06:05:32.391 30623 30624 W ziparchive: Unable to open '/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.dm': No such file or directory
+12-25 06:05:32.391 30623 30624 W ziparchive: Unable to open '/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.dm': No such file or directory
+12-25 06:05:32.395 30623 30624 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=6:7:8:9 -- /apex/com.android.art/bin/dex2oat32 --zip-fd=6 --zip-location=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk --oat-fd=7 --oat-location=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/oat/x86/base.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw== --instruction-set=x86 --instruction-set-features=default --instruction-set-variant=x86 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.3.1,app-version-code:1,art-version:340090000
+12-25 06:05:32.395 30623 30624 I artd    : Opened FDs: 6:/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk 7:/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/oat/x86/base.odex.PuzXzP.tmp 8:/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/oat/x86/base.vdex.PPafuN.tmp 9:/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/oat/x86/base.odex.swap.2EueX3.tmp 
+12-25 06:05:32.422  1159  1179 D MediaGrants: Removed 0 media_grants for 0 user for com.luzlinis.tv. Reason: Mode changed: android:read_external_storage
+12-25 06:05:32.423  1159  1179 D MediaGrants: Removed 0 media_grants for 0 user for com.luzlinis.tv. Reason: Mode changed: android:read_external_storage
+12-25 06:05:32.452 31204 31204 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=6 --zip-location=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk --oat-fd=7 --oat-location=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/oat/x86/base.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw== --instruction-set=x86 --instruction-set-features=default --instruction-set-variant=x86 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.3.1,app-version-code:1,art-version:340090000
+12-25 06:05:32.452 31204 31204 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --output-vdex-fd=8 --class-loader-context=PCL[] --classpath-dir=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.3.1,app-version-code:1,art-version:340090000
+12-25 06:05:33.005   464   551 I ArtService: Dexopt result: [packageName = com.luzlinis.tv] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk, primaryAbi=true, abi=x86, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=608, dex2oatCpuTimeMillis=400, sizeBytes=2655968, sizeBeforeBytes=0}
+12-25 06:05:33.006   464   551 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.luzlinis.tv token=2d restoreSet=0
+12-25 06:05:33.034   464   760 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10165, mPackageName='com.luzlinis.tv, mAppProcessToken='null'}
+12-25 06:05:33.170   464  1106 I ActivityManager: Force stopping com.luzlinis.tv appid=10165 user=0: from pid 31226
+12-25 06:05:33.661   464  3550 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-25 06:05:33.661   791   823 V WindowManagerShell: Transition requested: android.os.BinderProxy@5c460b4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=74 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} topActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=1 lastActiveTime=3210164 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@94c34dd} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d7c0852 com.luzlinis.tv.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:05:33.670   464   529 I ActivityManager: Start proc 31282:com.luzlinis.tv/u0a165 for next-top-activity {com.luzlinis.tv/com.luzlinis.tv.MainActivity}
+12-25 06:05:33.706 31282 31282 I com.luzlinis.tv: Using CollectorTypeCC GC.
+12-25 06:05:33.707 31282 31282 W com.luzlinis.tv: Unexpected CPU variant for x86: x86.
+12-25 06:05:33.707 31282 31282 W com.luzlinis.tv: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 06:05:33.711 31282 31282 E com.luzlinis.tv: Not starting debugger since process cannot load the jdwp agent.
+12-25 06:05:33.736 31282 31282 D nativeloader: Configuring clns-6 for other apk /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/lib/x86:/data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk!/lib/x86, permitted_path=/data:/mnt/expand:/data/user/0/com.luzlinis.tv
+12-25 06:05:33.756 31282 31282 V GraphicsEnvironment: ANGLE GameManagerService for com.luzlinis.tv: false
+12-25 06:05:33.756 31282 31282 V GraphicsEnvironment: com.luzlinis.tv is not listed in per-application setting
+12-25 06:05:34.130 31282 31282 I LuzHdmi : tv=0 hdmi=0 
+12-25 06:05:34.131 31282 31282 I LuzHdmi : tipos=
+12-25 06:05:34.240   464  3115 D CoreBackPreview: Window{bfafb1d u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@88036bf, mPriority=0, mIsAnimationCallback=false}
+12-25 06:05:34.944   464   518 I ActivityTaskManager: Displayed com.luzlinis.tv/.MainActivity for user 0: +1s188ms
+12-25 06:05:34.946   464   518 V WindowManager: Sent Transition #137 createdAt=12-25 06:05:33.652 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=74 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} topActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=1 lastActiveTime=3210164 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{57961b6 Task{4bd42c6 #74 type=standard A=10165:com.luzlinis.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{9383eb7 com.luzlinis.tv.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:05:34.946   464   518 V WindowManager:     info={id=137 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{57961b6 Task{4bd42c6 #74 type=standard A=10165:com.luzlinis.tv}}} m=OPEN f=NONE leash=Surface(name=Task=74)/@0xc8b7fdb sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{e47d9ba Task{f7d5daa #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xac3603a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 06:05:35.335   464  1157 I ImeTracker: com.luzlinis.tv:38475966: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:05:35.335   464  1157 I ImeTracker: com.luzlinis.tv:38475966: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:05:35.340 31282 31282 I LuzMando: foco-inicial intento=1
+12-25 06:05:35.367  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:05:35.637 31282 31282 I LuzMando: desplazamiento indice=0 desfase=134 teclas=0 a_los=0s alto=877 elementos=15
+12-25 06:05:37.681   464   527 W ProcessStats: Tracking association SourceState{c83e054 com.luzlinis.tv/10165 BTop #22804} whose proc state 2 is better than process ProcessState{5d6a707 com.google.android.gms.persistent/10085 pkg=com.google.android.gms} proc state 3 (719 skipped)
+12-25 06:05:39.063 31282 31322 D ProfileInstaller: Installing profile for com.luzlinis.tv
+12-25 06:05:41.091 31328 31328 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:41.094 31328 31328 I AndroidRuntime: Using default boot image
+12-25 06:05:41.094 31328 31328 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:41.182 31328 31328 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:42.311 31328 31328 D AndroidRuntime: Shutting down VM
+12-25 06:05:44.522 31353 31353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:44.529 31353 31353 I AndroidRuntime: Using default boot image
+12-25 06:05:44.529 31353 31353 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:44.664 31353 31353 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:45.465  9689  9697 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk' with 1 weak references
+12-25 06:05:45.712 31353 31353 D AndroidRuntime: Shutting down VM
+12-25 06:05:45.716 31282 31288 W com.luzlinis.tv: Cleared Reference was only reachable from finalizer (only reported once)
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/TvSettings/TvSettings.apk' with 1 weak references
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '/product/overlay/TvSettingsGmsResOverlay.apk' with 1 weak references
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/LiveTv/LiveTv.apk' with 1 weak references
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/base.apk' with 1 weak references
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/split_config.en.apk' with 1 weak references
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88FSuwXeI6jsiowR_kHC7g==/com.android.vending-lrGFhX7oIGMgXnzl7jIAUg==/split_config.x86.apk' with 1 weak references
+12-25 06:05:45.723 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeLeanback/YouTubeLeanback.apk' with 1 weak references
+12-25 06:05:45.724 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicTVPrebuilt/YouTubeMusicTVPrebuilt.apk' with 1 weak references
+12-25 06:05:45.724 31282 31290 W com.luzlinis.tv: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PlayGamesPano/PlayGamesPano.apk' with 1 weak references
+12-25 06:05:47.704 31377 31377 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:47.708 31377 31377 I AndroidRuntime: Using default boot image
+12-25 06:05:47.708 31377 31377 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:47.802 31377 31377 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:48.872 31377 31377 D AndroidRuntime: Shutting down VM
+12-25 06:05:50.881 31401 31401 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:50.885 31401 31401 I AndroidRuntime: Using default boot image
+12-25 06:05:50.885 31401 31401 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:50.974 31401 31401 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:52.027 31401 31401 D AndroidRuntime: Shutting down VM
+12-25 06:05:54.020 31425 31425 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:54.023 31425 31425 I AndroidRuntime: Using default boot image
+12-25 06:05:54.023 31425 31425 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:54.109 31425 31425 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:55.192 31425 31425 D AndroidRuntime: Shutting down VM
+12-25 06:05:57.190 31449 31449 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:05:57.193 31449 31449 I AndroidRuntime: Using default boot image
+12-25 06:05:57.193 31449 31449 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:05:57.282 31449 31449 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:05:58.330 31449 31449 D AndroidRuntime: Shutting down VM
+12-25 06:06:00.329 31473 31473 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:00.333 31473 31473 I AndroidRuntime: Using default boot image
+12-25 06:06:00.333 31473 31473 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:00.422 31473 31473 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:01.479 31473 31473 D AndroidRuntime: Shutting down VM
+12-25 06:06:03.472 31496 31496 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:03.476 31496 31496 I AndroidRuntime: Using default boot image
+12-25 06:06:03.476 31496 31496 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:03.566 31496 31496 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:04.603 31496 31496 D AndroidRuntime: Shutting down VM
+12-25 06:06:05.498   464  1157 D CoreBackPreview: Window{27ae924 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@94d5e42, mPriority=0, mIsAnimationCallback=false}
+12-25 06:06:05.606 31282 31282 I LuzActualizar: comprobando: instalada=0.3.1 (1)
+12-25 06:06:05.651   464   768 I ImeTracker: com.luzlinis.tv:e7e64070: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:06:05.651   464   768 I ImeTracker: com.luzlinis.tv:e7e64070: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:06:05.666  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:06:05.805 31282 31302 I LuzActualizar: redirección 0 -> release-assets.githubusercontent.com
+12-25 06:06:05.899 31282 31302 I LuzActualizar: descargado: 1383427 bytes
+12-25 06:06:05.901 31282 31302 W PackageParser: Unknown element under <manifest>: queries at /data/user/0/com.luzlinis.tv/cache/actualizacion/LUZLINIS-TV.apk Binary XML file line #37
+12-25 06:06:05.914 31282 31282 I LuzActualizar: publicada=0.3.41 (41) instalada=0.3.1 (1) -> hay-version-nueva
+12-25 06:06:08.598 31526 31526 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:08.602 31526 31526 I AndroidRuntime: Using default boot image
+12-25 06:06:08.602 31526 31526 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:08.695 31526 31526 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:09.795 31526 31526 D AndroidRuntime: Shutting down VM
+12-25 06:06:11.100 31558 31558 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:11.104 31558 31558 I AndroidRuntime: Using default boot image
+12-25 06:06:11.104 31558 31558 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:11.193 31558 31558 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:12.221 31558 31558 D AndroidRuntime: Shutting down VM
+12-25 06:06:13.114 31282 31282 I LuzActualizar: se abrió: android.settings.MANAGE_UNKNOWN_APP_SOURCES
+12-25 06:06:17.555 31597 31597 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:17.558 31597 31597 I AndroidRuntime: Using default boot image
+12-25 06:06:17.558 31597 31597 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:17.647 31597 31597 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:18.678 31597 31597 D AndroidRuntime: Shutting down VM
+12-25 06:06:20.207   464   515 I ImeTracker: com.luzlinis.tv:f5898dff: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:06:20.207   464   515 I ImeTracker: com.luzlinis.tv:f5898dff: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:06:20.209  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:06:23.769 31636 31636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:23.772 31636 31636 I AndroidRuntime: Using default boot image
+12-25 06:06:23.772 31636 31636 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:23.864 31636 31636 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:24.915 31636 31636 D AndroidRuntime: Shutting down VM
+12-25 06:06:25.889 31655 31655 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:25.893 31655 31655 I AndroidRuntime: Using default boot image
+12-25 06:06:25.893 31655 31655 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:25.983 31655 31655 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:27.009 31655 31655 D AndroidRuntime: Shutting down VM
+12-25 06:06:27.898 31282 31302 I LuzActualizar: sesión de instalación 914068485 (1383427 bytes)
+12-25 06:06:27.949 31282 31282 I LuzActualizar: Android responde: estado=-1 sesion=914068485 detalle=-
+12-25 06:06:27.962 31282 31282 I LuzActualizar: se abrió la ventana de confirmación de Android
+12-25 06:06:31.374 31696 31696 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:31.378 31696 31696 I AndroidRuntime: Using default boot image
+12-25 06:06:31.378 31696 31696 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:31.467 31696 31696 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:32.509 31696 31696 D AndroidRuntime: Shutting down VM
+12-25 06:06:34.411 31723 31723 I Finsky  : [2] VerifyApps: Install-time verification requested for package com.luzlinis.tv, PackageManager id = 85, Verifier id = db5084dc-7596-42be-93e1-a4c4d6b88223
+12-25 06:06:34.573   464   866 I ImeTracker: com.luzlinis.tv:54e0a3f2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-25 06:06:34.573   464   866 I ImeTracker: com.luzlinis.tv:54e0a3f2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:06:34.592  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:06:34.815 31723 31742 I Finsky  : [48] VerifyApps: Anti-malware verification task started for package=com.luzlinis.tv
+12-25 06:06:34.964 31723 31742 I Finsky  : [48] VerifyApps: Installer app: com.luzlinis.tv
+12-25 06:06:35.164 31723 31742 I Finsky  : [48] VerifyApps: chooseScanResult for package=com.luzlinis.tv with timeout=15000ms
+12-25 06:06:35.164 31723 31755 I Finsky  : [61] VerifyApps: Starting APK Analysis scan for com.luzlinis.tv.
+12-25 06:06:35.165 31723 31755 I Finsky  : [61] VerifyApps: APK Analysis scan skipped for com.luzlinis.tv.
+12-25 06:06:35.167 31723 31742 I Finsky  : [48] VerifyApps: firstScanResult for package=com.luzlinis.tv: 0
+12-25 06:06:35.386 31723 31844 I Finsky  : [93] VerifyApps: Verification package=com.luzlinis.tv, id=85, response=9, upload_requested=false, enable_ecm=false
+12-25 06:06:35.390 31723 31844 I Finsky  : [93] VerifyApps: Skipping Just-in-Time Protection (JIT) scan for app: com.luzlinis.tv
+12-25 06:06:35.391 31723 31844 I Finsky  : [93] VerifyApps: PAM result saving to datastore delayed for package: com.luzlinis.tv
+12-25 06:06:35.391 31723 31742 I Finsky  : [48] VerifyApps: overallScanResult for package=com.luzlinis.tv: 0
+12-25 06:06:35.391 31723 31742 I Finsky  : [48] VerifyApps: chooseScanResult returning verdict 0 for package=com.luzlinis.tv
+12-25 06:06:35.395 31723 31756 I Finsky  : [62] VerifyApps: waiting for app installation for com.luzlinis.tv
+12-25 06:06:35.402 31723 31723 I Finsky  : [2] VerifyApps: Install-time verification complete: id=85, package_name=com.luzlinis.tv
+12-25 06:06:35.407   464   528 I ActivityManager: Force stopping com.luzlinis.tv appid=10165 user=-1: installPackageLI
+12-25 06:06:35.410   464   528 I ActivityManager: Killing 31282:com.luzlinis.tv/u0a165 (adj 0): stop com.luzlinis.tv due to installPackageLI
+12-25 06:06:35.411   464   551 I PackageManager: Update package com.luzlinis.tv code path from /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw== to /data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==; Retain data and using new
+12-25 06:06:35.417   464   768 I WindowManager: WIN DEATH: Window{27ae924 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}
+12-25 06:06:35.418   464   768 W InputManager-JNI: Input channel object '27ae924 com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:06:35.419   464   866 I ImeTracker: com.luzlinis.tv:e3ef3156: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-25 06:06:35.419   464   866 I ImeTracker: com.luzlinis.tv:e3ef3156: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:06:35.426   464  1157 I WindowManager: WIN DEATH: Window{bfafb1d u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}
+12-25 06:06:35.426   464  1157 W InputManager-JNI: Input channel object 'bfafb1d com.luzlinis.tv/com.luzlinis.tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:06:35.428   464   528 W ActivityTaskManager: Force removing ActivityRecord{c84c0a1 u0 com.luzlinis.tv/.MainActivity t74 f}}: app died, no saved state
+12-25 06:06:35.429   791   823 V WindowManagerShell: Transition requested: android.os.BinderProxy@5ea12dc TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=74 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=0 lastActiveTime=3270219 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8913fe5} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:06:35.465   464  1132 V ActivityManager: Got obituary of 31282:com.luzlinis.tv
+12-25 06:06:35.471 31692 31693 W ziparchive: Unable to open '/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.dm': No such file or directory
+12-25 06:06:35.471 31692 31693 W ziparchive: Unable to open '/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.dm': No such file or directory
+12-25 06:06:35.478 31692 31693 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=6:7:8:9 -- /apex/com.android.art/bin/dex2oat32 --zip-fd=6 --zip-location=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk --oat-fd=7 --oat-location=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q== --instruction-set=x86 --instruction-set-features=default --instruction-set-variant=x86 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.3.41,app-version-code:41,art-version:340090000
+12-25 06:06:35.478 31692 31693 I artd    : Opened FDs: 6:/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk 7:/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.odex.XCKiaJ.tmp 8:/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.vdex.VYtP6I.tmp 9:/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.odex.swap.0Fbiug.tmp 
+12-25 06:06:35.525 31884 31884 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=6 --zip-location=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk --oat-fd=7 --oat-location=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.odex --output-vdex-fd=8 --swap-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q== --instruction-set=x86 --instruction-set-features=default --instruction-set-variant=x86 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:0.3.41,app-version-code:41,art-version:340090000
+12-25 06:06:35.525 31884 31884 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --output-vdex-fd=8 --class-loader-context=PCL[] --classpath-dir=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:0.3.41,app-version-code:41,art-version:340090000
+12-25 06:06:35.604   464   518 V WindowManager: Sent Transition #142 createdAt=12-25 06:06:35.428 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=74 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=0 lastActiveTime=3270219 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{57961b6 Task{4bd42c6 #74 type=standard A=10165:com.luzlinis.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:06:35.604   464   518 V WindowManager:     info={id=142 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{57961b6 Task{4bd42c6 #74 type=standard A=10165:com.luzlinis.tv}}} m=CLOSE f=NONE leash=Surface(name=Task=74)/@0xc8b7fdb sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{e47d9ba Task{f7d5daa #1 type=home}}} m=TO_FRONT f=NONE leash=Surface(name=Task=1)/@0xac3603a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 06:06:36.192   464   551 I ArtService: Dexopt result: [packageName = com.luzlinis.tv] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk, primaryAbi=true, abi=x86, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=715, dex2oatCpuTimeMillis=370, sizeBytes=2631256, sizeBeforeBytes=0}
+12-25 06:06:36.197   464   551 I ActivityManager: Force stopping com.luzlinis.tv appid=10165 user=0: pkg removed
+12-25 06:06:36.305   464   760 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10165, mPackageName='com.luzlinis.tv, mAppProcessToken='null'}
+12-25 06:06:36.309   464   760 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10165, mPackageName='com.luzlinis.tv, mAppProcessToken='null'}
+12-25 06:06:36.323   464   596 W PackageConfigPersister: App-specific configuration not found for packageName: com.luzlinis.tv and userId: 0
+12-25 06:06:36.338   464   529 I ActivityManager: Start proc 31903:com.luzlinis.tv/u0a165 for broadcast {com.luzlinis.tv/com.luzlinis.tv.ResultadoInstalacion}
+12-25 06:06:36.348   464   464 W AlarmManager: Package com.luzlinis.tv, uid 10165 lost permission to set exact alarms!
+12-25 06:06:36.430 31903 31903 I com.luzlinis.tv: Using CollectorTypeCC GC.
+12-25 06:06:36.434 31903 31903 W com.luzlinis.tv: Unexpected CPU variant for x86: x86.
+12-25 06:06:36.434 31903 31903 W com.luzlinis.tv: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 06:06:36.445 31903 31903 E com.luzlinis.tv: Not starting debugger since process cannot load the jdwp agent.
+12-25 06:06:36.463 31903 31903 I com.luzlinis.tv: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk (canonical path /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk) in OatFile /data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.odex
+12-25 06:06:36.464 31903 31903 D nativeloader: Configuring clns-6 for other apk /data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/lib/x86:/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk!/lib/x86, permitted_path=/data:/mnt/expand:/data/user/0/com.luzlinis.tv
+12-25 06:06:36.495 31903 31903 V GraphicsEnvironment: ANGLE GameManagerService for com.luzlinis.tv: false
+12-25 06:06:36.495 31903 31903 V GraphicsEnvironment: com.luzlinis.tv is not listed in per-application setting
+12-25 06:06:36.504 31903 31903 I LuzActualizar: Android responde: estado=0 sesion=914068485 detalle=INSTALL_SUCCEEDED: Session installed
+12-25 06:06:36.833 31723 31723 I Finsky  : [2] AIM: AppInfoCacheUpdater -> invalidating apps: [com.luzlinis.tv]
+12-25 06:06:36.967 31813 31839 I Finsky:background: [55] IQ:PSL: skipping onPackageRemoved(replacing=true) for untracked package=com.luzlinis.tv
+12-25 06:06:36.971 31723 31751 I Finsky  : [57] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [com.luzlinis.tv]
+12-25 06:06:36.987  9689 31992 W SQLiteLog: (28) double-quoted string literal: "com.luzlinis.tv"
+12-25 06:06:37.188 31723 31723 I Finsky  : [2] AIM: AppInfoCacheUpdater -> invalidating apps: [com.luzlinis.tv]
+12-25 06:06:37.206 31723 31756 I Finsky  : [62] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [com.luzlinis.tv]
+12-25 06:06:37.218 31723 31723 I Finsky  : [2] VerifyApps: app installation complete for com.luzlinis.tv
+12-25 06:06:37.237 31723 32017 I Finsky  : [103] Asset module broadcast after update successful for package com.luzlinis.tv.
+12-25 06:06:37.343 31723 31753 I Finsky  : [59] VerifyApps: running post install verification task for package: com.luzlinis.tv, install ID: db5084dc-7596-42be-93e1-a4c4d6b88223
+12-25 06:06:37.344 31723 31753 I Finsky  : [59] Calculating dex embeddings for package com.luzlinis.tv. File: [1z5XTx-o3L7r9LGqPgdDmV5z7TMoa33Dgb3dIqexDPE]
+12-25 06:06:38.719 32034 32034 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:38.728 32034 32034 I AndroidRuntime: Using default boot image
+12-25 06:06:38.728 32034 32034 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:38.893 32034 32034 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:40.520 32034 32034 D AndroidRuntime: Shutting down VM
+12-25 06:06:41.415   464  2465 I ActivityManager: Force stopping com.luzlinis.tv appid=10165 user=0: from pid 32057
+12-25 06:06:41.415   464  2465 I ActivityManager: Killing 31903:com.luzlinis.tv/u0a165 (adj 905): stop com.luzlinis.tv due to from pid 32057
+12-25 06:06:41.420   464  2465 V ActivityManager: Got obituary of 31903:com.luzlinis.tv
+12-25 06:06:41.566   464  2465 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-25 06:06:41.567   791   823 V WindowManagerShell: Transition requested: android.os.BinderProxy@d3d25e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=77 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} topActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=1 lastActiveTime=3278070 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6fd663f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2c5eb0c com.luzlinis.tv.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:06:41.577   464   529 I ActivityManager: Start proc 32085:com.luzlinis.tv/u0a165 for next-top-activity {com.luzlinis.tv/com.luzlinis.tv.MainActivity}
+12-25 06:06:41.616 32085 32085 I com.luzlinis.tv: Using CollectorTypeCC GC.
+12-25 06:06:41.668 32085 32085 W com.luzlinis.tv: Unexpected CPU variant for x86: x86.
+12-25 06:06:41.668 32085 32085 W com.luzlinis.tv: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 06:06:41.675 32085 32085 E com.luzlinis.tv: Not starting debugger since process cannot load the jdwp agent.
+12-25 06:06:41.703 32085 32085 I com.luzlinis.tv: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk (canonical path /data/app/~~5IBuwIzPUNWy6CSjjm92rA==/com.luzlinis.tv-lfpQKJUFbvin7JHdodJCUw==/base.apk) in OatFile /data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/oat/x86/base.odex
+12-25 06:06:41.707 32085 32085 D nativeloader: Configuring clns-6 for other apk /data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/lib/x86:/data/app/~~Yv5G_z8ire9KiSLks26EOg==/com.luzlinis.tv-I2q-KHgvsxSvTAQM_lwW4Q==/base.apk!/lib/x86, permitted_path=/data:/mnt/expand:/data/user/0/com.luzlinis.tv
+12-25 06:06:41.731 32085 32085 V GraphicsEnvironment: ANGLE GameManagerService for com.luzlinis.tv: false
+12-25 06:06:41.731 32085 32085 V GraphicsEnvironment: com.luzlinis.tv is not listed in per-application setting
+12-25 06:06:41.808 32085 32085 I LuzHdmi : tv=0 hdmi=0 
+12-25 06:06:41.808 32085 32085 I LuzHdmi : tipos=
+12-25 06:06:42.031   464   866 D CoreBackPreview: Window{9362823 u0 com.luzlinis.tv/com.luzlinis.tv.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6840b95, mPriority=0, mIsAnimationCallback=false}
+12-25 06:06:42.440   464   518 I ActivityTaskManager: Displayed com.luzlinis.tv/.MainActivity for user 0: +874ms
+12-25 06:06:42.440   464   518 V WindowManager: Sent Transition #143 createdAt=12-25 06:06:41.562 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=77 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.luzlinis.tv/.MainActivity } baseActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} topActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} origActivity=null realActivity=ComponentInfo{com.luzlinis.tv/com.luzlinis.tv.MainActivity} numActivities=1 lastActiveTime=3278070 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{266cc11 Task{1639aec #77 type=standard A=10165:com.luzlinis.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e184176 com.luzlinis.tv.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 06:06:42.440   464   518 V WindowManager:     info={id=143 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{266cc11 Task{1639aec #77 type=standard A=10165:com.luzlinis.tv}}} m=OPEN f=NONE leash=Surface(name=Task=77)/@0xbfe84aa sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{e47d9ba Task{f7d5daa #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xac3603a sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 06:06:42.814   464   767 I ImeTracker: com.luzlinis.tv:c4b6a2d3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 06:06:42.814   464   767 I ImeTracker: com.luzlinis.tv:c4b6a2d3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 06:06:42.946  1045  1045 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.luzlinis.tv fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 06:06:42.954 32085 32085 I LuzMando: foco-inicial intento=1
+12-25 06:06:47.736 32085 32121 D ProfileInstaller: Installing profile for com.luzlinis.tv
+12-25 06:06:48.052   464   767 W ProcessStats: Tracking association SourceState{c83e054 com.luzlinis.tv/10165 BTop #23194} whose proc state 2 is better than process ProcessState{5d6a707 com.google.android.gms.persistent/10085 pkg=com.google.android.gms} proc state 3 (293 skipped)

@@ -1,0 +1,27 @@
+NODOS 75
+TEXTOS LUZLINIS | v0.3.33 | 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 5:13 AM | Fri, Dec 25 | 🎙️ | Gemini | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | OK ▸ | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | RTVE · Noticias | EN VIVO | ⚽ | Teledeporte | RTVE · Deportes | EN VIVO | 🧸 | Clan | RTVE · Infantil | ENTRADAS HDMI | Esta TV no dice qué entradas HDMI tiene. | APLICACIONES | Play Games | Play Store | Settings | YouTube | YouTube Music | ＋ | Añadir apps | Live TV | Live TV
+PULSABLES 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Play Games | Play Store | Settings |
+CLICABLE '🌙 2° Madrid' [533,45][729,141]
+CLICABLE 'Fondo: Atardecer' [745,45][990,141]
+CLICABLE 'Mis apps' [1006,45][1156,141]
+CLICABLE 'Ajustes' [1172,45][1303,141]
+CLICABLE 'Activar' [1319,45][1446,141]
+CLICABLE 'Actualizar' [1462,45][1624,141]
+CLICABLE '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸' [104,183][1816,299]
+CLICABLE '📺 / La 1 / RTVE / EN VIVO' [116,417][457,609]
+CLICABLE '📺 / La 2 / RTVE / EN VIVO' [481,417][822,609]
+CLICABLE '📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO' [846,417][1187,609]
+CLICABLE '⚽ / Teledeporte / RTVE · Deportes / EN VIVO' [1211,417][1552,609]
+CLICABLE '🧸 / Clan / RTVE · Infantil' [1576,417][1864,609]
+CLICABLE 'Play Games' [353,870][574,994]
+CLICABLE 'Play Store' [602,870][823,994]
+CLICABLE 'Settings' [851,870][1072,994]
+CLICABLE 'YouTube' [1100,870][1320,994]
+CLICABLE 'YouTube Music' [1348,870][1568,994]
+CLICABLE '＋ / Añadir apps' [1596,870][1816,994]
+CLICABLE '' [104,1022][325,1080]
+CLICABLE '' [353,1022][574,1080]
+CLICABLE '' [602,1022][823,1080]
+CLICABLE 'Live TV' [94,864][335,1000]
+FOCO 'Live TV' android.view.View [94,864][335,1000]
+FOCOTXT Live TV

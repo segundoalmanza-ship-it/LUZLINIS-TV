@@ -1,0 +1,7 @@
+NODOS 19
+TEXTOS Gemini · asistente de voz | Esta TV no me deja abrir el asistente desde aquí. Pulsa el botón del micrófono de tu mando y habla: es la forma que tu TV reserva para llamar a Gemini o al Asistente de Google. | Lo que probé: | · asistente (sin pantalla): no existe en esta TV | · asistente de la app Google (sin pantalla): no existe en esta TV | · asistente de voz (sin pantalla): no existe en esta TV | · búsqueda larga (sin pantalla): no existe en esta TV | · búsqueda por voz (sin pantalla): no existe en esta TV | · órdenes de voz (sin pantalla): no existe en esta TV | Probar otra vez | Cerrar
+PULSABLES Probar otra vez | Cerrar
+CLICABLE 'Probar otra vez' [235,704][549,806]
+CLICABLE 'Cerrar' [564,707][732,803]
+FOCO 'Probar otra vez' android.view.View [235,704][549,806]
+FOCOTXT Probar otra vez

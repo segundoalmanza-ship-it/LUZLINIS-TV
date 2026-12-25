@@ -1,0 +1,8 @@
+NODOS 23
+TEXTOS Si el interruptor se apaga solo | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Android bloquea a veces los interruptores de Accesibilidad de apps instaladas a mano («ajustes restringidos»). Si el del ayudante se apaga solo, se quita una sola vez: | 1 | Pulsa «1 · Accesibilidad», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». Saldrá un aviso: acéptalo. | 2 | Si se apaga, pulsa «2 · Ajustes del ayudante» y, si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo. | 3 | Vuelve a pulsar «1 · Accesibilidad» y OK en «Habilitar»: ahora se queda encendido. | 1 · Accesibilidad | 2 · Ajustes del ayudante | Volver | Muchas TV no traen «Permitir ajustes restringidos». Entonces hay que darlo una sola vez por ADB (desde un ordenador o con una app de ADB): adb shell appops set com.luzlinis.tv.inicio ACCESS_RESTRICTED_SETTINGS allow
+PULSABLES 1 · Accesibilidad | 2 · Ajustes del ayudante | Volver
+CLICABLE '1 · Accesibilidad' [235,723][567,825]
+CLICABLE '2 · Ajustes del ayudante' [582,726][1003,822]
+CLICABLE 'Volver' [1027,727][1163,823]
+FOCO '1 · Accesibilidad' android.view.View [235,723][567,825]
+FOCOTXT 1 · Accesibilidad

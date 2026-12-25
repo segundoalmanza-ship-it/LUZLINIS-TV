@@ -1,0 +1,509 @@
+== Dispositivo ==
+Android 14 (API 34), AOSP TV on x86, Physical size: 1920x1080, Physical density: 320
+internet del emulador: 1 packets transmitted, 0 received, 100% packet loss, time 0ms
+== Instalación ==
+Performing Streamed Install
+Success
+OK    APK instalado
+== Se ofrece como pantalla de inicio y como app de TV ==
+OK    figura entre las pantallas de inicio
+OK    figura entre las apps de TV
+== Arranque en frío ==
+Status: ok
+LaunchState: COLD
+TotalTime: 2956
+WaitTime: 3130
+OK    la actividad arranca
+primer plano: topResumedActivity=ActivityRecord{2022a66 u0 com.luzlinis.tv/.MainActivity t6}
+OK    LUZLINIS está en primer plano
+NODOS 75
+PULSABLES 🌙 2° Madrid | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Play Games | Pla
+FOCO 'Live TV' android.view.View [94,864][335,1000]
+OK    se ve el título LUZLINIS
+OK    se ve el botón Ajustes
+OK    fondo por defecto: Atardecer
+OK    se ve el botón Mis apps
+OK    se ve el botón Activar
+OK    se ve la franja de Gemini
+OK    se ve la fila «Canales en directo»
+OK    se ve la fila «Aplicaciones»
+OK    se ven 4 canales en directo
+OK    hay 22 elementos pulsables
+OK    foco inicial en la primera app
+== El tiempo ==
+OK    la barra de arriba muestra la temperatura
+panel del tiempo: TEXTOS El tiempo | 🌙 | 2° | Despejado  ·  Madrid | Sensación 0° | Humedad 83% | Viento 2 km/h | Hoy | ☀️ | 14° / 1° | Mañana | 🌤️ | 15° / 0° | Dom | ☁️ | 14° / 1° | Lun | ☁️ | 12° / 4° | Mar | ☁️ | 10° / 1° | Cambiar ciudad | Actualizar | Cerrar | Datos del tiempo: Open-Meteo.com (licencia 
+OK    el panel del tiempo cita a Open-Meteo
+OK    el panel del tiempo tiene «Cambiar ciudad»
+OK    el panel enseña el tiempo de ahora y la previsión
+OK    el foco empieza en «Cambiar ciudad»
+OK    se abre la lista de ciudades
+ciudad elegida con el mando: Barcelona
+OK    cambiar de ciudad actualiza la barra de arriba (Barcelona)
+== Pantalla de inicio con muchas aplicaciones (40 apps de relleno) ==
+apps de relleno instaladas: 40 de 40 · en la TV: 40
+OK    se instalaron 40 apps de relleno
+NODOS 78
+PULSABLES 🌙 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸ | 📺 / La 1 / RTVE / EN VIVO | 📺 / La 2 / RTVE / EN VIVO | 📰 / Canal 24 Horas / RTVE · Noticias / EN VIVO | ⚽ / Teledeporte / RTVE · Deportes / EN VIVO | 🧸 / Clan / RTVE · Infantil | Play Games |
+FOCO 'Live TV' android.view.View [94,864][335,1000]
+textos de la pantalla: TEXTOS LUZLINIS | v0.3.33 | 🌙 15° Barcelona | Fondo: Atardecer | Mis apps | Ajustes | Activar | Actualizar | 5:14 AM | Fri, Dec 25 | 🎙️ | Gemini | Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando | OK ▸ | CANALES EN DIRECTO | 📺 | La 1 | RTVE | EN VIVO | 📺 | La 2 | RTVE | EN VIVO | 📰 | Canal 24 Horas | 
+OK    con muchas apps se ve el título LUZLINIS
+OK    la barra de arriba enseña la versión instalada (v0.3.33)
+botón «Actualizar» de la barra: izquierda 1462, arriba 45, derecha 1624, abajo 141 (pantalla 1920x1080)
+OK    el botón «Actualizar» está arriba del todo, a la vista aunque haya muchas apps
+OK    el botón «Actualizar» cabe entero en la pantalla
+OK    con muchas apps se ve «Fondo:»
+OK    con muchas apps se ve «Mis apps»
+OK    con muchas apps se ve «Ajustes»
+OK    ningún texto de la barra de arriba se corta
+INFO  con 40 apps de relleno la tarjeta «Actualizar» de abajo NO se ve en la primera pantalla (así estaba en tu TV): por eso ahora hay también un botón arriba
+OK    con el mando se llega al botón «Actualizar» de la barra de arriba
+OK    OK en «Actualizar» abre el panel «Actualizar LUZLINIS»
+OK    Atrás cierra el panel y el foco vuelve al botón «Actualizar»
+tras 10 pulsaciones de ABAJO el foco acabó en: FOCO '🔄 / Actualizar' android.view.View [94,882][335,1018]
+OK    bajando por la cuadrícula con muchas apps el foco no se pierde nunca
+OK    ABAJO recorre toda la cuadrícula (10 pulsaciones) hasta las tarjetas del final
+OK    al final de la cuadrícula se llega a la tarjeta «Actualizar»
+OK    la tarjeta «Actualizar» de abajo también abre el panel
+OK    ARRIBA vuelve a la barra de arriba desde el final (10 pulsaciones)
+apps de relleno que quedan en la TV: 0
+AVISO el launcher no quedó delante (intento 1): topResumedActivity=ActivityRecord{863904b u0 com.google.android.tvlauncher/.dialog.ShowDialogsActivity t5}
+== Mando: botón Fondo (abre el panel de fondos), tarjetas, bajar, Atrás ==
+OK    ARRIBA lleva el foco a la barra superior (botón «Fondo»)
+NODOS 34
+PULSABLES Neón | Océano | Noche | Negro | Atardecer / ✓ | Fotos de Suiza › | Montañas al atardecer | Lago al amanecer | Bosque con niebla | Aurora boreal | Playa al atardecer | Dunas con luna | 📷 Fotos de la TV o USB | 📁 Buscar en archivos | Oscurecer: Normal | Cerrar
+FOCO 'Atardecer / ✓' android.view.View [1083,201][1232,303]
+OK    pulsar «Fondo» abre el panel con colores, paisajes y tu foto
+OK    el panel empieza en el fondo que está puesto (Atardecer)
+OK    DERECHA lleva al siguiente color (Neón) y OK lo aplica
+OK    el panel sigue abierto para ver cómo queda
+OK    elegir un color en el panel cambia el fondo a Neón
+tras ABAJO: FOCO '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del micrófono de tu mando / OK ▸' android.view.View [87,182][1833,300]
+OK    ABAJO devuelve el foco a las filas de abajo
+tras mover de lado: FOCO '⚽ / Teledeporte / RTVE · Deportes / EN VIVO' android.view.View [604,409][973,617]
+OK    DERECHA/IZQUIERDA mueven el foco entre tarjetas
+tras bajar a la última fila: FOCO '🔄 / Actualizar' android.view.View [592,882][833,1018]
+OK    se puede bajar por la cuadrícula
+OK    la tarjeta enfocada se ve entera (borde inferior 1018 de 1080)
+OK    Atrás no cierra el launcher
+== Se recuerda el fondo al reiniciar ==
+OK    el fondo elegido se conserva
+== Fondo: los 6 paisajes ==
+OK    ABAJO desde los colores llega al primer paisaje
+OK    «Montañas al atardecer» queda de fondo
+OK    «Lago al amanecer» queda de fondo
+OK    «Bosque con niebla» queda de fondo
+OK    «Aurora boreal» queda de fondo
+OK    «Playa al atardecer» queda de fondo
+OK    «Dunas con luna» queda de fondo
+== Fondo: se recuerda el paisaje y se puede oscurecer ==
+OK    el paisaje elegido se conserva al reiniciar
+OK    el oscurecido empieza en «Normal»
+OK    OK sobre «Oscurecer» pasa a «Fuerte»
+OK    otro OK pasa a «Suave»
+OK    el nivel de oscurecido se conserva al reiniciar
+== Fondo: tu propia foto (galería de la TV) ==
+fotos en la TV: luz-prueba-1.jpg luz-prueba-2.jpg luz-prueba-3.jpg 
+fotos que ve la galería de Android: 3
+OK    el mando llega al botón «Fotos de la TV o USB»
+tras pulsar «Fotos de la TV o USB» sin permiso: topResumedActivity=ActivityRecord{c02030e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t15}
+OK    sin permiso, la TV pregunta si se dejan ver las fotos
+OK    si se rechaza el permiso, el launcher sigue delante
+OK    tras rechazar el permiso, el panel «Fondo» sigue abierto
+OK    con permiso, «Fotos de la TV o USB» abre la galería
+fotos en la galería de la app: 4 elementos pulsables
+OK    al elegir una foto se vuelve al panel «Fondo» con «Tu foto» y «Quitar foto»
+registro de la foto: foto guardada 1920x1280 giro=0 muestreo=1;
+OK    la foto se guardó en la TV (reducida al tamaño de la pantalla)
+OK    la foto queda de fondo («Fondo: Mi foto»)
+OK    se puede cambiar por otra foto
+OK    la foto de fondo se conserva al reiniciar
+OK    «Quitar foto» borra la foto guardada
+OK    al quitar la foto vuelve el fondo Atardecer
+tras pulsar «Buscar en archivos»: topResumedActivity=ActivityRecord{323c840 u0 com.luzlinis.tv/.MainActivity t18}
+INFO  «Buscar en archivos» no abrió ningún explorador (esta TV de prueba puede no tenerlo)
+== Fondo: fotos reales de Suiza (Wikimedia Commons) ==
+OK    el panel «Fondo» ofrece el botón «Fotos de Suiza»
+OK    el mando llega al botón «Fotos de Suiza»
+panel de Suiza: TEXTOS Fotos de Suiza | Cervino y lago Grindjisee (Zermatt) | Foto: Roy Egloff · CC BY-SA 4.0 · Wikimedia Commons | Lucerna: puente de la Capilla | Castillo de Chillon y Dents du Midi | Lago d'Arpitetta (Valais) | Cervino en invierno | Posada Äscher (Appenzell) | Cervino y lago Grindjisee (Zermatt) | Oscurecer: Normal | Volver
+OK    se abre el panel «Fotos de Suiza» con el crédito de la foto, «Oscurecer» y «Volver»
+OK    la primera foto enseña su crédito: autor, licencia y de dónde viene
+elementos pulsables a la vista en el panel: 8
+OK    el foco empieza en la primera foto
+OK    ABAJO recorre las filas de la cuadrícula hasta la penúltima foto (7 pulsaciones)
+OK    DERECHA llega a la última foto («Sils Maria») y enseña su crédito
+OK    al pulsar OK, la foto se carga para el fondo: foto cargada: sils 1920x1080
+OK    la foto elegida lleva la marca ✓ y el panel sigue abierto
+OK    ninguna foto ni miniatura dio error de lectura
+memoria con una foto de Suiza de fondo:  Java Heap: 7776 22724; Native Heap: 46696 47584; Graphics: 0 0; TOTAL PSS: 71485 TOTAL RSS: 166344 TOTAL SWAP PSS: 433;
+OK    «Oscurecer» funciona también dentro de «Fotos de Suiza»
+OK    «Volver» lleva al panel «Fondo»
+OK    con una foto de Suiza de fondo, el foco del panel «Fondo» empieza en «Fotos de Suiza»
+OK    la foto de Suiza queda de fondo («Fondo: Suiza»)
+OK    la foto de Suiza se conserva al reiniciar
+OK    al reabrir «Fotos de Suiza», el foco está en la foto puesta de fondo
+OK    elegir un color después de una foto de Suiza vuelve a poner el color
+== Abrir una app desde una tarjeta ==
+foco antes de pulsar: FOCO 'Live TV' android.view.View [94,864][335,1000]
+tras pulsar la primera tarjeta: topResumedActivity=ActivityRecord{8d9f612 u0 com.android.tv/.onboarding.OnboardingActivity t23}
+OK    la tarjeta abre su app
+== Canales en directo ==
+OK    el mando llega al canal «DW Español»
+OK    OK abre el reproductor
+OK    «DW Español» se reproduce
+OK    DERECHA cambia al canal siguiente (france24-es)
+OK    el canal siguiente también se reproduce
+OK    IZQUIERDA vuelve al canal anterior
+OK    la tecla «Siguiente» del mando cambia de canal
+OK    la tecla «Anterior» del mando vuelve al canal anterior
+OK    la tecla Menú no saca del reproductor
+OK    Atrás en el reproductor vuelve al launcher
+== Canal que solo se ve desde España (La 1) ==
+OK    «La 1» no se ve desde aquí y la pantalla lo explica: TEXTOS No se pudo reproducir La 1 | Este canal solo se puede ver desde España. | OK: reintentar   ·   ◀ ▶: otro canal   ·   Atrás: salir | 📺 | La 1 | RTVE   ·   ◀ ▶ cambiar de canal   ·   Atrás: salir | EN VIVO | 1 / 16
+OK    se vuelve al launcher tras un canal con fallo
+== Gemini ==
+OK    el mando llega a la franja de Gemini
+el emulador resuelve: asistente=com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline | búsqueda por voz=com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline
+registro de Gemini: intento: asistente → katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline: se abrió;se abrió: asistente (mando=-1);
+OK    el botón de Gemini probó 1 forma(s) de abrir el asistente y anotó cada resultado
+OK    el botón de Gemini consiguió abrir un asistente en este emulador: se abrió: asistente (mando=-1)
+pantalla delante: topResumedActivity=ActivityRecord{3b086f u0 com.luzlinis.tv/.MainActivity t26}
+OK    el launcher sigue vivo tras pulsar Gemini
+== Gemini sin ningún asistente (el aviso en pantalla) ==
+   android.intent.action.ASSIST → nadie
+   android.intent.action.VOICE_ASSIST → nadie
+   android.intent.action.SEARCH_LONG_PRESS → nadie
+   android.speech.action.WEB_SEARCH → nadie
+   android.intent.action.VOICE_COMMAND → nadie
+OK    la app de Google de la TV queda desactivada: ningún asistente podrá abrirse
+registro de Gemini sin asistente: intento: asistente → sin pantalla: no existe en esta TV;intento: asistente de la app Google → sin pantalla: no existe en esta TV;intento: asistente de voz → sin pantalla: no existe en esta TV;intento: búsqueda larga → sin pantalla: no existe en esta TV;intento: búsqueda por voz → sin pantalla: no existe en esta TV;intento: órdenes de voz → sin pantalla: no existe en esta TV;ningún asistente respondió;
+OK    sin asistente el botón de Gemini probó 6 forma(s) y acabó diciendo que ningún asistente respondió
+lo que se ve en pantalla: TEXTOS Gemini · asistente de voz | Esta TV no me deja abrir el asistente desde aquí. Pulsa el botón del micrófono de tu mando y habla: es la forma que tu TV reserva para llamar a Gemini o al Asistente de Google. | Lo que probé: | · asistente (sin pantalla): no existe en esta TV | · asistente de la app Google (sin pantalla): no existe en esta TV | · asistente de voz (sin pantalla): no existe en esta TV | · búsqueda larga (sin pantalla): no existe en esta TV | · búsqueda por voz (sin pantalla): no existe en esta TV | · órdenes de voz (sin pantalla): no existe en esta TV | Probar otra vez | Cerrar
+OK    como nada se abrió, sale un aviso en pantalla que manda al botón del micrófono del mando
+OK    el aviso cuenta qué se probó
+OK    el aviso lista un intento por línea (6 líneas)
+OK    el aviso dice qué pasó con cada intento
+OK    el aviso ofrece «Probar otra vez» y «Cerrar»
+OK    el foco empieza en «Probar otra vez»
+OK    «Probar otra vez» vuelve a probar y el aviso sale otra vez
+OK    «Cerrar» quita el aviso
+OK    al cerrar el aviso el foco vuelve a algo del launcher: FOCO '🎙️ / Gemini / Pulsa OK para abrir el asistente de tu TV, o usa el botón del mi
+OK    Atrás cierra el aviso de Gemini
+OK    tras cerrar el aviso con Atrás se sigue en el launcher
+OK    el launcher sigue vivo tras pulsar Gemini sin asistente
+OK    la app de Google de la TV vuelve a estar activa
+== Entradas HDMI ==
+INFO  sistema de TV del emulador: 2 líneas con «hdmi»; inputMap: inputId -> TvInputState|TvInputHardwareManager Info:|mHardwareList:|mHdmiDeviceList:|mHardwareInputIdMap: deviceId -> inputId|mHdmiInputIdMap: id -> inputId|
+lo que lee el launcher: tv=0 hdmi=0 
+tipos de entrada que da el emulador (1007 = HDMI, 1 = sintonizador, p = directa): tipos=
+OK    la pantalla principal tiene el apartado «Entradas HDMI»
+OK    sin puertos HDMI en esta TV, el apartado lo dice en vez de quedar vacío
+OK    el foco inicial sigue estando en un sitio (FOCO 'Live TV' android.view.View [94,864][335,1000])
+OK    se ven las 4 tarjetas de puerto, con su estado y el aparato enchufado
+tarjetas HDMI pulsables: 4
+foco al empezar: FOCO 'Live TV' android.view.View [94,915][335,1051]
+OK    ARRIBA lleva el foco a las entradas HDMI (1 pulsaciones): FOCO 'HDMI 1 / Consola' android.view.View [104,523][458,630]
+OK    IZQUIERDA llega al primer puerto («HDMI 1»)
+OK    DERECHA pasa de «HDMI 1» a «HDMI 2»
+OK    en el último puerto («HDMI 4») el foco se queda, no se pierde
+OK    ARRIBA desde las entradas HDMI vuelve a los canales
+OK    ABAJO desde los canales vuelve a las entradas HDMI
+OK    ABAJO desde las entradas HDMI llega a las apps: FOCO 'Play Store' android.view.View [592,730][833,866]
+tras pulsar un puerto HDMI: topResumedActivity=ActivityRecord{59450a2 u0 com.luzlinis.tv/.MainActivity t30}
+   12-25 05:32:57.013 I/LuzHdmi (14520): abierta prueba/HW2 «HDMI 2»
+OK    OK sobre un puerto lo intenta abrir y deja constancia en el registro
+OK    el launcher sigue delante tras pulsar un puerto (la TV de prueba no sabe abrirlo y se avisa)
+OK    al reiniciar sin puertos de prueba se vuelve a leer lo que dice la TV
+== Mis apps, favoritas y menú de cada app ==
+panel Mis apps: TEXTOS Mis apps | DESCARGAR APPS NUEVAS | Abrir la tienda de apps | Instalar con Downloader | Buscar: | YouTube | Netflix | Prime Video | Disney+ | Spotify | VLC | TUS APPS · PULSA OK SOBRE UNA PARA CAMBIARLA | Live TV | Play Games | Play Store | Settings | YouTube
+OK    «Mis apps» tiene la parte de descargar apps
+OK    «Mis apps» ofrece la tienda y Downloader
+OK    «Mis apps» lista tus apps
+OK    el foco empieza en el primer botón del panel
+INFO  tras «Abrir la tienda de apps»: topResumedActivity=ActivityRecord{4a30c3c u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity t35}
+primera app de la lista: Live TV (ancho 1444px, mínimo 1000px)
+menú de la app: TEXTOS Live TV | Añadir a favoritas | Ocultar del inicio | Información de la app | Cerrar
+OK    el menú de la app ofrece favorita, ocultar e información
+OK    «Añadir a favoritas» marca la app en la lista
+OK    aparece la fila «Favoritas» en el inicio
+INFO  foco tras cerrar «Mis apps»: FOCO 'Mis apps' android.view.View [1002,42][1161,144]
+OK    las favoritas se conservan al reiniciar
+OK    la tecla Menú abre el menú de la app (con «Quitar de favoritas» y «Mover»)
+OK    «Quitar de favoritas» deja el inicio como estaba
+== Pulsación larga de OK sobre una app ==
+OK    mantener OK abre el menú de la app
+OK    al soltar OK no se abrió la app y Atrás cierra el menú
+== El ayudante «Mantener inicio» viene dentro del APK ==
+OK    el APK de LUZLINIS lleva dentro el ayudante («assets/LUZLINIS-Inicio.apk», 15799 bytes)
+el ayudante por dentro: package: name='com.luzlinis.tv.inicio' versionCode='1' versionName='1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+OK    el ayudante es el paquete com.luzlinis.tv.inicio
+OK    el ayudante es la versión 1, la que espera LUZLINIS
+firma de LUZLINIS: V2 Signer: certificate SHA-256 digest: 7ef87073d202441453f04d1eee28ad5e5f1af37645effad16f8e930ed5ac12ad · firma del ayudante: V2 Signer: certificate SHA-256 digest: 7ef87073d202441453f04d1eee28ad5e5f1af37645effad16f8e930ed5ac12ad
+OK    LUZLINIS y el ayudante llevan la misma firma (solo LUZLINIS puede pedirle la pausa)
+OK    el ayudante declara el servicio de Accesibilidad
+== Apartado «Activar» ==
+permiso «instalar apps desconocidas» de LUZLINIS al empezar: No operations.
+panel Activar: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | No · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de fábrica, Android necesita tu permiso (una sola vez) para que LUZLINIS instale el ayudante: pulsa «1 · Dar permiso para instalar». | 1 · Dar permiso para instalar | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+OK    se abre el apartado «Activar»
+OK    ofrece «Elegir LUZLINIS como inicio»
+OK    sin instalar nada, dice que el ayudante ni está instalado ni encendido
+OK    sin el permiso de Android «Instalar apps desconocidas», el primer paso es «1 · Dar permiso para instalar»
+OK    ofrece abrir el inicio original
+OK    ofrece la ayuda «Se apaga solo: ver pasos»
+OK    sin haber probado nada, el apartado no avisa de ningún bloqueo
+OK    el foco empieza en el primer paso
+tras «Elegir LUZLINIS como inicio»: topResumedActivity=ActivityRecord{4e2175f u0 com.google.android.permissioncontroller/com.android.permissioncontroller.role.ui.RequestRoleActivity t39}
+INFO  en la TV real Android enseña su propio aviso para elegir el inicio
+== Instalar desde un archivo, como con Downloader: ¿Android marca la app como restringida? ==
+abrir el archivo con el instalador de Android: Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW dat=file:///... typ=application/vnd.android.package-archive flg=0x10000000 } 
+ventana del instalador: topResumedActivity=ActivityRecord{c70e2b7 u0 com.luzlinis.tv/.MainActivity t39}
+INFO  no se pudo instalar el ayudante desde un archivo con el instalador de Android (pulsaciones en el instalador: 0): topResumedActivity=ActivityRecord{c70e2b7 u0 com.luzlinis.tv/.MainActivity t39} · TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | No · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Prueba primero «Elegir LUZLINIS como inicio». Si tu TV sigue abriendo su inicio de f
+== Instalar el ayudante desde el apartado «Activar» ==
+OK    el foco empieza en «1 · Dar permiso para instalar»
+INFO  este emulador tiene la pantalla de Ajustes para ese permiso
+tras «1 · Dar permiso para instalar»: topResumedActivity=ActivityRecord{171ba82 u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t42}
+lo que se ve ahora: TEXTOS Install unknown apps | Your device and personal data are more vulnerable to attack by apps from unknown sources. You agree that you are solely responsible for any damage to your device or loss of data that may result from using these apps. | LUZLINIS | Not allowed
+permiso «instalar apps desconocidas» tras darlo: REQUEST_INSTALL_PACKAGES: allow
+OK    con el permiso dado, el primer paso pasa a «1 · Instalar el ayudante»
+OK    el foco está en «1 · Instalar el ayudante»
+primer plano tras «1 · Instalar el ayudante»: topResumedActivity=ActivityRecord{b7c6db6 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t44}
+   instalador de Android (com.google.android.packageinstaller): pulsado «Install» con un toque en pantalla
+tras el instalador: primer plano topResumedActivity=ActivityRecord{9ac0010 u0 com.luzlinis.tv/.MainActivity t43}
+   LuzAyudante: sesión de instalación 1606152520
+   LuzAyudante: Android responde: estado=-1 sesion=1606152520 detalle=-
+   LuzAyudante: se abrió la ventana de confirmación de Android
+   LuzAyudante: Android responde: estado=0 sesion=1606152520 detalle=INSTALL_SUCCEEDED: Session installed
+   LuzAyudante: ayudante instalado
+OK    el ayudante se instaló desde la propia app (pulsaciones en el instalador de Android: 1)
+ajustes restringidos del ayudante instalado desde la app: No operations.
+ajustes restringidos de LUZLINIS (instalada con adb): No operations.
+origen de la instalación según Android: installerPackageName=com.luzlinis.tv;packageSource=0;
+OK    el ayudante instalado desde la app NO queda con los ajustes restringidos bloqueados («No operations.»)
+OK    LUZLINIS recibió de Android el aviso de que el ayudante quedó instalado
+INFO  al volver del instalador, el apartado «Activar» seguía abierto
+panel Activar con el ayudante instalado: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Ayudante instalado. Ahora pulsa «2 · Activar «Mantener inicio»», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». | 2 · Activar «Mantener inicio» | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+OK    el apartado ve el ayudante instalado
+OK    el siguiente paso es «2 · Activar «Mantener inicio»»
+OK    y dice que todavía falta encenderlo en Accesibilidad
+== Encender «Mantener inicio» desde Accesibilidad (el servicio sigue apagado) ==
+panel Activar antes de probar el interruptor: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Ayudante instalado. Ahora pulsa «2 · Activar «Mantener inicio»», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». | 2 · Activar «Mantener inicio» | Elegir
+OK    antes de probar el interruptor no hay ningún aviso
+OK    con el ayudante instalado, el foco empieza en «2 · Activar «Mantener inicio»»
+tras «2 · Activar «Mantener inicio»»: topResumedActivity=ActivityRecord{111c93c u0 com.android.tv.settings/.oemlink.AccessibilitySettingsActivity t46}
+pantalla de Accesibilidad de este emulador: TEXTOS Accessibility | Screen Readers | TalkBack | Off | Text to speech | Display | Text scaling | Bold text | Color correction | Interaction Controls | Accessibility shortcut | Switch Access
+OK    «2 · Activar «Mantener inicio»» abre los ajustes de Accesibilidad
+panel Activar tras volver de Accesibilidad con el servicio apagado: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Sigue apagado. Si se apagó solo, es el bloqueo de Android | Pulsa «Se apaga solo: ver pasos». | 2 · Activar «Mantener inicio» | Elegir LUZLINIS como inicio | Abrir el inicio origi
+OK    al volver de Accesibilidad con el servicio apagado, el apartado avisa: sigue apagado, puede ser el bloqueo de Android
+OK    el foco pasó solo a «Se apaga solo: ver pasos»
+ayuda del bloqueo: TEXTOS Si el interruptor se apaga solo | Sí · Ayudante «Mantener inicio» instalado | No · Ayudante encendido en Accesibilidad | Android bloquea a veces los interruptores de Accesibilidad de apps instaladas a mano («ajustes restringidos»). Si el del ayudante se apaga solo, se quita una sola vez: | 1 | Pulsa «1 · Accesibilidad», entra en «Mantener LUZLINIS como inicio» y pulsa OK en «Habilitar». Saldrá un aviso: acéptalo. | 2 | Si se apaga, pulsa «2 · Ajustes del ayudante» y, si ves «Permitir ajustes restringidos» (a veces en el menú de los tres puntos o en «Más»), actívalo. | 3 | Vuelve a pulsar «1 · Accesibilidad» y OK en «Habilitar»: ahora se queda encendido. 
+OK    se abre la ayuda con los pasos y los dos botones
+OK    la ayuda ve el ayudante instalado
+OK    en la ayuda el foco empieza en «1 · Accesibilidad»
+tras «1 · Accesibilidad»: topResumedActivity=ActivityRecord{3fe1329 u0 com.android.tv.settings/.oemlink.AccessibilitySettingsActivity t47}
+OK    «1 · Accesibilidad» abre los ajustes de Accesibilidad
+OK    al volver de Accesibilidad la ayuda sigue abierta
+tras «2 · Ajustes del ayudante»: topResumedActivity=ActivityRecord{f333748 u0 com.android.tv.settings/.device.apps.AppManagementActivity t48}
+OK    «2 · Ajustes del ayudante» abre la información del ayudante
+la información de la app de este emulador muestra: LUZLINIS Inicio|Version 1.0|com.luzlinis.tv.inicio|Uninstall|Storage used|111 kB used in Internal shared storage|Clear data|53.25 kB|Clear cache|32.77 kB|Clear defaults|No defaults set|Notifications|Permissions|
+INFO  la información de la app de este emulador NO trae «Permitir ajustes restringidos» (en la TV, si tampoco, el ayudante instalado desde LUZLINIS no lo necesita)
+OK    Atrás en la ayuda vuelve al apartado «Activar»
+== «Mantener inicio»: el inicio de fábrica devuelve a LUZLINIS (con el ayudante) ==
+el botón Inicio abre (sin el servicio): com.google.android.tvlauncher/.MainActivity
+tras pulsar Inicio sin el servicio: topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5}
+con el ayudante encendido, 5 s después, Accesibilidad tiene: com.luzlinis.tv.inicio/com.luzlinis.tv.inicio.InicioFijoService
+OK    el servicio del ayudante se queda encendido
+servicio en Accesibilidad:  Enabled services:{{com.luzlinis.tv.inicio/com.luzlinis.tv.inicio.InicioFijoService}};
+OK    el servicio del ayudante se conectó (Android lo enlazó al encenderlo)
+antes de pulsar Inicio: topResumedActivity=ActivityRecord{7d502af u0 com.android.tv.settings/.MainSettings t51}
+tras pulsar Inicio con el servicio: topResumedActivity=ActivityRecord{1a4e855 u0 com.luzlinis.tv/.MainActivity t52}
+OK    con el ayudante encendido, Inicio acaba en LUZLINIS (lo abre un servicio de OTRA app, el ayudante)
+registro del ayudante: ayudante conectado: vigila qué pantalla se abre;inicio de fábrica detectado: se abre LUZLINIS;inicio de fábrica detectado: se abre LUZLINIS;
+OK    el ayudante anotó que detectó el inicio de fábrica y abrió LUZLINIS
+OK    la barra de arriba pasa a «Inicio fijo ✓»
+-- el apartado «Activar» ve el ayudante encendido --
+panel Activar con el ayudante encendido: TEXTOS Dejar LUZLINIS como inicio | No · Android abre LUZLINIS al pulsar Inicio | Sí · Ayudante «Mantener inicio» instalado | Sí · Ayudante encendido en Accesibilidad | Listo: cuando la TV abra su inicio de fábrica, el ayudante vuelve a abrir LUZLINIS. Solo vigila qué pantalla se abre: no lee ni guarda nada de lo que ves. | Ver en Accesibilidad | Elegir LUZLINIS como inicio | Abrir el inicio original (pausa 5 min) | Se apaga solo: ver pasos | Cerrar
+OK    el apartado «Activar» ve el ayudante encendido
+OK    con el servicio encendido, el apartado ya no avisa de ningún bloqueo
+OK    el apartado explica que ya está todo listo
+-- «Abrir el inicio original» deja al ayudante en pausa --
+tras «Abrir el inicio original»: topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5}
+OK    el inicio de fábrica se queda en pantalla durante la pausa
+registro de la pausa: pausa de 5 minutos;pausa de 5 minutos: aceptada;
+OK    el ayudante aceptó la pausa que le pidió LUZLINIS
+otra app (el shell de adb) le pide una pausa al ayudante: Result: Bundle[{ok=false}] 
+OK    el ayudante rechaza la pausa pedida por una app con otra firma
+OK    el ayudante anotó que rechazó la pausa
+== Botón Ajustes ==
+OK    Ajustes abre: topResumedActivity=ActivityRecord{7d502af u0 com.android.tv.settings/.MainSettings t51}
+INFO  tras ATRÁS desde Ajustes: topResumedActivity=ActivityRecord{ab68aa5 u0 com.luzlinis.tv/.MainActivity t53}
+== Inicio estando dentro del launcher (intento HOME) ==
+foco inicial: FOCO 'Live TV' android.view.View [94,864][335,1000]
+tras moverlo:  FOCO 'Play Games' android.view.View [343,730][584,866]
+tras Inicio:   FOCO 'Live TV' android.view.View [94,864][335,1000]
+OK    pulsar Inicio devuelve el foco a la primera tarjeta
+== Botón Inicio del mando (depende de la TV) ==
+set-home-activity: Success
+quién tiene el rol de inicio: com.luzlinis.tv 
+la intención HOME apunta a: com.google.android.tvlauncher/.MainActivity
+tras pulsar Inicio desde Ajustes: topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5}
+INFO  el botón Inicio abre otro launcher (en muchas TV el de fábrica no se puede sustituir sin ADB)
+«input keyevent» en este Android:  keyevent [--longpress|--doubletap] <key code number or name> ... (Default: keyboard) 
+mantener teclas pulsadas: con --longpress (pulsación larga con una repetición)
+== Mantener OK pulsado como lo hace una persona ==
+foco antes de mantener OK: Live TV
+OK    mantener OK 2,5 s abre el menú de la app y el menú sigue abierto (no se activó ninguna opción al soltar)
+teclas sobrantes que el menú descartó: 0 · aperturas por pulsación larga: 1
+OK    al cerrar el menú no hay ninguna app favorita nueva ni se abrió otra app
+OK    mantener OK sobre «Fondo» abre el panel de fondos
+fondo antes: Fondo: Atardecer · después de mantener OK y cerrar: Fondo: Atardecer
+OK    al soltar OK no se eligió ningún fondo del panel y Atrás lo cierra
+OK    mantener DOWN 2,5 s: el foco sigue en pantalla (🎮 / Probar mando)
+OK    mantener UP 2,5 s: el foco sigue en pantalla (📺 / La 1 / RTVE / EN VIVO)
+OK    mantener RIGHT 2,5 s: el foco sigue en pantalla (📰 / Canal 24 Horas / RTVE · No)
+OK    mantener LEFT 2,5 s: el foco sigue en pantalla (📺 / La 1 / RTVE / EN VIVO)
+OK    mantener DOWN 2,5 s: el foco sigue en pantalla (🎮 / Probar mando)
+OK    mantener UP 2,5 s: el foco sigue en pantalla (📺 / La 1 / RTVE / EN VIVO)
+== El foco sigue a la app al marcarla como favorita, quitarla u ocultarla ==
+primera app: Live TV
+segunda app: Play Games · tercera app: Play Store
+tras marcarla como favorita el foco está en: Play Store / ★
+OK    al marcar una app como favorita el foco se queda en esa app (Play Store)
+tras quitarla de favoritas el foco está en: Play Store
+OK    al quitar una app de favoritas el foco se queda en esa app (Play Store)
+tras ocultar «Play Games» el foco está en: Play Store
+OK    al ocultar una app el foco pasa a la que ocupa su sitio (Play Store)
+== «Probar mando» y la tecla Menú ==
+OK    la tecla Menú, estando en un botón de arriba, abre «Mis apps»
+OK    Atrás cierra «Mis apps»
+OK    el mando llega a la tarjeta «Probar mando»
+OK    se abre «Probar el mando»
+botones marcados: 10 de 10 (falta «Atrás», que se prueba ahora) · Última tecla: DPAD_CENTER (código 23) · repetida 1 veces 
+OK    «Probar el mando» marca los 10 botones que se han pulsado
+OK    el primer Atrás se anota y avisa de que hay que pulsarlo otra vez
+OK    el segundo Atrás cierra «Probar el mando»
+== Recorrido sin trampas: de arriba abajo y vuelta (con la fila de entradas HDMI) ==
+abajo del todo: 🔄 / Actualizar
+OK    con ABAJO se llega al final de la pantalla (6 pulsaciones)
+OK    con ARRIBA se vuelve a la barra de arriba (5 pulsaciones)
+== Cientos de pulsaciones aleatorias (con la fila de entradas HDMI) ==
+pulsaciones aleatorias: 42 ráfagas, unas 324 teclas (el detalle está en fuzz.txt)
+OK    tras 42 ráfagas de teclas aleatorias el foco nunca faltó y el launcher siguió delante
+veces que el vigilante tuvo que devolver el foco durante las pulsaciones aleatorias: 0
+OK    ni siquiera hizo falta el vigilante: el foco no se perdió ni un momento
+tecla Menú / Info atendida: 7 veces · teclas sobrantes descartadas dentro de paneles: 0
+== Pantalla 4K de 75 pulgadas (simulada con «wm size») ==
+[a] wm size 3840x2160 → 
+[a] pantalla: Physical size: 1920x1080 · Physical density: 320 Override density: 640 
+OK    [a] el launcher arranca con la pantalla 4K
+[a] la app dice: pantalla px=1920x1080 densidad-tv=4.0 ancho-tv-dp=480 tamano=Normal diseno-dp=960 factor=0.5 imagenes=1x
+[a] captura de 1920 x 1080
+OK    [a] se ve la barra de arriba
+OK    [a] se ve el botón «Actualizar» de la barra de arriba
+[a] captura de 1920 x 1080
+OK    [a] el panel «Fondo» se abre
+[a] captura de 1920 x 1080
+[a] captura de 1920 x 1080
+OK    [a] el paisaje «Montañas» queda de fondo en 4K
+[a] captura de 1920 x 1080
+INFO  [a] el emulador no aplicó «wm size 3840x2160»: la pantalla sigue con 1920 píxeles de ancho; se comprueba ese valor
+OK    [a] la tarjeta «Pantalla» muestra los 1920 píxeles de la TV
+[a] memoria:  Java Heap: 6140 21088; Native Heap: 31484 32372; Graphics: 0 0; TOTAL PSS: 53178 TOTAL RSS: 148964 TOTAL SWAP PSS: 434;
+[b] wm size 3840x2160 → 
+[b] pantalla: Physical size: 1920x1080 · Physical density: 320 
+OK    [b] el launcher arranca con la pantalla 4K
+[b] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+[b] captura de 1920 x 1080
+OK    [b] se ve la barra de arriba
+OK    [b] se ve el botón «Actualizar» de la barra de arriba
+[b] captura de 1920 x 1080
+OK    [b] el panel «Fondo» se abre
+[b] captura de 1920 x 1080
+[b] captura de 1920 x 1080
+OK    [b] el paisaje «Aurora» queda de fondo en 4K
+[b] captura de 1920 x 1080
+INFO  [b] el emulador no aplicó «wm size 3840x2160»: la pantalla sigue con 1920 píxeles de ancho; se comprueba ese valor
+OK    [b] la tarjeta «Pantalla» muestra los 1920 píxeles de la TV
+[b] memoria:  Java Heap: 6792 21744; Native Heap: 36704 37592; Graphics: 0 0; TOTAL PSS: 59054 TOTAL RSS: 155048 TOTAL SWAP PSS: 448;
+[c] wm size 3840x2160 → 
+[c] captura de 1920 x 1080
+[c] foto de Suiza de fondo: foto cargada: cervino-lago 1920x1080 (la pantalla tiene 1920 píxeles de ancho)
+INFO  [c] el emulador no aplicó «wm size 3840x2160» (sigue con 1920 píxeles): la foto se cargó así: foto cargada: cervino-lago 1920x1080
+[c] memoria con la foto de Suiza:  Java Heap: 6500 21448; Native Heap: 42556 43448; Graphics: 0 0; TOTAL PSS: 64716 TOTAL RSS: 160892 TOTAL SWAP PSS: 433;
+OK    [c] la app no falló al cargar la foto de Suiza a pantalla completa
+OK    [c] el fondo vuelve a ser el color Atardecer
+pantalla de nuevo como al principio: Physical size: 1920x1080 · Physical density: 320 
+== Barra de arriba con cada tamaño de interfaz ==
+[Muy grande] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Muy grande diseno-dp=740 factor=1.2972972 imagenes=1x
+OK    [Muy grande] la pantalla principal se ve con el tamaño nuevo
+OK    [Muy grande] el botón «Fondo:» cabe en la pantalla (377,181 a 692,240)
+OK    [Muy grande] el botón «Mis apps» cabe en la pantalla (713,181 a 906,240)
+OK    [Muy grande] el botón «Ajustes» cabe en la pantalla (927,181 a 1096,240)
+OK    [Muy grande] el botón «Actualizar» cabe en la pantalla (1300,181 a 1507,240)
+OK    [Muy grande] ningún texto de la barra de arriba se corta
+OK    [Muy grande] con el mando se llega al botón «Actualizar»
+[Grande] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Grande diseno-dp=839 factor=1.1428572 imagenes=1x
+OK    [Grande] la pantalla principal se ve con el tamaño nuevo
+OK    [Grande] el botón «Fondo:» cabe en la pantalla (326,161 a 599,267)
+OK    [Grande] el botón «Mis apps» cabe en la pantalla (617,161 a 784,267)
+OK    [Grande] el botón «Ajustes» cabe en la pantalla (802,161 a 950,212)
+OK    [Grande] el botón «Actualizar» cabe en la pantalla (1127,161 a 1308,212)
+OK    [Grande] ningún texto de la barra de arriba se corta
+OK    [Grande] con el mando se llega al botón «Actualizar»
+[Pequeño] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Pequeño diseno-dp=1100 factor=0.8727273 imagenes=1x
+OK    [Pequeño] la pantalla principal se ve con el tamaño nuevo
+OK    [Pequeño] el botón «Fondo:» cabe en la pantalla (918,40 a 1124,114)
+OK    [Pequeño] el botón «Mis apps» cabe en la pantalla (1138,40 a 1264,114)
+OK    [Pequeño] el botón «Ajustes» cabe en la pantalla (1278,40 a 1390,114)
+OK    [Pequeño] el botón «Actualizar» cabe en la pantalla (1526,40 a 1664,114)
+OK    [Pequeño] ningún texto de la barra de arriba se corta
+OK    [Pequeño] con el mando se llega al botón «Actualizar»
+OK    el tamaño vuelve a «Normal» y la pantalla principal se ve
+== Actualizar desde la propia app ==
+-- A) con la versión más nueva instalada, «Actualizar» tiene que decir que ya está al día --
+instalada la versión «nueva» (número de versión enorme): Success · versionName=0.3.2000000000
+OK    con la versión más nueva instalada, «Actualizar» dice que ya está al día
+el panel dice: TEXTOS Actualizar LUZLINIS | Ya tienes la última versión (0.3.2000000000) | Cuando se publique una versión nueva, entra otra vez en este apartado: la busca al abrirse. LUZLINIS no mira por su cuenta: solo busca cuando abres este apartado. | Buscar otra vez | Cerrar | Solo se descarga de GitHub (segundoalmanza-ship-it/LUZLINIS-TV) y nada se instala sin que lo confirmes en Android.
+OK    el panel lleva su título
+OK    «Buscar otra vez» vuelve a comprobar (2 comprobaciones en el registro de la app)
+   12-25 06:05:13.304 I/LuzActualizar(30679): comprobando: instalada=0.3.2000000000 (2000000000)
+   12-25 06:05:13.711 I/LuzActualizar(30679): redirección 0 -> release-assets.githubusercontent.com
+   12-25 06:05:13.840 I/LuzActualizar(30679): descargado: 1383427 bytes
+   12-25 06:05:14.132 I/LuzActualizar(30679): publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+   12-25 06:05:18.936 I/LuzActualizar(30679): comprobando: instalada=0.3.2000000000 (2000000000)
+   12-25 06:05:18.954 I/LuzActualizar(30679): redirección 0 -> release-assets.githubusercontent.com
+   12-25 06:05:19.087 I/LuzActualizar(30679): descargado: 1383427 bytes
+   12-25 06:05:19.425 I/LuzActualizar(30679): publicada=0.3.41 (41) instalada=0.3.2000000000 (2000000000) -> al-dia
+-- B) con una versión vieja instalada: encuentra la publicada y se instala encima desde la propia app --
+instalada la versión «vieja» (número de versión 1): Success · versionName=0.3.1
+OK    con la versión vieja instalada, «Actualizar» encuentra una versión más nueva en GitHub
+el panel dice: TEXTOS Actualizar LUZLINIS | Hay una versión nueva: 0.3.41 (tienes la 0.3.1) | Se instala encima de esta: no hace falta desinstalar ni bajarla con Downloader, y se conservan tus ajustes, favoritas y fondos. Android te pedirá que confirmes. Al terminar, pulsa «Abrir» o entra otra vez en LUZLINIS. | Primero Android necesita tu permiso para que LUZLINIS instale apps (se da una sola vez): | 1 | Pulsa «1 · Dar permiso», busca «LUZLINIS» y activa «Permitir de esta fuente». | 2 | Vuelve atrás y pulsa «2 · Instalar ahora». | 1 · Dar permiso | 2 · Instalar ahora | Cerrar | Solo se desc
+el panel anuncia la versión 0.3.41; en el emulador está la 0.3.1
+OK    dice cuál es la versión instalada (0.3.1)
+OK    sin el permiso de Android para instalar apps, el apartado enseña «1 · Dar permiso»
+permiso «instalar apps desconocidas» ahora: No operations.
+INFO  este emulador tiene la pantalla de Ajustes para ese permiso
+OK    el foco empieza en «1 · Dar permiso»
+tras pulsar «1 · Dar permiso»: topResumedActivity=ActivityRecord{b6804bd u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t75}
+lo que se ve ahora: TEXTOS Install unknown apps | Your device and personal data are more vulnerable to attack by apps from unknown sources. You agree that you are solely responsible for any damage to your device or loss of data that may result from using these apps. | LUZLINIS | Not allowed
+permiso «instalar apps desconocidas» tras darlo: REQUEST_INSTALL_PACKAGES: allow
+OK    al volver, el panel ya sabe que hay permiso y enseña «Instalar ahora»
+OK    el foco está en «Instalar ahora»
+primer plano tras «Instalar ahora»: topResumedActivity=ActivityRecord{4e734a9 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t76}
+   instalador de Android (com.google.android.packageinstaller): pulsado «Update» con un toque en pantalla
+tras el instalador: primer plano topResumedActivity=ActivityRecord{c10489b u0 com.google.android.tvlauncher/.MainActivity t5} · TEXTOS Hulu | Only Murders in London | Season 6 • Mystery dramedy • New episodes on Tues. | The true crime podcasters travel across the pond to solve another murder amid eccentric suspects | Google Play Movies & TV is becoming Shop A faster and more streamlined way to buy and rent or access purc
+   12-25 06:06:27.898 I/LuzActualizar(31282): sesión de instalación 914068485 (1383427 bytes)
+   12-25 06:06:27.949 I/LuzActualizar(31282): Android responde: estado=-1 sesion=914068485 detalle=-
+   12-25 06:06:27.962 I/LuzActualizar(31282): se abrió la ventana de confirmación de Android
+   12-25 06:06:36.504 I/LuzActualizar(31903): Android responde: estado=0 sesion=914068485 detalle=INSTALL_SUCCEEDED: Session installed
+OK    la app se actualizó desde sí misma, sin desinstalar: de 0.3.1 a 0.3.41 (la que anunciaba el panel)
+OK    la app actualizada arranca y se queda delante
+la app actualizada dice (registro): 22 líneas de «Actualizar» en total
+== Estado final ==
+OK    sin cierres inesperados
+fotogramas saltados (Choreographer): 45
+errores del launcher en el registro: 3
+   12-25 05:38:54.401 17926 17955 E Finsky  : [58] ItemStore: getItems RPC failed for item com.luzlinis.tv.inicio
+   12-25 05:38:54.402 17926 17955 E Finsky  : [58] ItemStore: getItems RPC failed for item com.luzlinis.tv.inicio
+   12-25 05:38:54.415 17926 17955 E Finsky  : [58] ItemStore: getItems RPC failed for item com.luzlinis.tv.inicio
+memoria:  Java Heap: 5684 20424; Native Heap: 22116 23004; Graphics: 0 0; TOTAL PSS: 48561 TOTAL RSS: 150644 TOTAL SWAP PSS: 620;
+canales (comprobados desde GitHub): Canales que responden: 13 de 16 · sin poder comprobar (solo en otro país): 3

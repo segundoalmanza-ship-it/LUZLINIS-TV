@@ -1,0 +1,9 @@
+NODOS 15
+TEXTOS Live TV | Añadir a favoritas | Ocultar del inicio | Información de la app | Cerrar
+PULSABLES Añadir a favoritas | Ocultar del inicio | Información de la app | Cerrar
+CLICABLE 'Añadir a favoritas' [477,402][1443,504]
+CLICABLE 'Ocultar del inicio' [504,499][1416,593]
+CLICABLE 'Información de la app' [504,593][1416,687]
+CLICABLE 'Cerrar' [504,687][1416,783]
+FOCO 'Añadir a favoritas' android.view.View [477,402][1443,504]
+FOCOTXT Añadir a favoritas

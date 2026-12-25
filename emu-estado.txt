@@ -1,0 +1,58 @@
+06:06:49 libre=170 cache=11954 shmem=53 anon=3082 sucio=7 grupo=15001/max oom=0 tmp=75040 shm=7991 qemu=5433 rss=2728 anonrss=2663 filerss=64 shmrss=0 hilos=81 mapas=1306 fds=115 memfd=31/142MB borrados=0/0MB devshm=0/0MB
+-- los ficheros de memoria compartida o borrados más grandes
+fd 87 7 MB /memfd:SwiftShader.Memory.1022 (deleted)
+fd 86 7 MB /memfd:SwiftShader.Memory.1022 (deleted)
+fd 85 7 MB /memfd:SwiftShader.Memory.7 (deleted)
+fd 84 7 MB /memfd:SwiftShader.Memory.7 (deleted)
+fd 83 7 MB /memfd:SwiftShader.Memory.6 (deleted)
+fd 82 7 MB /memfd:SwiftShader.Memory.6 (deleted)
+fd 81 7 MB /memfd:SwiftShader.Memory.5 (deleted)
+fd 80 7 MB /memfd:SwiftShader.Memory.5 (deleted)
+fd 79 7 MB /memfd:SwiftShader.Memory.4 (deleted)
+fd 78 7 MB /memfd:SwiftShader.Memory.4 (deleted)
+fd 77 7 MB /memfd:SwiftShader.Memory.3 (deleted)
+fd 76 7 MB /memfd:SwiftShader.Memory.3 (deleted)
+fd 118 7 MB /memfd:SwiftShader.Memory.1021 (deleted)
+fd 117 7 MB /memfd:SwiftShader.Memory.1021 (deleted)
+fd 111 7 MB /memfd:SwiftShader.Memory.1020 (deleted)
+fd 110 7 MB /memfd:SwiftShader.Memory.1020 (deleted)
+fd 109 7 MB /memfd:SwiftShader.Memory.1019 (deleted)
+fd 108 7 MB /memfd:SwiftShader.Memory.1019 (deleted)
+fd 99 0 MB /memfd:SwiftShader.Memory.25 (deleted)
+fd 98 0 MB /memfd:SwiftShader.Memory.25 (deleted)
+fd 90 0 MB /memfd:swiftshader_jit (deleted)
+fd 96 0 MB /memfd:SwiftShader.Memory.16 (deleted)
+fd 95 0 MB /memfd:SwiftShader.Memory.16 (deleted)
+fd 75 0 MB /memfd:SwiftShader.Memory.2 (deleted)
+fd 74 0 MB /memfd:SwiftShader.Memory.2 (deleted)
+-- smaps_rollup
+5590e561c000-7fff2bbd6000 ---p 00000000 00:00 0                          [rollup]
+Rss:             2793836 kB
+Pss:             2790204 kB
+Pss_Dirty:       2727352 kB
+Pss_Anon:        2727336 kB
+Pss_File:          62868 kB
+Pss_Shmem:             0 kB
+Shared_Clean:       4512 kB
+Shared_Dirty:          0 kB
+Private_Clean:     61972 kB
+Private_Dirty:   2727352 kB
+Referenced:      2793836 kB
+Anonymous:       2727336 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:   1574912 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+-- límites
+Max core file size        0                    unlimited            bytes     
+Max processes             58109                58109                processes 
+Max open files            65536                65536                files     
+Max locked memory         8388608              8388608              bytes     
+Max address space         unlimited            unlimited            bytes     
+-- vm.max_map_count 262144

@@ -1,0 +1,18 @@
+NODOS 37
+TEXTOS Mis apps | DESCARGAR APPS NUEVAS | Abrir la tienda de apps | Instalar con Downloader | Buscar: | YouTube | Netflix | Prime Video | Disney+ | Spotify | VLC | TUS APPS · PULSA OK SOBRE UNA PARA CAMBIARLA | Live TV | Play Games | Play Store | Settings | YouTube
+PULSABLES Abrir la tienda de apps | Instalar con Downloader | YouTube | Netflix | Prime Video | Disney+ | Spotify | VLC | Live TV | Play Games | Play Store | Settings | YouTube
+CLICABLE 'Abrir la tienda de apps' [240,241][663,343]
+CLICABLE 'Instalar con Downloader' [675,244][1101,340]
+CLICABLE 'YouTube' [360,330][527,426]
+CLICABLE 'Netflix' [543,330][681,426]
+CLICABLE 'Prime Video' [697,330][906,426]
+CLICABLE 'Disney+' [922,330][1078,426]
+CLICABLE 'Spotify' [1094,330][1239,426]
+CLICABLE 'VLC' [1255,330][1362,426]
+CLICABLE 'Live TV' [252,482][1668,578]
+CLICABLE 'Play Games' [252,594][1668,690]
+CLICABLE 'Play Store' [252,706][1668,802]
+CLICABLE 'Settings' [252,818][1668,914]
+CLICABLE 'YouTube' [252,930][1668,1026]
+FOCO 'Abrir la tienda de apps' android.view.View [240,241][663,343]
+FOCOTXT Abrir la tienda de apps

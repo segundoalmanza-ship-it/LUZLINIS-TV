@@ -1,0 +1,9 @@
+NODOS 14
+TEXTOS Elige una foto | Pulsa OK sobre una foto para ponerla de fondo | Volver
+PULSABLES ? | ? | ? | Volver
+CLICABLE '' [556,284][948,505]
+CLICABLE '' [972,284][1364,505]
+CLICABLE '' [128,277][544,512]
+CLICABLE 'Volver' [124,891][260,987]
+FOCO '' android.view.View [128,277][544,512]
+FOCOTXT 
