@@ -97,3 +97,29 @@ OK    «Aurora boreal» queda de fondo
 OK    «Playa al atardecer» queda de fondo
 OK    «Dunas con luna» queda de fondo
 == Fondo: se recuerda el paisaje y se puede oscurecer ==
+OK    el paisaje elegido se conserva al reiniciar
+OK    el oscurecido empieza en «Normal»
+OK    OK sobre «Oscurecer» pasa a «Fuerte»
+OK    otro OK pasa a «Suave»
+OK    el nivel de oscurecido se conserva al reiniciar
+== Fondo: tu propia foto (galería de la TV) ==
+fotos en la TV: luz-prueba-1.jpg luz-prueba-2.jpg luz-prueba-3.jpg 
+fotos que ve la galería de Android: 3
+OK    el mando llega al botón «Fotos de la TV o USB»
+tras pulsar «Fotos de la TV o USB» sin permiso: topResumedActivity=ActivityRecord{c02030e u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t15}
+OK    sin permiso, la TV pregunta si se dejan ver las fotos
+OK    si se rechaza el permiso, el launcher sigue delante
+OK    tras rechazar el permiso, el panel «Fondo» sigue abierto
+OK    con permiso, «Fotos de la TV o USB» abre la galería
+fotos en la galería de la app: 4 elementos pulsables
+OK    al elegir una foto se vuelve al panel «Fondo» con «Tu foto» y «Quitar foto»
+registro de la foto: foto guardada 1920x1280 giro=0 muestreo=1;
+OK    la foto se guardó en la TV (reducida al tamaño de la pantalla)
+OK    la foto queda de fondo («Fondo: Mi foto»)
+OK    se puede cambiar por otra foto
+OK    la foto de fondo se conserva al reiniciar
+OK    «Quitar foto» borra la foto guardada
+OK    al quitar la foto vuelve el fondo Atardecer
+tras pulsar «Buscar en archivos»: topResumedActivity=ActivityRecord{323c840 u0 com.luzlinis.tv/.MainActivity t18}
+INFO  «Buscar en archivos» no abrió ningún explorador (esta TV de prueba puede no tenerlo)
+== Fondo: fotos reales de Suiza (Wikimedia Commons) ==
