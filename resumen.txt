@@ -433,3 +433,29 @@ OK    [c] la app no falló al cargar la foto de Suiza a pantalla completa
 OK    [c] el fondo vuelve a ser el color Atardecer
 pantalla de nuevo como al principio: Physical size: 1920x1080 · Physical density: 320 
 == Barra de arriba con cada tamaño de interfaz ==
+[Muy grande] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Muy grande diseno-dp=740 factor=1.2972972 imagenes=1x
+OK    [Muy grande] la pantalla principal se ve con el tamaño nuevo
+OK    [Muy grande] el botón «Fondo:» cabe en la pantalla (377,181 a 692,240)
+OK    [Muy grande] el botón «Mis apps» cabe en la pantalla (713,181 a 906,240)
+OK    [Muy grande] el botón «Ajustes» cabe en la pantalla (927,181 a 1096,240)
+OK    [Muy grande] el botón «Actualizar» cabe en la pantalla (1300,181 a 1507,240)
+OK    [Muy grande] ningún texto de la barra de arriba se corta
+OK    [Muy grande] con el mando se llega al botón «Actualizar»
+[Grande] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Grande diseno-dp=839 factor=1.1428572 imagenes=1x
+OK    [Grande] la pantalla principal se ve con el tamaño nuevo
+OK    [Grande] el botón «Fondo:» cabe en la pantalla (326,161 a 599,267)
+OK    [Grande] el botón «Mis apps» cabe en la pantalla (617,161 a 784,267)
+OK    [Grande] el botón «Ajustes» cabe en la pantalla (802,161 a 950,212)
+OK    [Grande] el botón «Actualizar» cabe en la pantalla (1127,161 a 1308,212)
+OK    [Grande] ningún texto de la barra de arriba se corta
+OK    [Grande] con el mando se llega al botón «Actualizar»
+[Pequeño] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Pequeño diseno-dp=1100 factor=0.8727273 imagenes=1x
+OK    [Pequeño] la pantalla principal se ve con el tamaño nuevo
+OK    [Pequeño] el botón «Fondo:» cabe en la pantalla (918,40 a 1124,114)
+OK    [Pequeño] el botón «Mis apps» cabe en la pantalla (1138,40 a 1264,114)
+OK    [Pequeño] el botón «Ajustes» cabe en la pantalla (1278,40 a 1390,114)
+OK    [Pequeño] el botón «Actualizar» cabe en la pantalla (1526,40 a 1664,114)
+OK    [Pequeño] ningún texto de la barra de arriba se corta
+OK    [Pequeño] con el mando se llega al botón «Actualizar»
+OK    el tamaño vuelve a «Normal» y la pantalla principal se ve
+== Actualizar desde la propia app ==
