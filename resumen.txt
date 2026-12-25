@@ -215,3 +215,22 @@ OK    OK sobre un puerto lo intenta abrir y deja constancia en el registro
 OK    el launcher sigue delante tras pulsar un puerto (la TV de prueba no sabe abrirlo y se avisa)
 OK    al reiniciar sin puertos de prueba se vuelve a leer lo que dice la TV
 == Mis apps, favoritas y menú de cada app ==
+panel Mis apps: TEXTOS Mis apps | DESCARGAR APPS NUEVAS | Abrir la tienda de apps | Instalar con Downloader | Buscar: | YouTube | Netflix | Prime Video | Disney+ | Spotify | VLC | TUS APPS · PULSA OK SOBRE UNA PARA CAMBIARLA | Live TV | Play Games | Play Store | Settings | YouTube
+OK    «Mis apps» tiene la parte de descargar apps
+OK    «Mis apps» ofrece la tienda y Downloader
+OK    «Mis apps» lista tus apps
+OK    el foco empieza en el primer botón del panel
+INFO  tras «Abrir la tienda de apps»: topResumedActivity=ActivityRecord{4a30c3c u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity t35}
+primera app de la lista: Live TV (ancho 1444px, mínimo 1000px)
+menú de la app: TEXTOS Live TV | Añadir a favoritas | Ocultar del inicio | Información de la app | Cerrar
+OK    el menú de la app ofrece favorita, ocultar e información
+OK    «Añadir a favoritas» marca la app en la lista
+OK    aparece la fila «Favoritas» en el inicio
+INFO  foco tras cerrar «Mis apps»: FOCO 'Mis apps' android.view.View [1002,42][1161,144]
+OK    las favoritas se conservan al reiniciar
+OK    la tecla Menú abre el menú de la app (con «Quitar de favoritas» y «Mover»)
+OK    «Quitar de favoritas» deja el inicio como estaba
+== Pulsación larga de OK sobre una app ==
+OK    mantener OK abre el menú de la app
+OK    al soltar OK no se abrió la app y Atrás cierra el menú
+== El ayudante «Mantener inicio» viene dentro del APK ==
