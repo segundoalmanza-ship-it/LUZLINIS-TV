@@ -392,3 +392,44 @@ veces que el vigilante tuvo que devolver el foco durante las pulsaciones aleator
 OK    ni siquiera hizo falta el vigilante: el foco no se perdió ni un momento
 tecla Menú / Info atendida: 7 veces · teclas sobrantes descartadas dentro de paneles: 0
 == Pantalla 4K de 75 pulgadas (simulada con «wm size») ==
+[a] wm size 3840x2160 → 
+[a] pantalla: Physical size: 1920x1080 · Physical density: 320 Override density: 640 
+OK    [a] el launcher arranca con la pantalla 4K
+[a] la app dice: pantalla px=1920x1080 densidad-tv=4.0 ancho-tv-dp=480 tamano=Normal diseno-dp=960 factor=0.5 imagenes=1x
+[a] captura de 1920 x 1080
+OK    [a] se ve la barra de arriba
+OK    [a] se ve el botón «Actualizar» de la barra de arriba
+[a] captura de 1920 x 1080
+OK    [a] el panel «Fondo» se abre
+[a] captura de 1920 x 1080
+[a] captura de 1920 x 1080
+OK    [a] el paisaje «Montañas» queda de fondo en 4K
+[a] captura de 1920 x 1080
+INFO  [a] el emulador no aplicó «wm size 3840x2160»: la pantalla sigue con 1920 píxeles de ancho; se comprueba ese valor
+OK    [a] la tarjeta «Pantalla» muestra los 1920 píxeles de la TV
+[a] memoria:  Java Heap: 6140 21088; Native Heap: 31484 32372; Graphics: 0 0; TOTAL PSS: 53178 TOTAL RSS: 148964 TOTAL SWAP PSS: 434;
+[b] wm size 3840x2160 → 
+[b] pantalla: Physical size: 1920x1080 · Physical density: 320 
+OK    [b] el launcher arranca con la pantalla 4K
+[b] la app dice: pantalla px=1920x1080 densidad-tv=2.0 ancho-tv-dp=960 tamano=Normal diseno-dp=960 factor=1.0 imagenes=1x
+[b] captura de 1920 x 1080
+OK    [b] se ve la barra de arriba
+OK    [b] se ve el botón «Actualizar» de la barra de arriba
+[b] captura de 1920 x 1080
+OK    [b] el panel «Fondo» se abre
+[b] captura de 1920 x 1080
+[b] captura de 1920 x 1080
+OK    [b] el paisaje «Aurora» queda de fondo en 4K
+[b] captura de 1920 x 1080
+INFO  [b] el emulador no aplicó «wm size 3840x2160»: la pantalla sigue con 1920 píxeles de ancho; se comprueba ese valor
+OK    [b] la tarjeta «Pantalla» muestra los 1920 píxeles de la TV
+[b] memoria:  Java Heap: 6792 21744; Native Heap: 36704 37592; Graphics: 0 0; TOTAL PSS: 59054 TOTAL RSS: 155048 TOTAL SWAP PSS: 448;
+[c] wm size 3840x2160 → 
+[c] captura de 1920 x 1080
+[c] foto de Suiza de fondo: foto cargada: cervino-lago 1920x1080 (la pantalla tiene 1920 píxeles de ancho)
+INFO  [c] el emulador no aplicó «wm size 3840x2160» (sigue con 1920 píxeles): la foto se cargó así: foto cargada: cervino-lago 1920x1080
+[c] memoria con la foto de Suiza:  Java Heap: 6500 21448; Native Heap: 42556 43448; Graphics: 0 0; TOTAL PSS: 64716 TOTAL RSS: 160892 TOTAL SWAP PSS: 433;
+OK    [c] la app no falló al cargar la foto de Suiza a pantalla completa
+OK    [c] el fondo vuelve a ser el color Atardecer
+pantalla de nuevo como al principio: Physical size: 1920x1080 · Physical density: 320 
+== Barra de arriba con cada tamaño de interfaz ==
