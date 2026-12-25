@@ -144,3 +144,21 @@ OK    la foto de Suiza se conserva al reiniciar
 OK    al reabrir «Fotos de Suiza», el foco está en la foto puesta de fondo
 OK    elegir un color después de una foto de Suiza vuelve a poner el color
 == Abrir una app desde una tarjeta ==
+foco antes de pulsar: FOCO 'Live TV' android.view.View [94,864][335,1000]
+tras pulsar la primera tarjeta: topResumedActivity=ActivityRecord{8d9f612 u0 com.android.tv/.onboarding.OnboardingActivity t23}
+OK    la tarjeta abre su app
+== Canales en directo ==
+OK    el mando llega al canal «DW Español»
+OK    OK abre el reproductor
+OK    «DW Español» se reproduce
+OK    DERECHA cambia al canal siguiente (france24-es)
+OK    el canal siguiente también se reproduce
+OK    IZQUIERDA vuelve al canal anterior
+OK    la tecla «Siguiente» del mando cambia de canal
+OK    la tecla «Anterior» del mando vuelve al canal anterior
+OK    la tecla Menú no saca del reproductor
+OK    Atrás en el reproductor vuelve al launcher
+== Canal que solo se ve desde España (La 1) ==
+OK    «La 1» no se ve desde aquí y la pantalla lo explica: TEXTOS No se pudo reproducir La 1 | Este canal solo se puede ver desde España. | OK: reintentar   ·   ◀ ▶: otro canal   ·   Atrás: salir | 📺 | La 1 | RTVE   ·   ◀ ▶ cambiar de canal   ·   Atrás: salir | EN VIVO | 1 / 16
+OK    se vuelve al launcher tras un canal con fallo
+== Gemini ==
